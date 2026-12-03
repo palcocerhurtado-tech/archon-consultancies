@@ -224,6 +224,7 @@
     overlay.className = "archon-search-overlay";
     overlay.setAttribute("role", "dialog");
     overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", t("Buscar en el sitio", "Search the site"));
     overlay.innerHTML =
       '<div class="archon-search-panel">' +
       '<div class="archon-search-field-row">' +
