@@ -1,0 +1,51 @@
+.archon-whatsapp-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 56px;
+  height: 56px;
+  min-width: 48px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-footer, #0B0B0B);
+  color: var(--color-accent, #A8884B);
+  border: 1.5px solid var(--color-accent, #A8884B);
+  border-radius: 50%;
+  box-shadow: 0 10px 30px rgba(11, 11, 11, 0.28);
+  z-index: 8000;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, bottom 0.2s ease;
+  text-decoration: none;
+}
+
+.archon-whatsapp-btn:hover,
+.archon-whatsapp-btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(11, 11, 11, 0.34);
+  outline: 2px solid var(--color-accent, #A8884B);
+  outline-offset: 3px;
+}
+
+.archon-whatsapp-btn svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+/* Deja hueco cuando el banner de cookies está visible, para no tapar sus botones */
+body.archon-consent-open .archon-whatsapp-btn {
+  bottom: calc(20px + var(--archon-consent-height, 0px));
+}
+
+@media (max-width: 600px) {
+  .archon-whatsapp-btn {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  /* Deja aire bajo los formularios para que el botón flotante no tape el envío */
+  .brand-form {
+    padding-bottom: 72px;
+  }
+}
