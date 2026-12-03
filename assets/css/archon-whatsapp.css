@@ -33,9 +33,12 @@
   display: block;
 }
 
-/* Deja hueco cuando el banner de cookies está visible, para no tapar sus botones */
+/* El banner de cookies (z-index superior) puede ocupar la esquina inferior
+   en pantallas estrechas: se oculta el boton flotante mientras esta abierto
+   para que nunca tape ni quede tapado por sus botones. Vuelve a verse en
+   cuanto se elige una opcion (el banner se cierra y se quita la clase). */
 body.archon-consent-open .archon-whatsapp-btn {
-  bottom: calc(20px + var(--archon-consent-height, 0px));
+  display: none;
 }
 
 @media (max-width: 600px) {
