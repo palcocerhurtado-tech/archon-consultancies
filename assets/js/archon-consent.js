@@ -1,57 +1,138 @@
 (function () {
   "use strict";
 
-  const measurementId = "G-1DEHH0QHZ5";
-  const key = "archon-analytics-consent";
-  const isEnglish = () => document.documentElement.lang === "en";
-  let choice;
-  try { choice = window.localStorage.getItem(key); } catch (_) {}
+  if (!window.CookieConsent || typeof window.CookieConsent.run !== "function") return;
 
-  function enableAnalytics() {
-    if (window.__archonAnalyticsLoaded) return;
-    window.__archonAnalyticsLoaded = true;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag("js", new Date());
-    window.gtag("config", measurementId);
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
-    document.head.append(script);
+  function updateGtagConsent() {
+    if (typeof window.gtag !== "function") return;
+    var analyticsGranted = window.CookieConsent.acceptedCategory("analytics");
+    var marketingGranted = window.CookieConsent.acceptedCategory("marketing");
+    window.gtag("consent", "update", {
+      analytics_storage: analyticsGranted ? "granted" : "denied",
+      ad_storage: marketingGranted ? "granted" : "denied",
+      ad_user_data: marketingGranted ? "granted" : "denied",
+      ad_personalization: marketingGranted ? "granted" : "denied"
+    });
   }
 
-  function removeBanner() {
-    document.querySelector(".archon-consent")?.remove();
+  // Evita que el banner de cookies y el boton flotante de WhatsApp se solapen
+  // (el banner puede ocupar todo el ancho en movil con layout "box").
+  function setConsentOpen(isOpen) {
+    document.body.classList.toggle("archon-consent-open", isOpen);
   }
 
-  function save(value) {
-    try { window.localStorage.setItem(key, value); } catch (_) {}
-    if (value === "accepted") enableAnalytics();
-    removeBanner();
-  }
+  window.CookieConsent.run({
+    onModalShow: function (payload) {
+      if (payload.modalName === "consentModal") setConsentOpen(true);
+    },
+    onModalHide: function (payload) {
+      if (payload.modalName === "consentModal") setConsentOpen(false);
+    },
+    guiOptions: {
+      consentModal: {
+        layout: "box",
+        position: "bottom left",
+        equalWeightButtons: true,
+        flipButtons: false
+      },
+      preferencesModal: {
+        layout: "box",
+        position: "right",
+        equalWeightButtons: true
+      }
+    },
 
-  window.ArchonConsent = {
-    hasAnalyticsConsent: () => choice === "accepted"
-  };
+    categories: {
+      necessary: {
+        readOnly: true,
+        enabled: true
+      },
+      analytics: {
+        autoClear: {
+          cookies: [
+            { name: /^_ga/ },
+            { name: "_clck" },
+            { name: "_clsk" },
+            { name: "CLID" }
+          ]
+        },
+        services: {
+          "Google Analytics": {
+            label: "Google Analytics (GA4): mide visitas y uso de la web de forma agregada."
+          },
+          "Microsoft Clarity": {
+            label: "Microsoft Clarity: mapas de calor y grabaciones de sesión anónimas."
+          }
+        }
+      },
+      marketing: {
+        autoClear: {
+          cookies: [{ name: "_fbp" }]
+        },
+        services: {
+          "Meta Pixel": {
+            label: "Meta Pixel: mide la eficacia de nuestras campañas en Meta (Facebook/Instagram)."
+          }
+        }
+      }
+    },
 
-  if (choice === "accepted") {
-    enableAnalytics();
-    return;
-  }
-  if (choice === "rejected") return;
+    language: {
+      default: "es",
+      translations: {
+        es: {
+          consentModal: {
+            title: "Usamos cookies",
+            description:
+              'Usamos cookies propias necesarias para que la web funcione y, solo con tu permiso, cookies de analítica (Google Analytics, Microsoft Clarity) y de marketing (Meta Pixel). Puedes aceptarlas todas, rechazarlas todas o configurarlas. Más información en nuestra <a href="/politica-de-cookies">política de cookies</a>.',
+            acceptAllBtn: "Aceptar todas",
+            acceptNecessaryBtn: "Rechazar todas",
+            showPreferencesBtn: "Configurar",
+            footer: '<a href="/politica-de-cookies">Política de cookies</a> · <a href="/privacidad">Privacidad</a>'
+          },
+          preferencesModal: {
+            title: "Preferencias de cookies",
+            acceptAllBtn: "Aceptar todas",
+            acceptNecessaryBtn: "Rechazar todas",
+            savePreferencesBtn: "Guardar selección",
+            closeIconLabel: "Cerrar",
+            sections: [
+              {
+                title: "Uso de cookies",
+                description:
+                  'Usamos cookies propias imprescindibles para el funcionamiento de la web y, solo con tu consentimiento, cookies de terceros de analítica y marketing. Puedes cambiar tu elección cuando quieras desde "Configurar cookies" en el pie de página. Detalle completo en la <a href="/politica-de-cookies">política de cookies</a> y la <a href="/privacidad">política de privacidad</a>.'
+              },
+              {
+                title: "Necesarias",
+                description:
+                  "Imprescindibles para que la web funcione correctamente (navegación, idioma, envío del formulario de contacto). No se pueden desactivar.",
+                linkedCategory: "necessary"
+              },
+              {
+                title: "Analítica",
+                description:
+                  "Google Analytics y Microsoft Clarity. Nos ayudan a entender cómo se usa la web para mejorarla. Los datos se tratan de forma agregada y no se activan sin tu consentimiento.",
+                linkedCategory: "analytics"
+              },
+              {
+                title: "Marketing",
+                description:
+                  "Meta Pixel. Mide la eficacia de nuestras campañas en Meta (Facebook/Instagram) y no se activa sin tu consentimiento.",
+                linkedCategory: "marketing"
+              },
+              {
+                title: "Más información",
+                description:
+                  'Consulta el detalle de cada cookie (nombre, finalidad, proveedor y duración) en la <a href="/politica-de-cookies">política de cookies</a>.'
+              }
+            ]
+          }
+        }
+      }
+    },
 
-  const banner = document.createElement("aside");
-  banner.className = "archon-consent";
-  banner.setAttribute("role", "dialog");
-  banner.setAttribute("aria-label", isEnglish() ? "Analytics preference" : "Preferencia de analítica");
-  banner.innerHTML = isEnglish()
-    ? '<p>We use Google Analytics to understand how the site is used. You can accept or decline analytics cookies. <a href="/privacidad">Privacy</a>.</p><div class="archon-consent__actions"><button type="button" data-choice="accepted">Accept analytics</button><button type="button" data-choice="rejected">Decline</button></div>'
-    : '<p>Usamos Google Analytics para entender cómo se utiliza la web. Puedes aceptar o rechazar las cookies de analítica. <a href="/privacidad">Privacidad</a>.</p><div class="archon-consent__actions"><button type="button" data-choice="accepted">Aceptar analítica</button><button type="button" data-choice="rejected">Rechazar</button></div>';
-  banner.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-choice]");
-    if (!button) return;
-    choice = button.dataset.choice;
-    save(choice);
+    onFirstConsent: updateGtagConsent,
+    onConsent: updateGtagConsent,
+    onChange: updateGtagConsent
   });
-  document.body.append(banner);
 })();
