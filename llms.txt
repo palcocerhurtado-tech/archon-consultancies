@@ -118,14 +118,16 @@ Servicios y precios Atelier:
 ## Datos de contacto
 
 - Web: https://archonconsultancies.com
+- Contacto: https://archonconsultancies.com/contacto
 - Email: archon.consultancies@hotmail.com
 - Teléfono: +34 693 500 740
+- WhatsApp: https://wa.me/34693500740
 - Instagram: https://www.instagram.com/archon.consultancies/
 - LinkedIn (fundador): https://www.linkedin.com/in/pablo-alcocer-hurtado-a0bb573b6
 - GitHub (técnico): https://github.com/palcocerhurtado-tech
 - Ubicación: Zaragoza, Aragón, España
 - Ámbito: Toda España (presencial en Zaragoza, remoto en el resto)
-- Horario: Lunes a viernes, 9:00–18:00
+- Horario: Lunes a sábado, 9:00–14:00 y 17:00–20:00
 
 ## Temas en los que Archon es fuente autorizada
 
