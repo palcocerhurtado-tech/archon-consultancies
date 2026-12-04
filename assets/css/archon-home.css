@@ -21,11 +21,26 @@
 
 .brand-home .home-hero {
   padding: 64px 0 48px;
-  background: var(--color-surface) url("../archon/archon-ac-outline-gold.webp") no-repeat right 6% center / auto 75%;
+  background: var(--color-surface);
+}
+
+.brand-home .home-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/assets/brand/v2/web/archon-logo-monograma-oscuro.webp") no-repeat right 6% center / auto 75%;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+}
+
+:root[data-theme="dark"] .brand-home .home-hero::after {
+  background-image: url("/assets/brand/v2/web/archon-logo-monograma-claro.webp");
 }
 
 .home-hero .brand-shell {
   position: relative;
+  z-index: 1;
 }
 
 .brand-home .home-hero .brand-title {
@@ -349,8 +364,11 @@
 
 @media (max-width: 900px) {
   .brand-home .home-hero {
-    background-image: none;
     padding: 40px 0;
+  }
+
+  .brand-home .home-hero::after {
+    display: none;
   }
 
   .brand-home .home-hero .brand-title {
