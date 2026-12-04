@@ -3,6 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied',
+  wait_for_update: 500
+});
+</script>
+<script type="text/plain" data-category="analytics" data-service="Google Analytics" async src="https://www.googletagmanager.com/gtag/js?id=G-1DEHH0QHZ5"></script>
+<script type="text/plain" data-category="analytics" data-service="Google Analytics">
+gtag('js', new Date());
+gtag('config', 'G-1DEHH0QHZ5', { anonymize_ip: true });
+</script>
+<script type="text/plain" data-category="analytics" data-service="Microsoft Clarity">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "znem090iaj");
+</script>
+<script type="text/plain" data-category="marketing" data-service="Meta Pixel">
+!function(f,b,e,v,n,t,s){
+  if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+  t=b.createElement(e);t.async=!0;t.src=v;
+  s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)
+}(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '3716841085145067');
+fbq('track', 'PageView');
+</script>
 <meta name="description" content="Artículos, redes, guiones, blog, páginas comerciales y contenido SEO/GEO para empresas de Zaragoza con estrategia, criterio de marca y medición.">
 <meta name="author" content="Archon Consultancies">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -18,7 +51,6 @@
 <meta name="theme-color" content="#F4F1EC">
 <title>Creación de contenido para empresas en Zaragoza | Archon</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" sizes="192x192" href="favicon-192.png">
-<link rel="preload" as="image" type="image/webp" href="assets/archon/archon-ac-solid-gold.webp" fetchpriority="high">
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&family=Inter:wght@400;700;800&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&family=Inter:wght@400;700;800&display=optional"></noscript>
 <link rel="stylesheet" href="assets/css/archon-brand.css"><link rel="preload" href="assets/css/archon-chatbot.css?v=20260419e" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -177,14 +209,20 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="/assets/css/archon-consent.css?v=20260908">
-<link rel="stylesheet" href="/assets/css/archon-polish.css?v=20261022">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.3.0/dist/cookieconsent.css" as="style" integrity="sha384-J2G7WCDaSVMf7TcKzuKtLDOeYx0euWJAKBZwt+oKF3cTeiZUFc1B3OrsXktUVRXy" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.3.0/dist/cookieconsent.css" integrity="sha384-J2G7WCDaSVMf7TcKzuKtLDOeYx0euWJAKBZwt+oKF3cTeiZUFc1B3OrsXktUVRXy" crossorigin="anonymous"></noscript>
+<link rel="preload" href="/assets/css/archon-cookieconsent.css?v=20261203" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/assets/css/archon-cookieconsent.css?v=20261203"></noscript>
+<link rel="preload" href="/assets/css/archon-polish.css?v=20261022" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/assets/css/archon-polish.css?v=20261022"></noscript>
+<link rel="preload" href="/assets/css/archon-whatsapp.css?v=20261203" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/assets/css/archon-whatsapp.css?v=20261203"></noscript>
 </head>
 <body class="archon-rebrand">
 <header class="brand-topbar">
   <div class="brand-shell brand-nav">
     <a class="brand-logo" href="/" aria-label="Archon Consultancies">
-      <img class="brand-logo-mark" src="assets/archon/logo-ac-star.png" alt="Archon Consultancies" loading="eager" fetchpriority="high">
+      <img class="brand-logo-mark" src="assets/archon/logo-ac-star.webp" alt="Archon Consultancies" width="801" height="472" loading="eager" fetchpriority="high">
     </a>
     <nav class="brand-nav-links" aria-label="Navegación principal">
       <a href="/">Inicio</a>
@@ -205,7 +243,7 @@
   </div>
 </header>
 <main id="main-content">
-  <section class="brand-hero"><div class="brand-shell brand-hero-grid"><div><p class="brand-eyebrow">Archon Atelier</p><h1 class="brand-title">Creación de contenido para empresas en Zaragoza</h1><div class="brand-answer-block"><p class="brand-eyebrow">Respuesta directa</p><p>Archon crea contenido para empresas de Zaragoza que necesitan explicar mejor lo que hacen: artículos, posts, guiones, calendarios editoriales, páginas comerciales, contenido SEO/GEO y materiales de marca alineados con una estrategia clara.</p><ul class="brand-list"><li>Artículos, blog, páginas de servicio y FAQs comerciales.</li><li>Posts para LinkedIn, Instagram, newsletters y guiones de vídeo.</li><li>Contenido pensado para humanos, Google y motores de respuesta basados en IA.</li></ul><a class="brand-link" href="/contacto">Solicitar diagnóstico</a></div><div class="brand-btn-row"><a class="brand-btn brand-btn--accent" href="/contacto">Reservar auditoría</a><a class="brand-btn brand-btn--ghost" href="/zaragoza">Ver Archon en Zaragoza</a></div></div><aside class="brand-hero-panel"><picture><source srcset="assets/archon/archon-ac-outline-gold.webp" type="image/webp"><img class="brand-logo-watermark" src="assets/archon/archon-ac-outline-gold.png" alt="" aria-hidden="true" loading="lazy" width="600" height="557"></picture><p class="brand-eyebrow">Base local</p><h2 class="brand-title brand-title--small">Zaragoza como base. España como alcance.</h2><p>Trabajamos con pymes, ecommerce y empresas de servicios que necesitan menos fricción, más claridad y sistemas digitales medibles.</p></aside></div></section>
+  <section class="brand-hero"><div class="brand-shell brand-hero-grid"><div><p class="brand-eyebrow">Archon Atelier</p><h1 class="brand-title">Creación de contenido para empresas en Zaragoza</h1><div class="brand-answer-block"><p class="brand-eyebrow">Respuesta directa</p><p>Archon crea contenido para empresas de Zaragoza que necesitan explicar mejor lo que hacen: artículos, posts, guiones, calendarios editoriales, páginas comerciales, contenido SEO/GEO y materiales de marca alineados con una estrategia clara.</p><ul class="brand-list"><li>Artículos, blog, páginas de servicio y FAQs comerciales.</li><li>Posts para LinkedIn, Instagram, newsletters y guiones de vídeo.</li><li>Contenido pensado para humanos, Google y motores de respuesta basados en IA.</li></ul><a class="brand-link" href="/contacto">Solicitar diagnóstico</a></div><div class="brand-btn-row"><a class="brand-btn brand-btn--accent" href="/contacto">Reservar auditoría</a><a class="brand-btn brand-btn--ghost" href="/zaragoza">Ver Archon en Zaragoza</a></div></div><aside class="brand-hero-panel"><picture><source srcset="assets/archon/archon-ac-outline-gold.webp" type="image/webp"><img class="brand-logo-watermark" src="assets/archon/archon-ac-outline-gold.webp" alt="" aria-hidden="true" loading="lazy" width="600" height="557"></picture><p class="brand-eyebrow">Base local</p><h2 class="brand-title brand-title--small">Zaragoza como base. España como alcance.</h2><p>Trabajamos con pymes, ecommerce y empresas de servicios que necesitan menos fricción, más claridad y sistemas digitales medibles.</p></aside></div></section>
   <section class="brand-section brand-section--compact"><div class="brand-shell"><div class="brand-local-trust"><h2>Consultoría IA y marketing para empresas de Zaragoza</h2><p>Trabajamos con pymes, ecommerce, negocios de servicios y empresas locales que necesitan automatizar procesos, mejorar su comunicación y construir sistemas digitales medibles. Nuestro enfoque combina diagnóstico, estrategia, implementación y mantenimiento.</p><div class="brand-chip-row"><span class="brand-chip">Zaragoza</span><span class="brand-chip">Aragón</span><span class="brand-chip">Pymes</span><span class="brand-chip">Ecommerce</span><span class="brand-chip">Servicios profesionales</span><span class="brand-chip">Automatización</span><span class="brand-chip">IA aplicada</span><span class="brand-chip">Marketing inteligente</span><span class="brand-chip">Creación de contenido</span><span class="brand-chip">SEO/GEO</span></div></div></div></section>
   <section class="brand-section"><div class="brand-shell"><p class="brand-eyebrow">Servicios</p><h2 class="brand-title">Servicios principales</h2><table class="brand-service-table"><thead><tr><th>Área</th><th>Qué hacemos</th><th>Resultado esperado</th></tr></thead><tbody><tr><td>Blog y SEO</td><td>Artículos, clusters, FAQs y páginas comerciales con intención clara.</td><td>Autoridad temática y tráfico cualificado.</td></tr>
 <tr><td>Redes y marca</td><td>Posts LinkedIn, Instagram, guiones, calendario editorial y tono.</td><td>Comunicación constante sin improvisar.</td></tr>
@@ -233,7 +271,7 @@
 <footer class="brand-footer">
   <div class="brand-shell brand-footer-grid">
     <div>
-      <img src="assets/archon/logo-ac-star-white.png" class="brand-footer-logo" alt="Archon Consultancies" loading="lazy" width="160" height="160">
+      <img src="assets/archon/logo-ac-star-white.webp" class="brand-footer-logo" alt="Archon Consultancies" loading="lazy" width="160" height="94">
       <strong>Archon Consultancies</strong>
       <p>IA, operaciones y marketing estratégico desde Zaragoza.</p>
       <p><a href="mailto:archon.consultancies@hotmail.com">archon.consultancies@hotmail.com</a> · <a href="tel:+34693500740">+34 693 500 740</a></p>
@@ -254,6 +292,7 @@
       <a href="https://github.com/palcocerhurtado-tech" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Pablo Alcocer Hurtado — proyectos técnicos de Archon Intelligence">GitHub</a>
     </nav>
   </div>
+<a href="/politica-de-cookies">Política de cookies</a> · <a href="#" data-cc="show-preferencesModal">Configurar cookies</a>
 </footer>
 <script>
 (function(){
@@ -273,7 +312,12 @@
 })();
 </script>
 <script src="assets/js/archon-chatbot.js?v=20260419e" defer></script>
-  <script src="/assets/js/archon-consent.js?v=20260908" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.3.0/dist/cookieconsent.umd.js" integrity="sha384-IcEhyS/6Gw/4ltNrdjg54dtIIW42QAapmyUllUalmQ2Exmd8docXcuKnUVMIC7I6" crossorigin="anonymous" defer></script>
+<script src="/assets/js/archon-consent.js?v=20261203" defer></script>
+<script src="/assets/js/tracking.js?v=20261203" defer></script>
 <script src="/assets/js/archon-polish.js?v=20261022" defer></script>
+<a class="archon-whatsapp-btn" href="https://wa.me/34693500740?text=Hola%2C%20vengo%20de%20vuestra%20web%20y%20me%20gustar%C3%ADa%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Archon Consultancies">
+<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 4C9.373 4 4 9.373 4 16c0 2.323.654 4.494 1.79 6.35L4 28l5.84-1.74A11.93 11.93 0 0 0 16 28c6.627 0 12-5.373 12-12S22.627 4 16 4Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11.4 10.9c.24-.01.5-.01.73 0 .23.01.53-.08.84.63.32.78.98 2.34 1.07 2.51.09.17.15.37.03.6-.12.23-.18.37-.36.57-.18.2-.37.43-.53.58-.17.16-.35.34-.15.68.2.36.93 1.53 2 2.47 1.38 1.22 2.54 1.6 2.9 1.78.37.18.59.15.8-.09.25-.29.9-1.03 1.14-1.39.24-.35.47-.3.79-.18.33.12 2.07.97 2.43 1.15.36.18.6.27.68.42.09.15.09.85-.21 1.67-.3.82-1.75 1.62-2.41 1.72-.6.09-1.35.13-2.18-.14-.5-.16-1.13-.37-1.96-.72-3.44-1.49-5.68-4.97-5.86-5.21-.18-.24-1.43-1.9-1.43-3.61 0-1.71.9-2.55 1.21-2.9Z" fill="currentColor"/></svg>
+</a>
 </body>
 </html>

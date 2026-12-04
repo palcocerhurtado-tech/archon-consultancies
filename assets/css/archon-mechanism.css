@@ -16,9 +16,9 @@ body.has-mechanism { background:var(--color-bg,#f4f1ec); }
 .mechanism-ready .mechanism-stage { position:sticky; top:var(--mechanism-header,96px); height:calc(100svh - var(--mechanism-header,96px)); min-height:0; }
 .mechanism-shell { width:min(100% - 64px,1440px); margin:auto; height:100%; display:grid; grid-template-columns:minmax(200px,.75fr) minmax(0,2fr); gap:24px; align-items:center; }
 .mechanism-copy { z-index:1; padding-block:40px; align-self:center; }
-.mechanism-index { font:11px var(--font-brand-mono); color:#7c6336; letter-spacing:.15em; text-transform:uppercase; margin:0 0 34px; }
+.mechanism-index { font:11px var(--font-brand-mono); color:var(--color-accent); letter-spacing:.15em; text-transform:uppercase; margin:0 0 34px; }
 .mechanism-title { font:700 clamp(35px,4.1vw,66px)/1.02 var(--font-brand); letter-spacing:-.055em; margin:0 0 24px; }
-.mechanism-description { color:#4a4a4a; max-width:280px; font-size:15px; line-height:1.65; }
+.mechanism-description { color:var(--color-text-muted); max-width:280px; font-size:15px; line-height:1.65; }
 .mechanism-art { width:100%; min-width:0; position:relative; aspect-ratio:2240/1870; }
 .mechanism-art>img { position:absolute; width:72.857%; height:auto; left:13.839%; top:5.882%; }
 .mechanism-art>img[hidden] { display:none; }
@@ -28,7 +28,7 @@ body.has-mechanism { background:var(--color-bg,#f4f1ec); }
 .mechanism-phase { font:12px var(--font-brand-mono); text-transform:uppercase; letter-spacing:.08em; }
 .mechanism-meter { height:2px; background:var(--color-line,#e9e4dc); margin-top:14px; overflow:hidden; }
 .mechanism-meter span { display:block; height:100%; background:#a8884b; transform:scaleX(0); transform-origin:left; }
-.mechanism-counter { float:right; color:#7c6336; font:12px var(--font-brand-mono); }
+.mechanism-counter { float:right; color:var(--color-accent); font:12px var(--font-brand-mono); }
 .mechanism-cue { position:absolute; bottom:22px; left:32px; color:#655b4b; font:10px var(--font-brand-mono); letter-spacing:.1em; text-transform:uppercase; }
 .has-mechanism .brand-section { border-top:1px solid rgba(11,11,11,.12); }
 .mechanism[data-mechanism="atelier"] .mechanism-title { font-size:clamp(42px,5vw,78px); }
@@ -92,7 +92,7 @@ body.has-mechanism { background:var(--color-bg,#f4f1ec); }
 .home-hero-copy { min-width:0; }
 .brand-home.has-mechanism .home-hero .brand-title { font-size:clamp(44px,5.6vw,88px); max-width:780px; }
 .archon-core { --core-open:0; position:sticky; top:140px; min-width:0; margin:18px 0 0; align-self:start; }
-.core-registration,.core-caption { display:flex; justify-content:space-between; gap:20px; color:#7c6336; font:9px var(--font-brand-mono); letter-spacing:.12em; text-transform:uppercase; }
+.core-registration,.core-caption { display:flex; justify-content:space-between; gap:20px; color:var(--color-accent); font:9px var(--font-brand-mono); letter-spacing:.12em; text-transform:uppercase; }
 .core-registration { padding-bottom:18px; border-bottom:1px solid rgba(168,136,75,.35); }
 .core-stage { position:relative; aspect-ratio:1; perspective:900px; isolation:isolate; }
 .core-axis { position:absolute; background:rgba(168,136,75,.18); pointer-events:none; }
