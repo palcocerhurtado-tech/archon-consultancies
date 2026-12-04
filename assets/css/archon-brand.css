@@ -267,7 +267,7 @@ body.archon-rebrand::before{
   bottom:-60px;
   width:340px;
   height:340px;
-  background:url('/assets/brand/v2/web/archon-simbolo-estrella.png') no-repeat center/contain;
+  background:url('/assets/brand/v2/web/archon-simbolo-estrella.webp') no-repeat center/contain;
   opacity:0.05;
   pointer-events:none;
   z-index:0;
@@ -501,7 +501,7 @@ body.archon-rebrand::before{
   bottom:-20px;
   width:160px;
   height:160px;
-  background:url('/assets/brand/v2/web/archon-simbolo-estrella.png') no-repeat center/contain;
+  background:url('/assets/brand/v2/web/archon-simbolo-estrella.webp') no-repeat center/contain;
   opacity:0.07;
   pointer-events:none;
   z-index:0;
@@ -1018,7 +1018,7 @@ body.archon-rebrand::before{
   transform:translateY(-50%);
   width:280px;
   height:280px;
-  background:url('/assets/brand/v2/web/archon-simbolo-estrella.png') no-repeat center/contain;
+  background:url('/assets/brand/v2/web/archon-simbolo-estrella.webp') no-repeat center/contain;
   opacity:0.06;
   pointer-events:none;
 }
