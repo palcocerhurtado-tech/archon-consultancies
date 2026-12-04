@@ -10,8 +10,8 @@
   align-items: center;
   justify-content: center;
   background: var(--color-footer, #0B0B0B);
-  color: var(--color-accent, #A8884B);
-  border: 1.5px solid var(--color-accent, #A8884B);
+  color: var(--color-accent, #CFB53B);
+  border: 1.5px solid var(--color-accent, #CFB53B);
   border-radius: 50%;
   box-shadow: 0 10px 30px rgba(11, 11, 11, 0.28);
   z-index: 8000;
@@ -23,7 +23,7 @@
 .archon-whatsapp-btn:focus-visible {
   transform: translateY(-2px);
   box-shadow: 0 14px 36px rgba(11, 11, 11, 0.34);
-  outline: 2px solid var(--color-accent, #A8884B);
+  outline: 2px solid var(--color-accent, #CFB53B);
   outline-offset: 3px;
 }
 
