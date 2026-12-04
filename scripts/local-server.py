@@ -55,10 +55,14 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return None
 
         fs_path = self.translate_path(path)
-        if path != "/" and not os.path.isdir(fs_path) and not os.path.exists(fs_path):
+        if path != "/" and not path.endswith("/"):
+            # Un archivo "ruta.html" tiene prioridad sobre una carpeta
+            # "ruta/" del mismo nombre (p.ej. blog.html vs blog/, casos.html
+            # vs casos/): asi es como Vercel resuelve cleanUrls en produccion.
             candidate = fs_path + ".html"
             if os.path.exists(candidate):
                 self.path = path + ".html" + (("?" + parsed.query) if parsed.query else "")
+                return super().send_head()
 
         return super().send_head()
 
