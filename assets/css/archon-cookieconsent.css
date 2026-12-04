@@ -7,31 +7,31 @@
   --cc-overlay-bg: rgba(11, 11, 11, 0.6);
   --cc-z-index: 9999;
 
-  --cc-btn-primary-bg: #A8884B;
+  --cc-btn-primary-bg: #CFB53B;
   --cc-btn-primary-color: #0B0B0B;
-  --cc-btn-primary-border-color: #A8884B;
-  --cc-btn-primary-hover-bg: #C9A86A;
+  --cc-btn-primary-border-color: #CFB53B;
+  --cc-btn-primary-hover-bg: #B69F34;
   --cc-btn-primary-hover-color: #0B0B0B;
-  --cc-btn-primary-hover-border-color: #C9A86A;
+  --cc-btn-primary-hover-border-color: #B69F34;
 
   --cc-btn-secondary-bg: #17160F;
   --cc-btn-secondary-color: #F4F1EC;
-  --cc-btn-secondary-border-color: #A8884B;
+  --cc-btn-secondary-border-color: #CFB53B;
   --cc-btn-secondary-hover-bg: #1F1D14;
   --cc-btn-secondary-hover-color: #F4F1EC;
-  --cc-btn-secondary-hover-border-color: #C9A86A;
+  --cc-btn-secondary-hover-border-color: #CFB53B;
 
   --cc-btn-border-radius: 2px;
   --cc-modal-border-radius: 2px;
 
-  --cc-toggle-on-bg: #A8884B;
+  --cc-toggle-on-bg: #CFB53B;
   --cc-toggle-off-bg: #4A4A4A;
   --cc-toggle-on-knob-bg: #0B0B0B;
   --cc-toggle-off-knob-bg: #F4F1EC;
   --cc-toggle-readonly-bg: #2A281F;
   --cc-toggle-readonly-knob-bg: #B9B2A6;
 
-  --cc-link-color: #C9A86A;
+  --cc-link-color: #CFB53B;
   --cc-cookie-category-block-bg: #141310;
   --cc-cookie-category-block-border: rgba(244, 241, 236, 0.12);
   --cc-cookie-category-block-hover-bg: #1A1813;
