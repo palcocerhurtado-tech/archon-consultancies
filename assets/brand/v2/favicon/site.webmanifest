@@ -1,0 +1,25 @@
+{
+  "name": "Archon Consultancies",
+  "short_name": "Archon",
+  "icons": [
+    {
+      "src": "/assets/brand/v2/favicon/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/brand/v2/favicon/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/brand/v2/favicon/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "theme_color": "#0B0B0B",
+  "background_color": "#F4F1EC",
+  "display": "browser"
+}
