@@ -39,10 +39,10 @@
   };
 
   const themes = {
-    archon: { bg: "#F4F1EC", panel: "#FFFFFF", text: "#0B0B0B", muted: "#4A4A4A", accent: "#A8884B", line: "rgba(11,11,11,0.18)" },
+    archon: { bg: "#F4F1EC", panel: "#FFFFFF", text: "#0B0B0B", muted: "#4A4A4A", accent: "#7C6D28", line: "rgba(11,11,11,0.18)" },
     water: { bg: "#ECF5F4", panel: "#FFFFFF", text: "#09252A", muted: "#416268", accent: "#276872", line: "rgba(39,104,114,0.22)" },
     fire: { bg: "#F8EFEC", panel: "#FFFFFF", text: "#2A0E09", muted: "#70483F", accent: "#B74837", line: "rgba(183,72,55,0.22)" },
-    mono: { bg: "#0B0B0B", panel: "#171717", text: "#F4F1EC", muted: "#B8B2A8", accent: "#A8884B", line: "rgba(244,241,236,0.22)" }
+    mono: { bg: "#0B0B0B", panel: "#171717", text: "#F4F1EC", muted: "#B8B2A8", accent: "#CFB53B", line: "rgba(244,241,236,0.22)" }
   };
 
   const sizes = {

@@ -31,7 +31,7 @@ form[aria-busy="true"] input[type="submit"] {
 }
 
 .brand-form :is(input, textarea, select, button):focus-visible {
-  outline: 2px solid var(--color-accent, #7c6336);
+  outline: 2px solid var(--color-accent-text, #7C6D28);
   outline-offset: 3px;
 }
 

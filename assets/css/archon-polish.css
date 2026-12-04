@@ -33,7 +33,7 @@
 .archon-scroll-progress-fill{
   height:100%;
   width:0%;
-  background:var(--color-accent, #A8884B);
+  background:var(--color-brand-gold, #CFB53B);
   transition:width 0.1s linear;
 }
 
@@ -47,7 +47,7 @@
   height:44px;
   border-radius:50%;
   border:1px solid rgba(11,11,11,0.14);
-  background:var(--color-accent, #A8884B);
+  background:var(--color-brand-gold, #CFB53B);
   color:#0B0B0B;
   font-size:18px;
   line-height:1;
@@ -65,7 +65,7 @@
 .archon-back-to-top:hover,
 .archon-search-trigger:hover,
 .archon-theme-toggle:hover{
-  background:var(--color-accent-dark, #7C6336);
+  background:#B69F34;
   color:#F4F1EC;
 }
 .archon-back-to-top{
@@ -208,7 +208,7 @@
 }
 .archon-search-result:hover,
 .archon-search-result.is-active{
-  background:rgba(168,136,75,0.14);
+  background:rgba(207,181,59,0.14);
 }
 .archon-search-result-title{
   font-weight:700;
