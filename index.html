@@ -46,8 +46,6 @@ fbq('track', 'PageView');
 <link rel="alternate" hreflang="es" href="https://archonconsultancies.com/">
 <link rel="alternate" hreflang="en" href="https://archonconsultancies.com/?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://archonconsultancies.com/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Archon Consultancies">
 <meta property="og:locale" content="es_ES">
@@ -71,8 +69,6 @@ fbq('track', 'PageView');
 <link rel="icon" type="image/png" href="/assets/brand/v2/favicon/favicon-48.png" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/brand/v2/favicon/apple-touch-icon.png">
 <link rel="manifest" href="/assets/brand/v2/favicon/site.webmanifest">
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&amp;family=Inter:wght@400;700;800&amp;display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&amp;family=Inter:wght@400;700;800&amp;display=optional"></noscript>
 <link rel="stylesheet" href="assets/css/archon-brand.css?v=20261204">
 <link rel="stylesheet" href="assets/css/archon-home.css?v=20261204">
 <link rel="preload" href="assets/css/archon-chatbot.css?v=20261204" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -339,6 +335,7 @@ fbq('track', 'PageView');
 <link rel="stylesheet" href="/assets/css/archon-mechanism.css?v=20261204">
 <link rel="preload" href="/assets/css/archon-whatsapp.css?v=20261204" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="/assets/css/archon-whatsapp.css?v=20261204"></noscript>
+<link rel="stylesheet" href="assets/css/archon-compliance.css">
 </head>
 <!-- Confirmed contact submission; the native form remains available without JavaScript. -->
 <body class="archon-rebrand brand-home has-mechanism">
@@ -617,7 +614,8 @@ fbq('track', 'PageView');
         <label class="brand-label" data-es="Qué te gustaría mejorar" data-en="What you would like to improve" for="home-message">Qué te gustaría mejorar</label>
         <textarea id="home-message" name="message" required maxlength="5000"></textarea>
         <p class="home-note" data-es="Usaremos tus datos para atender esta solicitud. <a class=&quot;brand-link&quot; href=&quot;/privacidad&quot;>Privacidad</a>." data-en="We will use your details to respond to this enquiry. <a class=&quot;brand-link&quot; href=&quot;/privacidad&quot;>Privacy</a>.">Usaremos tus datos para atender esta solicitud. <a class="brand-link" href="/privacidad">Privacidad</a>.</p>
-        <button class="brand-btn brand-btn--accent" data-es="Solicitar diagnóstico gratuito" data-en="Request a free consultation" type="submit">Solicitar diagnóstico gratuito</button>
+        <label class="legal-consent"><input type="checkbox" name="privacy_consent" required><span>He leído y acepto la <a href="privacidad.html">política de privacidad</a>. Uso mis datos solo para responder a mi solicitud.</span></label>
+<button class="brand-btn brand-btn--accent" data-es="Solicitar diagnóstico gratuito" data-en="Request a free consultation" type="submit">Solicitar diagnóstico gratuito</button>
       </form>
     </div>
   </section>
