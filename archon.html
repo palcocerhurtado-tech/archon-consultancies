@@ -1,14 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-1DEHH0QHZ5"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-1DEHH0QHZ5');
-</script>
+<script src="assets/js/archon-consent.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Landing experimental de Archon Consultancies sobre IA y automatización operativa.">
@@ -27,7 +20,6 @@ gtag('config', 'G-1DEHH0QHZ5');
 <title>Archon Consultancies | Landing experimental</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" sizes="192x192" href="favicon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Share+Tech+Mono&family=Bebas+Neue&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <!-- chatbot desactivado -->
 <!-- <link rel="stylesheet" href="assets/css/archon-chatbot.css"> -->
 <style>
@@ -469,6 +461,8 @@ footer{
   .footer-links{flex-wrap:wrap;justify-content:center}
 }
 </style>
+<link rel="stylesheet" href="assets/css/archon-fonts.css">
+<link rel="stylesheet" href="assets/css/archon-legal.css">
 </head>
 <body>
 
@@ -665,7 +659,8 @@ footer{
         <option>Otra plataforma</option>
         <option>No tengo tienda online aun</option>
       </select>
-      <button type="submit" class="audit-submit">Preparar solicitud</button>
+      <label class="legal-consent"><input type="checkbox" name="privacy_consent" required><span>He leído y acepto la <a href="privacidad.html">política de privacidad</a>. Uso mis datos solo para responder a mi solicitud.</span></label>
+<button type="submit" class="audit-submit">Preparar solicitud</button>
     </form>
     <p class="formnote">Se abre un borrador de correo con tu resumen para que puedas enviarlo en un clic.</p>
     <p class="audit-disclaimer reveal">33 minutos. Completamente gratuito. Sin presion comercial posterior.</p>
@@ -686,6 +681,7 @@ footer{
     <li><a href="https://github.com/palcocerhurtado-tech/quantbot" target="_blank">GitHub</a></li>
   </ul>
   <div class="footer-copy">© 2026 Archon Consultancies — Zaragoza</div>
+<div class="legal-links"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></div>
 </footer>
 
 <script>
