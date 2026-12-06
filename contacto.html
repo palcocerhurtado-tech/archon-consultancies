@@ -44,8 +44,6 @@ fbq('track', 'PageView');
 <link rel="alternate" hreflang="es" href="https://archonconsultancies.com/contacto">
 <link rel="alternate" hreflang="en" href="https://archonconsultancies.com/contacto?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://archonconsultancies.com/contacto">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Archon Consultancies">
 <meta property="og:locale" content="es_ES">
@@ -69,8 +67,6 @@ fbq('track', 'PageView');
 <link rel="icon" type="image/png" href="/assets/brand/v2/favicon/favicon-48.png" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/brand/v2/favicon/apple-touch-icon.png">
 <link rel="manifest" href="/assets/brand/v2/favicon/site.webmanifest">
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&family=Inter:wght@400;700;800&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&family=Inter:wght@400;700;800&display=optional"></noscript>
 <link rel="stylesheet" href="assets/css/archon-brand.css?v=20261204">
 <link rel="preload" href="assets/css/archon-chatbot.css?v=20261204" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="assets/css/archon-chatbot.css?v=20261204"></noscript>
@@ -223,6 +219,7 @@ fbq('track', 'PageView');
 <noscript><link rel="stylesheet" href="/assets/css/archon-polish.css?v=20261204"></noscript>
 <link rel="preload" href="/assets/css/archon-whatsapp.css?v=20261204" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="/assets/css/archon-whatsapp.css?v=20261204"></noscript>
+<link rel="stylesheet" href="assets/css/archon-compliance.css">
 </head>
 <!-- Confirmed contact submission; the native form remains available without JavaScript. -->
 <body class="archon-rebrand">
@@ -299,7 +296,8 @@ fbq('track', 'PageView');
           <label for="contacto-mensaje" class="brand-label">Mensaje</label>
           <textarea id="contacto-mensaje" name="mensaje" placeholder="Qué quieres ordenar, automatizar o comunicar" required aria-required="true"></textarea>
           <p class="contact-privacy">Usaremos tus datos para atender esta solicitud. <a class="brand-link" href="/privacidad">Privacidad</a>.</p>
-          <button class="brand-btn brand-btn--accent" type="submit">Solicitar diagnóstico gratuito</button>
+          <label class="legal-consent"><input type="checkbox" name="privacy_consent" required><span>He leído y acepto la <a href="privacidad.html">política de privacidad</a>. Uso mis datos solo para responder a mi solicitud.</span></label>
+<button class="brand-btn brand-btn--accent" type="submit">Solicitar diagnóstico gratuito</button>
         </form>
       </div>
       <div class="brand-card brand-card--accent brand-card--logo-space">
@@ -321,7 +319,7 @@ fbq('track', 'PageView');
       <span class="brand-card-label">Ubicación</span>
       <h2>Dónde estamos</h2>
       <p class="brand-lead">Base en Zaragoza, España. Trabajamos en remoto con empresas de toda España; las visitas presenciales se valoran caso a caso.</p>
-      <iframe class="brand-map" src="https://www.google.com/maps?q=Zaragoza,Arag%C3%B3n,Espa%C3%B1a&output=embed" width="600" height="450" loading="lazy" title="Mapa de Zaragoza" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <p class="brand-map-link"><a href="https://www.google.com/maps?q=Zaragoza,Arag%C3%B3n,Espa%C3%B1a" target="_blank" rel="noopener" style="color:#7aff5d">Ver ubicación en Google Maps (Zaragoza)</a></p>
     </div>
   </section>
 </main>
