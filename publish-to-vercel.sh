@@ -27,7 +27,8 @@ unset GEMINI_KEY
 
 vercel link
 
-for ENV in development preview production; do
+# --sensitive solo se admite en preview y production (no en development).
+for ENV in preview production; do
   vercel env add GEMINI_API_KEY "$ENV" --sensitive --force < "$TMP_FILE"
 done
 
