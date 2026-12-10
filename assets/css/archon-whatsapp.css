@@ -47,8 +47,9 @@ body.archon-consent-open .archon-whatsapp-btn {
     bottom: 14px;
   }
 
-  /* Deja aire bajo los formularios para que el botón flotante no tape el envío */
-  .brand-form {
-    padding-bottom: 72px;
+  /* Sin aire extra bajo el formulario (dejaba un hueco vacío antes del pie).
+     Al enfocar el botón de envío, el desplazamiento lo deja por encima del botón flotante. */
+  .brand-form .brand-btn--accent {
+    scroll-margin-bottom: 96px;
   }
 }
