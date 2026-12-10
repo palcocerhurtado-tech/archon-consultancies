@@ -79,6 +79,11 @@
   border-top: 1px solid var(--color-line);
 }
 
+/* El pie tiene el mismo fondo oscuro: sin este ajuste, el espacio entre el formulario y el logo del pie parece un hueco vacío. */
+.brand-home #contacto {
+  padding-bottom: 24px;
+}
+
 .brand-home .home-band {
   background: var(--color-surface);
 }

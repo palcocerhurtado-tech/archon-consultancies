@@ -990,7 +990,7 @@ body.archon-rebrand::before{
 
 .brand-footer-grid{
   display:grid;
-  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-columns:minmax(0,1fr) minmax(0,2fr);
   gap:28px;
   align-items:start;
 }
@@ -1008,6 +1008,11 @@ body.archon-rebrand::before{
   padding:48px 0;
   background:var(--color-footer);
   color:#FFFFFF;
+}
+
+/* El enlace de cookies va fuera de .brand-shell en las páginas: lo alineamos con el resto del pie. */
+.brand-footer > a:first-of-type{
+  margin-left:calc((100% - var(--space-shell)) / 2);
 }
 
 .brand-footer::after{
