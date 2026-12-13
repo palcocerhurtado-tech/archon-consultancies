@@ -1,6 +1,12 @@
 const MODEL = "gemini-2.5-flash";
 const GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
 const MAX_HISTORY_ITEMS = 10;
+const MAX_BODY_BYTES = 32 * 1024;
+const MAX_MESSAGE_CHARS = 2000;
+const MAX_PAGE_FIELD_CHARS = 500;
+const MAX_SUMMARY_CHARS = 4000;
+const MAX_CONTEXT_JSON_CHARS = 6000;
+const PUBLIC_ERROR_MESSAGE = "El asistente no está disponible en este momento. Inténtalo de nuevo en unos minutos.";
 const OCCULT_CLUES = [
   "Vqeqyunf gequzgn l geqf chzgb geqf",
   "15954911 , 35 , 8"
@@ -103,6 +109,15 @@ function normalizeString(value) {
   return typeof value === "string" ? value.trim() : "";
 }
 
+function clampText(value, maxChars) {
+  return normalizeString(value).slice(0, maxChars);
+}
+
+// Nunca devolvemos al cliente el estado exacto de Gemini: solo distinguimos cuota (429) del resto.
+function publicErrorStatus(upstreamStatus) {
+  return upstreamStatus === 429 ? 429 : 502;
+}
+
 function normalizeSecret(value) {
   return String(value || "")
     .normalize("NFD")
@@ -199,22 +214,22 @@ function buildContextParts(body) {
   if (page && (page.title || page.pathname || page.url)) {
     parts.push(
       "Contexto de pagina actual:\n" +
-        "title: " + normalizeString(page.title) + "\n" +
-        "pathname: " + normalizeString(page.pathname) + "\n" +
-        "url: " + normalizeString(page.url)
+        "title: " + clampText(page.title, MAX_PAGE_FIELD_CHARS) + "\n" +
+        "pathname: " + clampText(page.pathname, MAX_PAGE_FIELD_CHARS) + "\n" +
+        "url: " + clampText(page.url, MAX_PAGE_FIELD_CHARS)
     );
   }
 
   if (savedDiagnosis && savedDiagnosis.summaryText) {
     parts.push(
-      "Ultimo diagnostico guardado del usuario:\n" + normalizeString(savedDiagnosis.summaryText)
+      "Ultimo diagnostico guardado del usuario:\n" + clampText(savedDiagnosis.summaryText, MAX_SUMMARY_CHARS)
     );
   }
 
   if (mode === "diagnosis_enrichment" && diagnosisReport) {
     parts.push(
       "Diagnostico guiado base. Usalo como referencia principal para cerrar el borrador:\n" +
-        JSON.stringify(diagnosisReport)
+        JSON.stringify(diagnosisReport).slice(0, MAX_CONTEXT_JSON_CHARS)
     );
   }
 
@@ -336,10 +351,11 @@ async function callGeminiApi(params) {
       body: JSON.stringify(requestBody)
     });
   } catch (error) {
+    console.error("chat: Gemini no alcanzable");
     return {
       ok: false,
       status: 502,
-      errorMessage: "Could not reach Gemini API."
+      errorMessage: PUBLIC_ERROR_MESSAGE
     };
   }
 
@@ -348,13 +364,11 @@ async function callGeminiApi(params) {
   });
 
   if (!upstreamResponse.ok || !payload) {
+    console.error("chat: Gemini respondio con estado", upstreamResponse.status);
     return {
       ok: false,
-      status: upstreamResponse.status || 502,
-      errorMessage:
-        payload && payload.error && payload.error.message
-          ? payload.error.message
-          : "Gemini API request failed."
+      status: publicErrorStatus(upstreamResponse.status),
+      errorMessage: PUBLIC_ERROR_MESSAGE
     };
   }
 
@@ -497,6 +511,11 @@ export async function POST(request) {
     );
   }
 
+  const declaredLength = Number(request.headers.get("content-length") || 0);
+  if (declaredLength > MAX_BODY_BYTES) {
+    return jsonResponse({ error: "Request body too large." }, 413);
+  }
+
   let body;
   try {
     body = await request.json();
@@ -504,7 +523,7 @@ export async function POST(request) {
     return jsonResponse({ error: "Invalid JSON body." }, 400);
   }
 
-  const message = normalizeString(body && body.message);
+  const message = clampText(body && body.message, MAX_MESSAGE_CHARS);
   if (!message) {
     return jsonResponse({ error: "Message is required." }, 400);
   }
@@ -585,13 +604,8 @@ export async function POST(request) {
   }
 
   if (!parsed) {
-    return jsonResponse(
-      {
-        error: "The model did not return valid JSON.",
-        raw: assistantPayload.text
-      },
-      502
-    );
+    console.error("chat: el modelo no devolvio JSON valido");
+    return jsonResponse({ error: PUBLIC_ERROR_MESSAGE }, 502);
   }
 
   return jsonResponse(
