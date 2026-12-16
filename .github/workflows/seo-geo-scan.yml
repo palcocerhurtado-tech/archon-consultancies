@@ -1,0 +1,265 @@
+name: SEO geo scan
+
+# Every Wednesday, measure AI visibility: the agent asks the questions
+# Archon Consultancies's customers would ask an AI assistant (built from the tracked
+# keywords), answers them with real web search on the owner's own Claude
+# subscription, and records which answers cite archonconsultancies.com via the seo-manager
+# MCP. Google's AI Overview side needs no agent - the daily rank cron already
+# snapshots it. No PR - results land on the dashboard's AI-visibility section.
+#
+# WOKEN BY THE BACKEND (the seo-geo-scan repository_dispatch, see
+# api/cron/seo-dispatch), which tracks the weekly cadence itself and re-fires
+# until a run actually reports back. This used to be three crons on Wednesday
+# (06:27, 13:27, 20:27 UTC) purely to self-heal a trigger GitHub might drop -
+# and GitHub bills a full minute for every one of those attempts that woke a
+# runner only to find the scan already done.
+#
+# The remaining cron is a DEAD-MAN'S SWITCH for a backend that cannot dispatch
+# at all. It is the LAST of the old three, so on a healthy week the morning
+# dispatch has already run and the guard below exits in seconds.
+
+on:
+  repository_dispatch:
+    types: [seo-geo-scan]
+  schedule:
+    - cron: "27 20 * * 3" # Wednesdays 20:27 UTC - dead-man's switch only, see above
+  workflow_dispatch:
+
+concurrency:
+  group: seo-geo-scan
+  cancel-in-progress: false
+
+jobs:
+  geo-scan:
+    runs-on: ubuntu-latest
+    # continue-on-error at JOB level: a failure still runs the failure() steps
+    # and still reports to the dashboard rails, but the RUN concludes green so
+    # GitHub never emails the repo owner "Run failed". The dashboard Home
+    # banner / get_cron_health are the alerting surface for these runs.
+    continue-on-error: true
+    # 45, not 30: same turn budget as research, and Cursor's auto model paces
+    # roughly half the speed of the other agents (measured 2026-08-06).
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write
+      actions: read # the outcome report reads which step failed
+    steps:
+      - uses: actions/checkout@v4
+
+      # The dead-man's cron must not redo work the backend's dispatch already
+      # did earlier the same day. Best-effort: missing field, non-200, or a
+      # parse failure all read as "not run yet" so this check can never itself
+      # block a run.
+      - name: Skip if today's geo scan already ran
+        id: guard
+        env:
+          SEO_MCP_API_KEY: ${{ secrets.SEO_MCP_API_KEY }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          skip=0
+          # The ran-today check gates the SCHEDULED run only - now the
+          # dead-man's cron, historically the later of three daily retries.
+          # Either way it must not redo work an earlier trigger already did.
+          # It was never meant to gate an ON-DEMAND run, but it did
+          # - the check ignored github.event_name, so any repository_dispatch or
+          # workflow_dispatch arriving after a scheduled run that day was
+          # silently no-op'd, and the final step still reported ok=1. Approve a
+          # tool on a Wednesday and the build vanished for seven days; onboard a
+          # customer on a Monday and their first research never ran while the
+          # wizard promised "ideas in a few minutes" (2026-07-27).
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            code=$(curl -s -o /tmp/mode.json -w "%{http_code}" --max-time 30 \
+              -H "Authorization: Bearer $SEO_MCP_API_KEY" \
+              http://localhost:4005/api/project-mode) || code=unreachable
+            if [ "$code" = "200" ] && [ "$(jq -r '.ran_today."seo-geo-scan" // false' /tmp/mode.json 2>/dev/null)" = "true" ]; then
+              echo "Today's geo scan already ran - skipping this attempt."
+              skip=1
+            fi
+          fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+
+      # >>> agent-steps: resolve (GENERATED - edit scripts/agent-ci/ and regenerate; never edit between these markers)
+      - name: Resolve the coding agent
+        id: agent
+        if: steps.guard.outputs.skip == '0'
+        env:
+          SEO_MCP_API_KEY: ${{ secrets.SEO_MCP_API_KEY }}
+          CLAUDE_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
+        run: |
+          agent=""
+          code=$(curl -s -o /tmp/agent.json -w "%{http_code}" --max-time 30 \
+            -H "Authorization: Bearer $SEO_MCP_API_KEY" \
+            http://localhost:4005/api/project-mode) || code=unreachable
+          [ "$code" = "200" ] && agent=$(jq -r '.agent // empty' /tmp/agent.json 2>/dev/null)
+          if [ -z "$agent" ] || [ "$agent" = "null" ]; then
+            if [ -n "$OPENAI_API_KEY" ] && [ -z "$CLAUDE_TOKEN" ] && [ -z "$ANTHROPIC_API_KEY" ]; then agent=codex
+            elif [ -n "$CURSOR_API_KEY" ] && [ -z "$CLAUDE_TOKEN" ] && [ -z "$ANTHROPIC_API_KEY" ]; then agent=cursor
+            else agent=claude
+            fi
+            echo "Backend did not name an agent (HTTP $code) - inferred '$agent' from the secrets on this repo."
+          fi
+          case "$agent" in
+            claude)
+              if [ -z "$CLAUDE_TOKEN" ] && [ -n "$ANTHROPIC_API_KEY" ]; then
+                echo "No CLAUDE_CODE_OAUTH_TOKEN on this repo - running Claude on the ANTHROPIC_API_KEY secret instead (metered API billing on your Anthropic account)."
+              elif [ -z "$CLAUDE_TOKEN" ]; then
+                echo "::error::This project builds with Claude Code, but the CLAUDE_CODE_OAUTH_TOKEN secret is missing or empty on this repo (and there is no ANTHROPIC_API_KEY secret to fall back on). Rerun the setup command from your DispatchSEO dashboard (it mints and VERIFIES a fresh token), or set one by hand: run 'claude setup-token', then pipe the token into 'gh secret set CLAUDE_CODE_OAUTH_TOKEN' without any whitespace. Or run on metered API billing instead: create a key at console.anthropic.com and pipe it into 'gh secret set ANTHROPIC_API_KEY'."
+                exit 1
+              else
+                case "$CLAUDE_TOKEN" in
+                  sk-ant-oat*) : ;;
+                  *)
+                    echo "::error::CLAUDE_CODE_OAUTH_TOKEN does not look like a Claude Code OAuth token (expected it to start with sk-ant-oat). It was probably line-wrapped or the wrong text was pasted when it was saved. Rerun the setup command from your DispatchSEO dashboard to mint and verify a replacement."
+                    exit 1 ;;
+                esac
+                if [ -n "$ANTHROPIC_API_KEY" ]; then
+                  echo "Both CLAUDE_CODE_OAUTH_TOKEN and ANTHROPIC_API_KEY are set - the subscription token takes precedence. To run on the API key instead: gh secret delete CLAUDE_CODE_OAUTH_TOKEN."
+                fi
+              fi ;;
+            codex)
+              if [ -z "$OPENAI_API_KEY" ]; then
+                echo "::error::This project builds with Codex, but the OPENAI_API_KEY secret is missing or empty on this repo. Add it with 'gh secret set OPENAI_API_KEY', or rerun the setup command from your DispatchSEO dashboard."
+                exit 1
+              fi
+              case "$OPENAI_API_KEY" in
+                sk-*) : ;;
+                *)
+                  echo "::error::OPENAI_API_KEY does not look like an OpenAI key (expected it to start with sk-). It was probably line-wrapped or the wrong text was pasted when it was saved. Create a fresh key at platform.openai.com/api-keys and set it again."
+                  exit 1 ;;
+              esac ;;
+            cursor)
+              if [ -z "$CURSOR_API_KEY" ]; then
+                echo "::error::This project builds with Cursor, but the CURSOR_API_KEY secret is missing or empty on this repo. A runner has no browser, so the interactive 'cursor-agent login' is not an option here - only an API key works. Mint one at cursor.com/dashboard/api (open the URL directly; any plan can) and add it with 'gh secret set CURSOR_API_KEY', or switch this project to Claude Code or Codex on your DispatchSEO dashboard."
+                exit 1
+              fi
+              case "$CURSOR_API_KEY" in
+                sk-ant-*)
+                  echo "::error::CURSOR_API_KEY holds a Claude credential (it starts with sk-ant-). The wrong secret was pasted. Put the Claude token in CLAUDE_CODE_OAUTH_TOKEN and a Cursor API key here."
+                  exit 1 ;;
+                sk-*)
+                  echo "::error::CURSOR_API_KEY holds an OpenAI key (it starts with sk-). The wrong secret was pasted. Put the OpenAI key in OPENAI_API_KEY and a Cursor API key here."
+                  exit 1 ;;
+                *[[:space:]]*)
+                  echo "::error::CURSOR_API_KEY contains whitespace, which almost always means it was line-wrapped when it was copied. Re-copy the key and set it again with: printf '%s' \"\$KEY\" | tr -d '[:space:]' | gh secret set CURSOR_API_KEY"
+                  exit 1 ;;
+                *) : ;;
+              esac ;;
+            *)
+              echo "::error::The dashboard reported an unknown agent '$agent'. This repo's workflows are older than that setting - re-run the setup command from your DispatchSEO dashboard to update them."
+              exit 1 ;;
+          esac
+          echo "agent=$agent" >> "$GITHUB_OUTPUT"
+          echo "Building with: $agent"
+      # <<< agent-steps: resolve
+
+      - name: Preflight - seo-manager MCP reachable
+        if: steps.guard.outputs.skip == '0'
+        env:
+          SEO_MCP_API_KEY: ${{ secrets.SEO_MCP_API_KEY }}
+        run: |
+          url=$(node -e "console.log(require('./.github/mcp-ci.json').mcpServers['seo-manager'].url)")
+          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 -X POST "$url" \
+            -H "Authorization: Bearer $SEO_MCP_API_KEY" \
+            -H "Content-Type: application/json" \
+            -H "Accept: application/json, text/event-stream" \
+            -d '{"jsonrpc":"2.0","id":0,"method":"tools/list"}')
+          if [ "$code" != "200" ]; then
+            echo "::error::seo-manager MCP at $url returned HTTP $code - fix the URL in .github/mcp-ci.json or the SEO_MCP_API_KEY secret"
+            exit 1
+          fi
+          echo "seo-manager MCP OK ($url)"
+
+      - name: Run the geo scan
+        if: steps.guard.outputs.skip == '0' && steps.agent.outputs.agent == 'claude'
+        id: claude
+        continue-on-error: true
+        uses: anthropics/claude-code-action@61a9c274fa7110a66dfafc1bbbced03833eb25fe # v1
+        with:
+          allowed_bots: "*"
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          anthropic_api_key: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN == '' && secrets.ANTHROPIC_API_KEY || '' }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          show_full_output: true
+          prompt: |
+            FIRST call the seo-manager MCP tool get_instructions with workflow geo-scan, then follow the returned markdown exactly - it is the current playbook and overrides any cached knowledge of this pipeline. In brief: build ~15 customer questions from the tracked keywords and conventions, answer each with REAL web search (never from memory), judge whether the site is among the cited sources, record every result via record_ai_citations with verbatim answer excerpts, then read get_ai_visibility and report the citation counts and gap domains. If get_instructions is unavailable, fail loudly and exit without changes.
+          claude_args: |
+            --mcp-config ./.github/mcp-ci.json
+            --permission-mode bypassPermissions
+            --max-turns 120
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN == '' && secrets.ANTHROPIC_API_KEY || '' }}
+          SEO_MCP_API_KEY: ${{ secrets.SEO_MCP_API_KEY }}
+          MCP_TIMEOUT: "120000"
+
+      - name: Classify the outcome
+        id: classify
+        if: steps.guard.outputs.skip == '0'
+        env:
+          SEO_MCP_API_KEY: ${{ secrets.SEO_MCP_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
+          AGENT: ${{ steps.agent.outputs.agent }}
+          AGENT_OUTCOME: ${{ steps.agent.outputs.agent == 'codex' && steps.codex.outcome || steps.agent.outputs.agent == 'cursor' && steps.cursor.outcome || steps.claude.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          echo "agent_outcome=${AGENT_OUTCOME:-}" >> "$GITHUB_OUTPUT"
+          [ "$AGENT_OUTCOME" = "failure" ] || exit 0
+          echo "reported=1" >> "$GITHUB_OUTPUT"
+          defer() {
+            echo "::notice::$1"
+            curl -sG --max-time 30 -H "Authorization: Bearer $SEO_MCP_API_KEY" \
+              --data-urlencode "job=seo-geo-scan" --data-urlencode "deferred=$1" \
+              "http://localhost:4005/api/cron/deploy-check" || true
+            exit 0
+          }
+          fail() {
+            echo "::error::$1"
+            curl -sG --max-time 30 -H "Authorization: Bearer $SEO_MCP_API_KEY" \
+              --data-urlencode "job=seo-geo-scan" \
+              --data-urlencode "fail=$1" \
+              "http://localhost:4005/api/cron/deploy-check" || true
+            exit 1
+          }
+          if [ "$AGENT" = "claude" ]; then
+            msg=""
+            f="$RUNNER_TEMP/claude-execution-output.json"
+            if [ -f "$f" ]; then
+              msg=$(jq -r 'if type=="array" then .[] else . end
+                           | select(.type? == "result")
+                           | (.result // .error // empty)' "$f" 2>/dev/null | tail -1)
+            fi
+            if echo "$msg" | grep -qiE 'session limit|usage limit|limit reached|limit .*resets|rate.?limit'; then
+              defer "Claude hit a usage limit this run - it clears by itself, so the job stays due and is retried automatically. Not a failure."
+            fi
+            if echo "$msg" | grep -qi 'disabled Claude subscription access'; then
+              fail "$msg. A fresh token will NOT fix this - Anthropic has flagged the Claude account itself (oauth_org_not_allowed). On a company Claude plan, ask its admin to enable Claude Code; on a personal plan, check claude.ai billing for a lapsed or duplicate subscription or contact Anthropic support. Or switch the builders to metered API billing: create a key at console.anthropic.com, 'gh secret set ANTHROPIC_API_KEY', then 'gh secret delete CLAUDE_CODE_OAUTH_TOKEN'"
+            fi
+            [ -n "$msg" ] && fail "$(printf '%s' "$msg" | tail -c 400)"
+          fi
+          fail "workflow failed - $RUN_URL"
+
+      - name: Report outcome to the dashboard
+        if: always() && steps.classify.outputs.reported != '1'
+        env:
+          SEO_MCP_API_KEY: ${{ secrets.SEO_MCP_API_KEY }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          OUTCOME: ${{ job.status }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "$OUTCOME" = "success" ]; then
+            curl -sG --max-time 30 -H "Authorization: Bearer $SEO_MCP_API_KEY" \
+              --data-urlencode "job=seo-geo-scan" --data-urlencode "ok=1" \
+              "http://localhost:4005/api/cron/deploy-check" || true
+          else
+            step=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" \
+              --jq '[.jobs[].steps[]? | select(.conclusion=="failure") | .name] | first // empty' 2>/dev/null || true)
+            curl -sG --max-time 30 -H "Authorization: Bearer $SEO_MCP_API_KEY" \
+              --data-urlencode "job=seo-geo-scan" \
+              --data-urlencode "fail=workflow failed${step:+ at step '$step'} - $RUN_URL" \
+              "http://localhost:4005/api/cron/deploy-check" || true
+          fi

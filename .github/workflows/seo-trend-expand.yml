@@ -1,0 +1,385 @@
+name: SEO trend expand
+
+# Stage 2 of the two-stage trend radar: fires when the owner hits Get takes
+# on a radar subject (the dashboard sends a seo-trend-expand
+# repository_dispatch carrying the topic id + title). The run turns that ONE
+# subject into 3-5 validated guide angles, queued as PENDING suggestions
+# linked to the topic - the owner then queues or builds the takes they like.
+# This is where SERP validation spends money, which is exactly why it only
+# runs on subjects the owner picked. The payload comes from the DispatchSEO
+# backend only (repository_dispatch needs a write token), so interpolating
+# it into the prompt is trusted input here.
+
+on:
+  repository_dispatch:
+    types: [seo-trend-expand]
+
+concurrency:
+  group: seo-trend-expand
+  cancel-in-progress: false
+
+jobs:
+  expand:
+    runs-on: ubuntu-latest
+    # continue-on-error at JOB level: a failure still runs the failure() steps
+    # and still reports to the dashboard rails, but the RUN concludes green so
+    # GitHub never emails the repo owner "Run failed". The dashboard Home
+    # banner / get_cron_health are the alerting surface for these runs.
+    continue-on-error: true
+    # SERP validation makes this a little longer than the scan, and Cursor's
+    # auto model paces roughly half the speed of the other agents; past 30
+    # minutes it's a hang burning quota.
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+      actions: read # the outcome report reads which step failed
+    steps:
+      - uses: actions/checkout@v4
+
+      # >>> agent-steps: resolve (GENERATED - edit scripts/agent-ci/ and regenerate; never edit between these markers)
+      - name: Resolve the coding agent
+        id: agent
+        env:
+          SEO_MCP_API_KEY: ${{ secrets.SEO_MCP_API_KEY }}
+          CLAUDE_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
+        run: |
+          agent=""
+          code=$(curl -s -o /tmp/agent.json -w "%{http_code}" --max-time 30 \
+            -H "Authorization: Bearer $SEO_MCP_API_KEY" \
+            http://localhost:4005/api/project-mode) || code=unreachable
+          [ "$code" = "200" ] && agent=$(jq -r '.agent // empty' /tmp/agent.json 2>/dev/null)
+          if [ -z "$agent" ] || [ "$agent" = "null" ]; then
+            if [ -n "$OPENAI_API_KEY" ] && [ -z "$CLAUDE_TOKEN" ] && [ -z "$ANTHROPIC_API_KEY" ]; then agent=codex
+            elif [ -n "$CURSOR_API_KEY" ] && [ -z "$CLAUDE_TOKEN" ] && [ -z "$ANTHROPIC_API_KEY" ]; then agent=cursor
+            else agent=claude
+            fi
+            echo "Backend did not name an agent (HTTP $code) - inferred '$agent' from the secrets on this repo."
+          fi
+          case "$agent" in
+            claude)
+              if [ -z "$CLAUDE_TOKEN" ] && [ -n "$ANTHROPIC_API_KEY" ]; then
+                echo "No CLAUDE_CODE_OAUTH_TOKEN on this repo - running Claude on the ANTHROPIC_API_KEY secret instead (metered API billing on your Anthropic account)."
+              elif [ -z "$CLAUDE_TOKEN" ]; then
+                echo "::error::This project builds with Claude Code, but the CLAUDE_CODE_OAUTH_TOKEN secret is missing or empty on this repo (and there is no ANTHROPIC_API_KEY secret to fall back on). Rerun the setup command from your DispatchSEO dashboard (it mints and VERIFIES a fresh token), or set one by hand: run 'claude setup-token', then pipe the token into 'gh secret set CLAUDE_CODE_OAUTH_TOKEN' without any whitespace. Or run on metered API billing instead: create a key at console.anthropic.com and pipe it into 'gh secret set ANTHROPIC_API_KEY'."
+                exit 1
+              else
+                case "$CLAUDE_TOKEN" in
+                  sk-ant-oat*) : ;;
+                  *)
+                    echo "::error::CLAUDE_CODE_OAUTH_TOKEN does not look like a Claude Code OAuth token (expected it to start with sk-ant-oat). It was probably line-wrapped or the wrong text was pasted when it was saved. Rerun the setup command from your DispatchSEO dashboard to mint and verify a replacement."
+                    exit 1 ;;
+                esac
+                if [ -n "$ANTHROPIC_API_KEY" ]; then
+                  echo "Both CLAUDE_CODE_OAUTH_TOKEN and ANTHROPIC_API_KEY are set - the subscription token takes precedence. To run on the API key instead: gh secret delete CLAUDE_CODE_OAUTH_TOKEN."
+                fi
+              fi ;;
+            codex)
+              if [ -z "$OPENAI_API_KEY" ]; then
+                echo "::error::This project builds with Codex, but the OPENAI_API_KEY secret is missing or empty on this repo. Add it with 'gh secret set OPENAI_API_KEY', or rerun the setup command from your DispatchSEO dashboard."
+                exit 1
+              fi
+              case "$OPENAI_API_KEY" in
+                sk-*) : ;;
+                *)
+                  echo "::error::OPENAI_API_KEY does not look like an OpenAI key (expected it to start with sk-). It was probably line-wrapped or the wrong text was pasted when it was saved. Create a fresh key at platform.openai.com/api-keys and set it again."
+                  exit 1 ;;
+              esac ;;
+            cursor)
+              if [ -z "$CURSOR_API_KEY" ]; then
+                echo "::error::This project builds with Cursor, but the CURSOR_API_KEY secret is missing or empty on this repo. A runner has no browser, so the interactive 'cursor-agent login' is not an option here - only an API key works. Mint one at cursor.com/dashboard/api (open the URL directly; any plan can) and add it with 'gh secret set CURSOR_API_KEY', or switch this project to Claude Code or Codex on your DispatchSEO dashboard."
+                exit 1
+              fi
+              case "$CURSOR_API_KEY" in
+                sk-ant-*)
+                  echo "::error::CURSOR_API_KEY holds a Claude credential (it starts with sk-ant-). The wrong secret was pasted. Put the Claude token in CLAUDE_CODE_OAUTH_TOKEN and a Cursor API key here."
+                  exit 1 ;;
+                sk-*)
+                  echo "::error::CURSOR_API_KEY holds an OpenAI key (it starts with sk-). The wrong secret was pasted. Put the OpenAI key in OPENAI_API_KEY and a Cursor API key here."
+                  exit 1 ;;
+                *[[:space:]]*)
+                  echo "::error::CURSOR_API_KEY contains whitespace, which almost always means it was line-wrapped when it was copied. Re-copy the key and set it again with: printf '%s' \"\$KEY\" | tr -d '[:space:]' | gh secret set CURSOR_API_KEY"
+                  exit 1 ;;
+                *) : ;;
+              esac ;;
+            *)
+              echo "::error::The dashboard reported an unknown agent '$agent'. This repo's workflows are older than that setting - re-run the setup command from your DispatchSEO dashboard to update them."
+              exit 1 ;;
+          esac
+          echo "agent=$agent" >> "$GITHUB_OUTPUT"
+          echo "Building with: $agent"
+      # <<< agent-steps: resolve
+
+
+      - name: Preflight - seo-manager MCP reachable
+        env:
+          SEO_MCP_API_KEY: ${{ secrets.SEO_MCP_API_KEY }}
+        run: |
+          url=$(node -e "console.log(require('./.github/mcp-ci.json').mcpServers['seo-manager'].url)")
+          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 -X POST "$url" \
+            -H "Authorization: Bearer $SEO_MCP_API_KEY" \
+            -H "Content-Type: application/json" \
+            -H "Accept: application/json, text/event-stream" \
+            -d '{"jsonrpc":"2.0","id":0,"method":"tools/list"}')
+          if [ "$code" != "200" ]; then
+            echo "::error::seo-manager MCP at $url returned HTTP $code - fix the URL in .github/mcp-ci.json or the SEO_MCP_API_KEY secret"
+            exit 1
+          fi
+          echo "seo-manager MCP OK ($url)"
+
+      # >>> agent-steps: run (GENERATED - edit scripts/agent-ci/ and regenerate; never edit between these markers)
+      - name: Write Codex's MCP config
+        if: steps.agent.outputs.agent == 'codex'
+        env:
+          DATAFORSEO_LOGIN: ${{ secrets.DATAFORSEO_LOGIN }}
+          DATAFORSEO_PASSWORD: ${{ secrets.DATAFORSEO_PASSWORD }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/codex-home"
+          cp .github/mcp-codex.toml "$RUNNER_TEMP/codex-home/config.toml"
+          cat >> "$RUNNER_TEMP/codex-home/config.toml" <<'TOML'
+
+          [sandbox_workspace_write]
+          network_access = true
+          TOML
+          python3 - "$RUNNER_TEMP/codex-home/config.toml" <<'PY'
+          import os, sys
+          path = sys.argv[1]
+          text = open(path).read()
+          for token, var in (("${DATAFORSEO_LOGIN}", "DATAFORSEO_LOGIN"),
+                             ("${DATAFORSEO_PASSWORD}", "DATAFORSEO_PASSWORD")):
+              val = os.environ.get(var, "").replace("\\", "\\\\").replace('"', '\\"')
+              text = text.replace(token, val)
+          open(path, "w").write(text)
+          PY
+          echo "Codex home prepared. Servers configured:"
+          grep -E '^\[mcp_servers\.' "$RUNNER_TEMP/codex-home/config.toml"
+
+      - name: Install Cursor and write its MCP config
+        if: steps.agent.outputs.agent == 'cursor'
+        env:
+          SEO_MCP_API_KEY: ${{ secrets.SEO_MCP_API_KEY }}
+          DATAFORSEO_LOGIN: ${{ secrets.DATAFORSEO_LOGIN }}
+          DATAFORSEO_PASSWORD: ${{ secrets.DATAFORSEO_PASSWORD }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/cursor-cli" "$HOME/.local/bin"
+          curl -fsSL "https://downloads.cursor.com/lab/2026.07.23-e383d2b/linux/x64/agent-cli-package.tar.gz" \
+            | tar -xz --strip-components=1 -C "$RUNNER_TEMP/cursor-cli"
+          ln -sf "$RUNNER_TEMP/cursor-cli/cursor-agent" "$HOME/.local/bin/cursor-agent"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.local/bin:$PATH"
+          cursor-agent --version
+
+          mkdir -p .cursor
+          python3 - .github/mcp-ci.json .cursor/mcp.json <<'PY'
+          import json, os, sys
+          src, dst = sys.argv[1], sys.argv[2]
+          text = open(src).read()
+          for var in ("SEO_MCP_API_KEY", "DATAFORSEO_LOGIN", "DATAFORSEO_PASSWORD"):
+              val = json.dumps(os.environ.get(var, ""))[1:-1]
+              text = text.replace("${" + var + "}", val)
+          cfg = json.loads(text)
+          json.dump(cfg, open(dst, "w"), indent=2)
+          print("servers configured:", ", ".join(cfg.get("mcpServers", {})))
+          PY
+
+          for s in $(python3 -c "import json;print(' '.join(json.load(open('.cursor/mcp.json')).get('mcpServers',{})))"); do
+            cursor-agent mcp enable "$s"
+          done
+          echo "--- mcp list ---"
+          cursor-agent mcp list
+
+      - name: Expand the picked subject into takes
+        if: steps.agent.outputs.agent == 'claude'
+        id: claude
+        continue-on-error: true
+        uses: anthropics/claude-code-action@61a9c274fa7110a66dfafc1bbbced03833eb25fe # v1
+        with:
+          allowed_bots: "*"
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          anthropic_api_key: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN == '' && secrets.ANTHROPIC_API_KEY || '' }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          show_full_output: true
+          prompt: |
+            FIRST call the seo-manager MCP tool get_instructions with workflow trend-expand, then follow the returned markdown exactly - it is the current playbook and overrides any cached knowledge of this pipeline. Also read .dispatchseo/conventions.md for what this product is.
+
+            The subject the owner picked: topic_id "${{ github.event.client_payload.topic_id }}", title "${{ github.event.client_payload.topic_title }}".
+
+            In brief: read the topic's evidence via get_trend_topics (fail loudly if the id is missing or dismissed), draft 3-5 distinct takes on the subject, validate each with suggest_keywords + check_serp + product fit, queue the survivors via propose_suggestion with source trend-scan AND this trend_topic_id - all as PENDING, never approved - then mark the topic expanded via update_trend_topic and report the instructions version. Fewer strong takes beat five thin ones; "no viable takes" is an honest, valid outcome. If get_instructions is unavailable, fail loudly and exit without changes.
+          claude_args: |
+            --mcp-config ./.github/mcp-ci.json
+            --permission-mode bypassPermissions
+            --max-turns 100
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN == '' && secrets.ANTHROPIC_API_KEY || '' }}
+          SEO_MCP_API_KEY: ${{ secrets.SEO_MCP_API_KEY }}
+          DATAFORSEO_LOGIN: ${{ secrets.DATAFORSEO_LOGIN }}
+          DATAFORSEO_PASSWORD: ${{ secrets.DATAFORSEO_PASSWORD }}
+          MCP_TIMEOUT: "120000"
+
+      - name: Expand the picked subject into takes (Codex)
+        if: steps.agent.outputs.agent == 'codex'
+        id: codex
+        continue-on-error: true
+        uses: openai/codex-action@bdf19a4a223ec2549a3e2274a0cf61556bc07675 # v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          allow-users: "*"
+          model: ${{ vars.SEO_CODEX_MODEL || 'gpt-5' }}
+          codex-home: ${{ runner.temp }}/codex-home
+          sandbox: workspace-write
+          safety-strategy: drop-sudo
+          output-file: ${{ runner.temp }}/codex-out.txt
+          prompt: |
+            ENVIRONMENT RULE (read first, it overrides habit): you have no apply_patch tool here - only the shell, and you are running UNATTENDED, so there is nobody to answer a question. Write every file with a SINGLE-QUOTED heredoc (cat > path <<'DSEOF' ... DSEOF) or with python3 reading the content from stdin. The quoted delimiter is the whole point: bash expands NOTHING inside it, so the backticks and $ in MDX and TSX survive verbatim. NEVER use an unquoted heredoc, printf or echo to write file content - an unquoted heredoc is what expands backticks and corrupts the file. Pick a delimiter that cannot appear in the content. Verify every write with ls -l and head before moving on, and never let a filename come from an unset shell variable. If you ever find yourself about to ask for approval or a go/no-go, do not: pick the safest option that still completes the task, do it, and say what you chose in the final report. A run that stops to ask a question builds nothing and is a failed run.
+
+            FIRST call the seo-manager MCP tool get_instructions with workflow trend-expand, then follow the returned markdown exactly - it is the current playbook and overrides any cached knowledge of this pipeline. Also read .dispatchseo/conventions.md for what this product is.
+
+            The subject the owner picked: topic_id "${{ github.event.client_payload.topic_id }}", title "${{ github.event.client_payload.topic_title }}".
+
+            In brief: read the topic's evidence via get_trend_topics (fail loudly if the id is missing or dismissed), draft 3-5 distinct takes on the subject, validate each with suggest_keywords + check_serp + product fit, queue the survivors via propose_suggestion with source trend-scan AND this trend_topic_id - all as PENDING, never approved - then mark the topic expanded via update_trend_topic and report the instructions version. Fewer strong takes beat five thin ones; "no viable takes" is an honest, valid outcome. If get_instructions is unavailable, fail loudly and exit without changes.
+        env:
+          SEO_MCP_API_KEY: ${{ secrets.SEO_MCP_API_KEY }}
+          DATAFORSEO_LOGIN: ${{ secrets.DATAFORSEO_LOGIN }}
+          DATAFORSEO_PASSWORD: ${{ secrets.DATAFORSEO_PASSWORD }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Expand the picked subject into takes (Cursor)
+        if: steps.agent.outputs.agent == 'cursor'
+        id: cursor
+        continue-on-error: true
+        env:
+          CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
+          SEO_MCP_API_KEY: ${{ secrets.SEO_MCP_API_KEY }}
+          DATAFORSEO_LOGIN: ${{ secrets.DATAFORSEO_LOGIN }}
+          DATAFORSEO_PASSWORD: ${{ secrets.DATAFORSEO_PASSWORD }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          cat > "$RUNNER_TEMP/cursor-prompt.txt" <<'DSEOF'
+          ENVIRONMENT RULE (read first, it overrides habit): you are running UNATTENDED on a CI runner. There is nobody here to answer a question, approve a step, or pick between options. If you ever find yourself about to ask for approval or a go/no-go, do not: choose the safest option that still completes the task, do it, and say what you chose in the final report. A run that stops to ask a question builds nothing and is a failed run. Your final message is read by a script, so end with exactly what you were asked to end with and nothing after it.
+
+          FIRST call the seo-manager MCP tool get_instructions with workflow trend-expand, then follow the returned markdown exactly - it is the current playbook and overrides any cached knowledge of this pipeline. Also read .dispatchseo/conventions.md for what this product is.
+
+          The subject the owner picked: topic_id "${{ github.event.client_payload.topic_id }}", title "${{ github.event.client_payload.topic_title }}".
+
+          In brief: read the topic's evidence via get_trend_topics (fail loudly if the id is missing or dismissed), draft 3-5 distinct takes on the subject, validate each with suggest_keywords + check_serp + product fit, queue the survivors via propose_suggestion with source trend-scan AND this trend_topic_id - all as PENDING, never approved - then mark the topic expanded via update_trend_topic and report the instructions version. Fewer strong takes beat five thin ones; "no viable takes" is an honest, valid outcome. If get_instructions is unavailable, fail loudly and exit without changes.
+          DSEOF
+          set +e
+          cursor-agent -p "$(cat "$RUNNER_TEMP/cursor-prompt.txt")" \
+            --output-format json --trust --force --approve-mcps \
+            --model "${{ vars.SEO_CURSOR_MODEL || 'auto' }}" \
+            > "$RUNNER_TEMP/cursor-out.json" 2> "$RUNNER_TEMP/cursor-err.txt"
+          code=$?
+          set -e
+          jq -r '.result // empty' "$RUNNER_TEMP/cursor-out.json" 2>/dev/null > "$RUNNER_TEMP/cursor-msg.txt" || true
+          echo "--- cursor exit $code ---"
+          cat "$RUNNER_TEMP/cursor-msg.txt"
+          [ -s "$RUNNER_TEMP/cursor-err.txt" ] && { echo "--- stderr ---"; cat "$RUNNER_TEMP/cursor-err.txt"; }
+          exit $code
+
+      - name: Classify the outcome
+        id: classify
+        env:
+          SEO_MCP_API_KEY: ${{ secrets.SEO_MCP_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
+          AGENT: ${{ steps.agent.outputs.agent }}
+          AGENT_OUTCOME: ${{ steps.agent.outputs.agent == 'codex' && steps.codex.outcome || steps.agent.outputs.agent == 'cursor' && steps.cursor.outcome || steps.claude.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          echo "agent_outcome=${AGENT_OUTCOME:-}" >> "$GITHUB_OUTPUT"
+          [ "$AGENT_OUTCOME" = "failure" ] || exit 0
+          echo "reported=1" >> "$GITHUB_OUTPUT"
+          defer() {
+            echo "::notice::$1"
+            curl -sG --max-time 30 -H "Authorization: Bearer $SEO_MCP_API_KEY" \
+              --data-urlencode "job=seo-trend-expand" --data-urlencode "deferred=$1" \
+              "http://localhost:4005/api/cron/deploy-check" || true
+            exit 0
+          }
+          fail() {
+            echo "::error::$1"
+            curl -sG --max-time 30 -H "Authorization: Bearer $SEO_MCP_API_KEY" \
+              --data-urlencode "job=seo-trend-expand" \
+              --data-urlencode "fail=$1" \
+              "http://localhost:4005/api/cron/deploy-check" || true
+            exit 1
+          }
+          if [ "$AGENT" = "claude" ]; then
+            msg=""
+            f="$RUNNER_TEMP/claude-execution-output.json"
+            if [ -f "$f" ]; then
+              msg=$(jq -r 'if type=="array" then .[] else . end
+                           | select(.type? == "result")
+                           | (.result // .error // empty)' "$f" 2>/dev/null | tail -1)
+            fi
+            if echo "$msg" | grep -qiE 'session limit|usage limit|limit reached|limit .*resets|rate.?limit'; then
+              defer "Claude hit a usage limit this run - it clears by itself, so the job stays due and is retried automatically. Not a failure."
+            fi
+            if echo "$msg" | grep -qi 'disabled Claude subscription access'; then
+              fail "$msg. A fresh token will NOT fix this - Anthropic has flagged the Claude account itself (oauth_org_not_allowed). On a company Claude plan, ask its admin to enable Claude Code; on a personal plan, check claude.ai billing for a lapsed or duplicate subscription or contact Anthropic support. Or switch the builders to metered API billing: create a key at console.anthropic.com, 'gh secret set ANTHROPIC_API_KEY', then 'gh secret delete CLAUDE_CODE_OAUTH_TOKEN'"
+            fi
+            [ -n "$msg" ] && fail "$(printf '%s' "$msg" | tail -c 400)"
+          fi
+          if [ "$AGENT" = "codex" ]; then
+            probe=$(curl -s --max-time 30 -o /tmp/probe.json -w "%{http_code}" https://api.openai.com/v1/responses \
+              -H "Authorization: Bearer $OPENAI_API_KEY" -H "Content-Type: application/json" \
+              -d '{"model":"gpt-5-mini","input":"ok","max_output_tokens":16}') || probe=000
+            err=$(jq -r '.error.code // empty' /tmp/probe.json 2>/dev/null)
+            case "$probe:$err" in
+              2*:*|429:rate_limit_exceeded)
+                defer "Codex hit a rate limit this run - it clears by itself, so the job stays due and is retried automatically. Not a failure." ;;
+              429:*|402:*)
+                fail "your OpenAI account cannot run builds right now (OpenAI said: ${err:-quota exceeded}). This does not fix itself by retrying - add credit or raise the limit at platform.openai.com/settings/organization/billing." ;;
+              401:*|403:*)
+                fail "OpenAI rejected the OPENAI_API_KEY secret on this repo (HTTP $probe). The key was probably revoked or rotated - create a new one at platform.openai.com/api-keys and set it again with 'gh secret set OPENAI_API_KEY'." ;;
+              *)
+                fail "workflow failed - $RUN_URL" ;;
+            esac
+          fi
+          if [ "$AGENT" = "cursor" ]; then
+            sub=$(jq -r '.subtype // empty' "$RUNNER_TEMP/cursor-out.json" 2>/dev/null || true)
+            err=$(tail -c 400 "$RUNNER_TEMP/cursor-err.txt" 2>/dev/null || true)
+            case "$err" in
+              *"hit your usage limit"*)
+                defer "Cursor's plan is out of Agent usage for now - the job stays due and is retried automatically. It clears when the plan's usage resets; a paid Cursor plan carries a bigger pool." ;;
+              *"Free plans can only use Auto"*|*"Named models unavailable"*)
+                fail "SEO_CURSOR_MODEL names a specific model, but this Cursor plan only allows Auto - unset the repo variable ('gh variable delete SEO_CURSOR_MODEL') or upgrade the Cursor plan." ;;
+            esac
+            case "$sub" in
+              *rate*limit*|*quota*|*usage*limit*|*too*many*)
+                defer "Cursor hit a usage or rate limit this run - it clears by itself, so the job stays due and is retried automatically. Not a failure." ;;
+              *auth*|*unauthor*|*invalid*key*|*forbidden*)
+                fail "Cursor rejected the CURSOR_API_KEY secret on this repo. Mint a fresh key at cursor.com/dashboard/api and set it again with 'gh secret set CURSOR_API_KEY'." ;;
+              *)
+                fail "workflow failed - $RUN_URL" ;;
+            esac
+          fi
+          fail "workflow failed - $RUN_URL"
+      # <<< agent-steps: run
+
+
+      - name: Report outcome to the dashboard
+        if: always() && steps.classify.outputs.reported != '1'
+        env:
+          SEO_MCP_API_KEY: ${{ secrets.SEO_MCP_API_KEY }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          OUTCOME: ${{ job.status }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "$OUTCOME" = "success" ]; then
+            curl -sG --max-time 30 -H "Authorization: Bearer $SEO_MCP_API_KEY" \
+              --data-urlencode "job=seo-trend-expand" --data-urlencode "ok=1" \
+              "http://localhost:4005/api/cron/deploy-check" || true
+          else
+            step=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" \
+              --jq '[.jobs[].steps[]? | select(.conclusion=="failure") | .name] | first // empty' 2>/dev/null || true)
+            curl -sG --max-time 30 -H "Authorization: Bearer $SEO_MCP_API_KEY" \
+              --data-urlencode "job=seo-trend-expand" \
+              --data-urlencode "fail=workflow failed${step:+ at step '$step'} - $RUN_URL" \
+              "http://localhost:4005/api/cron/deploy-check" || true
+          fi
