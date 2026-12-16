@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "basePath": "/herramientas",
+  "tools": [
+    {
+      "slug": "calculadora-roi-automatizacion",
+      "title": "Calculadora de ROI de automatización para pymes",
+      "h1": "Calculadora de ROI de automatización",
+      "value": "Mete el volumen de una tarea y su coste. Te devolvemos horas ahorradas, payback, ROI a 12 meses y las tareas mínimas que hacen falta para que compense.",
+      "metaDescription": "Calcula cuánto ahorras al automatizar una tarea: horas y euros al mes, payback y ROI a 12 meses con rampa de adopción y tres escenarios. Gratis y sin registro.",
+      "archetype": "calculator",
+      "primaryKeyword": "calculadora roi automatización",
+      "widget": "assets/js/herramientas/calculadora-roi-automatizacion.js",
+      "page": "herramientas/calculadora-roi-automatizacion.html",
+      "datePublished": "2026-12-16"
+    }
+  ]
+}
