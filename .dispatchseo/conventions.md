@@ -130,30 +130,27 @@ Silos existentes: `ia-automatizacion`, `marketing-contenido`, `seo-geo`, `zarago
 
 ## 4. Herramientas interactivas (tools home)
 
-**Estado**: no existe ninguna página de herramientas públicas todavía.
+**Estado**: operativo desde 2026-12-16 (creado por el PR de la calculadora de ROI).
 
-**Ruta prevista**: `/herramientas/SLUG` → archivos en `herramientas/SLUG.html`
+- **Ruta base pública**: `/herramientas/SLUG` → `herramientas/SLUG.html`
+- **Índice**: `herramientas.html` → `/herramientas` (tarjetas estáticas; añadir una tarjeta por herramienta)
+- **Registro**: `assets/data/herramientas-registry.json` (slug, title, h1, value, metaDescription, archetype, widget, page). Es la fuente de datos; las páginas son HTML estático, sin build.
+- **Widget JS**: `assets/js/herramientas/SLUG.js` (cliente puro, sin backend; CSP del sitio permite scripts propios)
 
-**Índice previsto**: `herramientas.html` → servido en `/herramientas`
+**Pasos para añadir una herramienta**:
 
-**Registro previsto**: `assets/data/herramientas-registry.json`
+1. Copiar `herramientas/calculadora-roi-automatizacion.html` (bloque de consent/analytics, head, nav, footer) y cambiar title, meta, canonical, JSON-LD (WebApplication + FAQPage + BreadcrumbList) y contenido.
+2. Crear `assets/js/herramientas/SLUG.js`.
+3. Añadir entrada al registro y tarjeta en `herramientas.html`.
+4. Añadir `/herramientas/SLUG` a `sitemap.xml`.
+5. Verificar con `python3 -m http.server` (200 sin cookies). `cleanUrls` ya sirve sin `.html`; no hace falta tocar `vercel.json`.
 
-**Pasos que debe ejecutar el primer build de herramienta**:
+**Referencia (calculadora)**: `herramientas/calculadora-roi-automatizacion.html` + `assets/js/herramientas/calculadora-roi-automatizacion.js`. Para wizard/analizador aún no hay referencia; el primero que se construya la establece.
 
-1. Crear `herramientas.html` (índice de herramientas, tarjetas con nombre + descripción + enlace)
-2. Crear `herramientas/SLUG.html` con el widget de la herramienta
-3. Crear `assets/data/herramientas-registry.json` con el primer entry
-4. Actualizar `sitemap.xml` con `/herramientas` y `/herramientas/SLUG`
-5. Verificar acceso sin cookies (curl → 200, no redirect)
-6. Añadir al `vercel.json` la ruta limpia si es necesaria
-7. El widget JS va en `assets/js/herramientas/SLUG.js`
-
-**Referencia**: ninguna todavía — el primer build la establece.
+**Estilos**: las páginas de herramienta usan `archon-editorial.css` (variables `--bg --panel --panel-soft --line --line-strong --green --white --muted --soft`, oro `--color-brand-gold`), igual que los artículos. Estilos propios de la herramienta en un `<style>` de la página, con prefijo (`.roi-*`).
 
 **El rail obligatorio de las páginas de herramienta** (en orden):
-título grande → frase de valor → widget → CTA a Archon → descripción → FAQ
-
----
+título grande centrado → frase de valor → widget → CTA a Archon → descripción → FAQ
 
 ## 5. Sistema de diseño
 
