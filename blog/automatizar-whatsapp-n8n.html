@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied',
+  wait_for_update: 500
+});
+</script>
+<script type="text/plain" data-category="analytics" data-service="Google Analytics" async src="https://www.googletagmanager.com/gtag/js?id=G-1DEHH0QHZ5"></script>
+<script type="text/plain" data-category="analytics" data-service="Google Analytics">
+gtag('js', new Date());
+gtag('config', 'G-1DEHH0QHZ5', { anonymize_ip: true });
+</script>
+<script type="text/plain" data-category="analytics" data-service="Microsoft Clarity">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "znem090iaj");
+</script>
+<script type="text/plain" data-category="marketing" data-service="Meta Pixel">
+!function(f,b,e,v,n,t,s){
+  if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+  t=b.createElement(e);t.async=!0;t.src=v;
+  s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)
+}(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '3716841085145067');
+fbq('track', 'PageView');
+</script>
+<meta name="description" content="Cómo conectar WhatsApp con n8n por la API oficial de Meta: webhook, firma, ventana de 24 horas, agente IA con revisión humana y RGPD. Con código probado.">
+<meta name="author" content="Pablo Alcocer Hurtado, Archon Consultancies">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://archonconsultancies.com/blog/automatizar-whatsapp-n8n">
+<link rel="alternate" hreflang="es" href="https://archonconsultancies.com/blog/automatizar-whatsapp-n8n">
+<link rel="alternate" hreflang="x-default" href="https://archonconsultancies.com/blog/automatizar-whatsapp-n8n">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Archon Consultancies">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://archonconsultancies.com/blog/automatizar-whatsapp-n8n">
+<meta property="og:title" content="Automatizar WhatsApp con n8n: guía para empresas (API oficial de Meta)">
+<meta property="og:description" content="Cómo conectar WhatsApp con n8n por la API oficial de Meta: webhook, firma, ventana de 24 horas, agente IA con revisión humana y RGPD. Con código probado.">
+<meta property="og:image" content="https://archonconsultancies.com/assets/blog/covers/automatizar-whatsapp-n8n.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Automatizar WhatsApp con n8n">
+<meta name="twitter:description" content="Cómo conectar WhatsApp con n8n por la API oficial de Meta: webhook, firma, ventana de 24 horas, agente IA con revisión humana y RGPD. Con código probado.">
+<meta name="twitter:image" content="https://archonconsultancies.com/assets/blog/covers/automatizar-whatsapp-n8n.svg">
+<meta name="theme-color" content="#060606" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#060606" media="(prefers-color-scheme: dark)">
+<title>Automatizar WhatsApp con n8n | Archon</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="/assets/brand/v2/favicon/favicon-16.png" sizes="16x16">
+<link rel="icon" type="image/png" href="/assets/brand/v2/favicon/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/brand/v2/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/assets/brand/v2/favicon/site.webmanifest">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://archonconsultancies.com/blog/automatizar-whatsapp-n8n#article",
+      "headline": "Automatizar WhatsApp con n8n: guía para empresas (API oficial de Meta)",
+      "description": "Cómo conectar WhatsApp con n8n por la API oficial de Meta: webhook, firma, ventana de 24 horas, agente IA con revisión humana y RGPD. Con código probado.",
+      "url": "https://archonconsultancies.com/blog/automatizar-whatsapp-n8n",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "inLanguage": "es",
+      "image": "https://archonconsultancies.com/assets/blog/covers/automatizar-whatsapp-n8n.svg",
+      "author": {
+        "@type": "Person",
+        "name": "Pablo Alcocer Hurtado",
+        "url": "https://archonconsultancies.com/pablo-alcocer-hurtado"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Archon Consultancies",
+        "url": "https://archonconsultancies.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://archonconsultancies.com/assets/brand/v2/web/archon-logo-vertical-oscuro.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://archonconsultancies.com/blog/automatizar-whatsapp-n8n"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://archonconsultancies.com/blog/automatizar-whatsapp-n8n#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Puedo automatizar WhatsApp con n8n sin la API oficial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Técnicamente sí, con herramientas como Evolution API que se conectan a una sesión de WhatsApp Web. Para un número de empresa no es recomendable: no hay respaldo de Meta y el número puede quedar restringido. La API oficial exige más trámites, pero es la única vía estable para un canal de clientes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué pasa si el cliente escribe y respondo pasadas 24 horas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fuera de la ventana de 24 horas desde el último mensaje del cliente solo puedes enviar plantillas aprobadas por Meta. El flujo debe calcular esa ventana antes de responder y, si ha caducado, usar una plantilla o pasar el caso a una persona."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué mi flujo de n8n no recibe mensajes aunque el webhook esté publicado?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La causa más habitual es que la app de Meta no esté suscrita a tu cuenta de WhatsApp Business. n8n registra la URL del webhook, pero no hace esa suscripción, y no aparece ninguna ejecución fallida. Compruébala con el endpoint subscribed_apps de la Graph API."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Hace falta consentimiento del cliente para escribirle por WhatsApp?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Meta exige que el usuario haya aceptado recibir mensajes, y el RGPD exige una base legal para tratar sus datos. Responder a quien te escribe primero es distinto de enviar mensajes no solicitados. Esta guía no es asesoramiento jurídico: valida el caso con tu asesor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puede el agente de IA responder solo a todos los clientes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Puede, pero no conviene. Lo razonable es que conteste solo consultas de bajo riesgo (horarios, estado de un pedido, disponibilidad de cita) y pase a una persona reclamaciones, pagos y cualquier mensaje donde dude. Empieza con un alcance pequeño y amplíalo con datos reales."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://archonconsultancies.com/blog/automatizar-whatsapp-n8n#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://archonconsultancies.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://archonconsultancies.com/blog" },
+        { "@type": "ListItem", "position": 3, "name": "Automatizar WhatsApp con n8n", "item": "https://archonconsultancies.com/blog/automatizar-whatsapp-n8n" }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/css/archon-editorial.css?v=20261204">
+<link rel="stylesheet" href="/assets/css/archon-typography.css">
+<link rel="stylesheet" href="/assets/css/archon-guia-whatsapp-visuals.css">
+<style>
+.skip-link{position:absolute;top:-44px;left:18px;z-index:9999;background:#0B0B0B;color:#F4F1EC;padding:10px 14px;text-decoration:none;font-weight:700}
+.skip-link:focus{top:18px}
+pre.code{background:#0B0B0B;color:#F4F1EC;padding:18px;overflow-x:auto;font-size:13px;line-height:1.5;margin:18px 0;font-family:var(--font-brand-mono,monospace)}
+</style>
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.3.0/dist/cookieconsent.css" as="style" integrity="sha384-J2G7WCDaSVMf7TcKzuKtLDOeYx0euWJAKBZwt+oKF3cTeiZUFc1B3OrsXktUVRXy" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.3.0/dist/cookieconsent.css" integrity="sha384-J2G7WCDaSVMf7TcKzuKtLDOeYx0euWJAKBZwt+oKF3cTeiZUFc1B3OrsXktUVRXy" crossorigin="anonymous"></noscript>
+<link rel="preload" href="/assets/css/archon-cookieconsent.css?v=20261204" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/assets/css/archon-cookieconsent.css?v=20261204"></noscript>
+<link rel="preload" href="/assets/css/archon-polish.css?v=20261204" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/assets/css/archon-polish.css?v=20261204"></noscript>
+<link rel="preload" href="/assets/css/archon-whatsapp.css?v=20261210" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/assets/css/archon-whatsapp.css?v=20261210"></noscript>
+<link rel="stylesheet" href="/assets/css/archon-compliance.css">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<nav>
+  <div class="navin">
+    <a class="brand" href="/"><strong>Archon</strong><span>Consultancies</span></a>
+    <div class="navlinks">
+      <a href="/">Inicio</a>
+      <a href="/blog">Blog</a>
+      <a href="/sobre-archon">Archon</a>
+      <a href="/pablo-alcocer-hurtado">Pablo</a>
+    </div>
+    <a class="navcta" href="/contacto">Auditoría 33 min</a>
+  </div>
+</nav>
+
+
+<main id="main-content">
+  <div class="shell">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Automatización / WhatsApp / n8n</p>
+          <h1>Automatizar WhatsApp con n8n: guía para empresas (API oficial de Meta)</h1>
+          <p class="updated" style="color:#6E6659;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;">Última actualización: diciembre 2026</p>
+          <p class="lead">Para automatizar WhatsApp con n8n en una empresa, conecta la API oficial de WhatsApp Business (Cloud API de Meta) a un webhook de n8n. El flujo debe comprobar la firma de cada evento, descartar duplicados y calcular la ventana de 24 horas antes de que un agente de IA responda. Las consultas de bajo riesgo se contestan solas. El resto pasa a una persona.</p>
+          <div class="meta"><span>n8n</span><span>WhatsApp</span><span>API oficial</span><span>RGPD</span></div>
+        </div>
+        <aside class="signature">
+          <span>Respuesta rápida</span>
+          <strong>El bot es lo fácil. Lo difícil es el webhook.</strong>
+          <p>Un tutorial de cinco minutos conecta el número. Un flujo de empresa necesita firma, deduplicación, ventana de 24 horas y una persona al otro lado.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <img class="article-cover" src="/assets/blog/covers/automatizar-whatsapp-n8n.svg" alt="Esquema: teléfono con WhatsApp, webhook de n8n con firma y ventana de 24 horas, y una persona que revisa" width="1600" height="900">
+      <blockquote class="quote"><strong>TL;DR.</strong> Usa la API oficial de Meta, no una sesión de WhatsApp Web. Suscribe tu app a la cuenta de WhatsApp Business, valida la firma X-Hub-Signature-256, ignora los reintentos duplicados, respeta la ventana de 24 horas y deja que la IA conteste solo lo de bajo riesgo.</blockquote>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Punto de partida</p>
+      <h2>¿API oficial de Meta o Evolution API?</h2>
+      <p>La mayoría de tutoriales en español usan Evolution API porque se monta en minutos: escaneas un QR y n8n recibe mensajes. Funciona para probar. Para un número que atiende clientes, el problema es de fondo: esa vía imita a un cliente de WhatsApp Web y no cuenta con el respaldo de Meta. Si Meta restringe el número, no hay soporte al que acudir y el canal de ventas se apaga ese día.</p>
+      <figure class="wa-compare">
+        <div class="official"><h3>API oficial (Cloud API)</h3><ul><li>Número verificado en una cuenta de WhatsApp Business</li><li>Webhooks firmados que se pueden validar</li><li>Plantillas aprobadas para escribir fuera de la ventana</li><li>Más trámites de alta y reglas que cumplir</li></ul></div>
+        <div><h3>API no oficial (sesión tipo Web)</h3><ul><li>Alta en minutos con un código QR</li><li>Sin respaldo de Meta si el número se restringe</li><li>Sin garantía de que siga funcionando tras un cambio de WhatsApp</li><li>Aceptable para pruebas, mala base para un canal de clientes</li></ul></div>
+        <figcaption>Criterio de decisión: si el número es el canal principal de clientes, API oficial. Si solo pruebas un prototipo con un número desechable, la no oficial basta, y no debe pasar a producción tal cual.</figcaption>
+      </figure>
+      <p>Las condiciones exactas y los costes por conversación cambian con frecuencia, así que consúltalos en la documentación de Meta antes de presupuestar. Esta guía no fija precios por mensaje a propósito.</p>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Arquitectura</p>
+      <h2>¿Cómo llega un mensaje de WhatsApp a n8n?</h2>
+      <p>Meta no envía los mensajes a n8n sin más. El recorrido tiene tres piezas que conviene entender antes de abrir el editor: una app de Meta con el producto WhatsApp, una cuenta de WhatsApp Business (WABA) a la que esa app está suscrita y una URL de webhook que n8n registra al publicar el flujo.</p>
+      <p>Según la documentación de n8n, el nodo WhatsApp Trigger usa credenciales de WhatsApp Business Cloud y registra la URL en tu app de Meta al publicar. Lo que no hace es suscribir la app a tu WABA. Si falta esa suscripción, los mensajes no llegan y tampoco aparece ninguna ejecución fallida. Un evento de prueba lanzado desde el panel de Meta puede llegar igualmente, así que no demuestra que la suscripción exista.</p>
+      <div class="points">
+        <div><strong>Comprueba la suscripción.</strong> Una petición GET al endpoint <code>subscribed_apps</code> de tu WABA, con un token que tenga el permiso <code>whatsapp_business_management</code>, lista las apps suscritas. Un POST sin cuerpo suscribe la tuya.</div>
+        <div><strong>No uses DELETE para "limpiar".</strong> Esa petición da de baja tu app de la cuenta y Meta deja de enviar webhooks. Lo advierte la propia documentación de n8n.</div>
+        <div><strong>Un webhook por app.</strong> WhatsApp admite una sola URL por app. Si alternas entre la URL de prueba y la de producción, la última sobrescribe a la anterior y solo una recibe eventos. Prueba con el flujo despublicado y vuelve a publicar al terminar.</div>
+        <div><strong>Modo Live.</strong> Meta indica que algunos webhooks no se envían con la app en modo desarrollo. Si no llega nada, revisa también eso.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Webhook</p>
+      <h2>¿Qué tres comprobaciones debe hacer el webhook antes de responder?</h2>
+      <p>Aquí es donde los tutoriales de cinco minutos se quedan cortos. Un webhook público recibe tráfico de quien conozca la URL, y Meta reintenta entregas fallidas durante hasta siete días, con lo que el mismo mensaje puede llegar más de una vez. Antes de que el agente de IA vea nada, el flujo debe hacer tres cosas: validar la firma, descartar duplicados y calcular la ventana de 24 horas.</p>
+      <p>La verificación inicial es un GET con <code>hub.mode</code>, <code>hub.verify_token</code> y <code>hub.challenge</code>: se compara el token y se devuelve el valor de <code>hub.challenge</code> con un 200. Después, cada POST trae la cabecera <code>X-Hub-Signature-256</code>, que es un HMAC-SHA256 del cuerpo con el secreto de la app. En n8n conviene activar la opción de cuerpo sin procesar del webhook y calcular el HMAC sobre esos bytes: si vuelves a serializar el JSON ya parseado, la firma puede dejar de coincidir.</p>
+      <p>Este es el código de un nodo Code que hace las tres comprobaciones. Lo ejecutamos en Node.js 22 para esta guía con cinco eventos de prueba que construimos nosotros, no con tráfico real de Meta. La firma, los identificadores y las horas son inventados para forzar cada caso:</p>
+      <pre class="code"><code>const crypto = require('crypto');
+const seen = new Set(); // en producción: base de datos o Redis, no memoria
+
+function guard(rawBody, sigHeader, nowMs, secret) {
+  const esperada = 'sha256=' + crypto.createHmac('sha256', secret).update(rawBody).digest('hex');
+  const a = Buffer.from(sigHeader || ''), b = Buffer.from(esperada);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b))
+    return { accion: 'RECHAZAR', motivo: 'firma no válida' };
+
+  const m = JSON.parse(rawBody).entry?.[0]?.changes?.[0]?.value?.messages?.[0];
+  if (!m) return { accion: 'IGNORAR', motivo: 'sin mensaje (estado o evento)' };
+  if (seen.has(m.id)) return { accion: 'IGNORAR', motivo: 'duplicado (reintento de Meta)' };
+  seen.add(m.id);
+
+  const horas = (nowMs - Number(m.timestamp) * 1000) / 3600000;
+  return { accion: horas &lt; 24 ? 'RESPONDER_LIBRE' : 'SOLO_PLANTILLA', horas: +horas.toFixed(1) };
+}</code></pre>
+      <p>Resultado real de ejecutar el código sobre los cinco eventos:</p>
+      <figure class="wa-guard">
+        <table>
+          <thead><tr><th>Evento de prueba</th><th>Acción</th><th>Motivo</th></tr></thead>
+          <tbody>
+            <tr><td>Mensaje válido de hace 2 h</td><td class="ok">RESPONDER_LIBRE</td><td>Dentro de la ventana (2 h)</td></tr>
+            <tr><td>Mismo mensaje reenviado</td><td class="no">IGNORAR</td><td>Duplicado (reintento de Meta)</td></tr>
+            <tr><td>Mensaje de hace 30 h</td><td class="no">SOLO_PLANTILLA</td><td>Ventana de 24 h caducada (30 h)</td></tr>
+            <tr><td>Firma manipulada</td><td class="no">RECHAZAR</td><td>Firma no válida</td></tr>
+            <tr><td>Evento de estado (delivered)</td><td class="no">IGNORAR</td><td>Sin mensaje: es un estado, no una consulta</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Ejecución real con datos de prueba: solo 1 de 5 eventos llega al agente de IA. Un tutorial que conecta el nodo directamente a la IA habría respondido también al duplicado y al evento de estado.</figcaption>
+      </figure>
+      <p>Limitación honesta: el código de arriba guarda los identificadores en memoria, así que se pierden al reiniciar n8n. En producción usa una base de datos o Redis con caducidad de unos días, que es el plazo en que Meta puede reintentar. Y el flujo no sustituye a la revisión de seguridad de tu instancia: la URL del webhook, el secreto de la app y el token de acceso son credenciales.</p>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Ventana de 24 horas</p>
+      <h2>¿Cuándo puede el bot escribir primero, y cuándo no?</h2>
+      <p>La ventana de atención al cliente se abre cuando el usuario te escribe y dura 24 horas. Cada mensaje nuevo suyo la reinicia. Dentro, puedes enviar mensajes libres: texto, imágenes, documentos, botones de respuesta o listas, sin aprobación previa. Fuera, Meta solo permite plantillas pre-aprobadas.</p>
+      <figure class="wa-window">
+        <div class="track">
+          <div class="in"><strong>0 a 24 h</strong>Respuesta libre. El agente de IA puede contestar, enviar un documento o ofrecer botones.</div>
+          <div class="out"><strong>Más de 24 h</strong>Solo plantilla aprobada. O el caso pasa a una persona que decide si merece una.</div>
+        </div>
+        <figcaption>La ventana se mide desde el último mensaje del cliente. En el código de esta guía, el campo <code>horas</code> decide la rama.</figcaption>
+      </figure>
+      <p>La consecuencia práctica es de diseño, no de código: un seguimiento automático "por si se ha olvidado de nosotros" casi nunca es una respuesta dentro de la ventana, así que exige una plantilla, una base legal y el consentimiento del cliente. Decide eso con tu asesor antes de construir el flujo, no después.</p>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Casos de uso</p>
+      <h2>¿Qué casos compensa automatizar por WhatsApp?</h2>
+      <p>El criterio no es qué puede hacer la IA, sino qué puede hacer sin causar un problema si se equivoca. Tres casos funcionan bien en pymes porque el error es barato y la comprobación, sencilla.</p>
+      <div class="points">
+        <div><strong>Citas.</strong> El cliente pregunta por hueco y el flujo consulta la agenda (Google Calendar, Calendly o la que uses) y propone dos opciones con botones. La IA interpreta la petición. La disponibilidad la devuelve el calendario, no el modelo, y la confirmación escribe en la agenda con una regla determinista.</div>
+        <div><strong>Estado de pedidos.</strong> El flujo busca el pedido en la tienda o el ERP por número o teléfono y responde con datos reales. Si no encuentra coincidencia exacta, no adivina: pide el dato o pasa a una persona. Sirve especialmente a e-commerce con muchas consultas repetidas de envío.</div>
+        <div><strong>Leads.</strong> El agente recoge nombre, necesidad y urgencia con tres o cuatro preguntas y crea el contacto en el CRM con un resumen. Una persona lo recibe ya cualificado. Aquí la IA ahorra el primer intercambio, no la conversación comercial.</div>
+      </div>
+      <p>Reclamaciones, cobros, cambios de condiciones y cualquier mensaje con tono de enfado no deben contestarse solos. La regla de escalado es la misma que explicamos al <a href="/como-crear-agente-ia-atencion-cliente">crear un agente de IA para atención al cliente</a>: ante la duda, una persona, con el historial a mano. Si el flujo se encarga además del soporte en varios canales, el enfoque general está en la guía de <a href="/automatizacion-atencion-cliente-ia">automatización de atención al cliente con IA</a>.</p>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Cumplimiento</p>
+      <h2>¿Qué dice el RGPD y qué límites impone Meta?</h2>
+      <p>Un chat de WhatsApp contiene datos personales: teléfono, nombre y, a menudo, información sobre pedidos o salud. Cuando conectas un modelo de IA, parte de esa conversación sale hacia un tercero. Cuatro puntos a resolver antes de publicar el flujo, siempre con tu asesor o delegado de protección de datos, porque esta guía no es asesoramiento jurídico.</p>
+      <div class="points">
+        <div><strong>Base legal e información.</strong> Quien te escribe primero y recibe respuesta a su consulta no es lo mismo que quien recibe mensajes que no pidió. Informa de que habla con un asistente automatizado y de cómo tratar sus datos.</div>
+        <div><strong>Proveedor del modelo.</strong> Revisa el contrato de encargado de tratamiento, dónde se procesan los datos y si se usan para entrenar. Envía al modelo solo el texto necesario, sin datos que no hagan falta para contestar.</div>
+        <div><strong>Reglas de Meta.</strong> Meta exige que el usuario haya aceptado recibir mensajes, limita lo que se puede enviar fuera de la ventana y revisa las plantillas. Consulta la política vigente de WhatsApp Business antes de lanzar campañas.</div>
+        <div><strong>Registro y borrado.</strong> Define cuánto tiempo guardas las conversaciones y cómo atiendes una petición de borrado. n8n guarda ejecuciones: configura su retención para no acumular chats indefinidamente.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Límites</p>
+      <h2>¿Cuándo no conviene automatizar WhatsApp?</h2>
+      <p>Con pocas conversaciones al día, atender a mano sale más barato que montar y mantener el flujo. Tampoco conviene si tus consultas son casi todas complejas o emocionales, si no puedes asegurar que alguien revise los casos escalados en horario razonable o si el cliente espera trato personal como parte del servicio. Y si no tienes claro el tratamiento de datos, empieza por ahí.</p>
+      <p>Si tienes volumen de consultas repetidas y datos repartidos entre agenda, tienda y CRM, tiene sentido. En Archon diseñamos estos flujos dentro de <a href="/intelligence">Archon Intelligence</a>, con revisión humana y trazabilidad, y trabajamos con <a href="/automatizacion-n8n-empresas">n8n para empresas</a>. Un ejemplo hermano de la misma lógica, validar antes de actuar, es el flujo para <a href="/blog/automatizar-facturas-n8n-ia">automatizar facturas con n8n e IA</a>. Para estimar si compensa, usa la <a href="/herramientas/calculadora-roi-automatizacion">calculadora de ROI de automatización</a>.</p>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2>Preguntas frecuentes sobre automatizar WhatsApp con n8n</h2>
+      <div class="points">
+        <div><strong>¿Puedo automatizar WhatsApp con n8n sin la API oficial?</strong><br>Técnicamente sí, con herramientas como Evolution API que se conectan a una sesión de WhatsApp Web. Para un número de empresa no es recomendable: no hay respaldo de Meta y el número puede quedar restringido. La API oficial exige más trámites, pero es la única vía estable para un canal de clientes.</div>
+        <div><strong>¿Qué pasa si el cliente escribe y respondo pasadas 24 horas?</strong><br>Fuera de la ventana de 24 horas desde el último mensaje del cliente solo puedes enviar plantillas aprobadas por Meta. El flujo debe calcular esa ventana antes de responder y, si ha caducado, usar una plantilla o pasar el caso a una persona.</div>
+        <div><strong>¿Por qué mi flujo de n8n no recibe mensajes aunque el webhook esté publicado?</strong><br>La causa más habitual es que la app de Meta no esté suscrita a tu cuenta de WhatsApp Business. n8n registra la URL del webhook, pero no hace esa suscripción, y no aparece ninguna ejecución fallida. Compruébala con el endpoint subscribed_apps de la Graph API.</div>
+        <div><strong>¿Hace falta consentimiento del cliente para escribirle por WhatsApp?</strong><br>Meta exige que el usuario haya aceptado recibir mensajes, y el RGPD exige una base legal para tratar sus datos. Responder a quien te escribe primero es distinto de enviar mensajes no solicitados. Esta guía no es asesoramiento jurídico: valida el caso con tu asesor.</div>
+        <div><strong>¿Puede el agente de IA responder solo a todos los clientes?</strong><br>Puede, pero no conviene. Lo razonable es que conteste solo consultas de bajo riesgo (horarios, estado de un pedido, disponibilidad de cita) y pase a una persona reclamaciones, pagos y cualquier mensaje donde dude. Empieza con un alcance pequeño y amplíalo con datos reales.</div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <p class="eyebrow">Siguiente paso</p>
+      <h2>Antes de conectar el número, define <span>qué contesta el bot y qué no.</span></h2>
+      <p>En una auditoría de 33 minutos revisamos tus conversaciones de WhatsApp, decidimos qué casos se automatizan y cuáles pasan siempre por una persona.</p>
+      <div class="cta-actions">
+        <a class="btn primary" href="/contacto">Auditoría de 33 minutos</a>
+        <a class="btn secondary" href="/intelligence">Ver Archon Intelligence</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="shell foot">
+    <div>
+      <img src="/assets/brand/v2/web/archon-logo-horizontal-claro.webp" class="brand-footer-logo" alt="Archon Consultancies" loading="lazy" width="1600" height="434">
+      <strong>Automatizar WhatsApp con n8n</strong>
+      <span>Archon Consultancies · Zaragoza</span>
+    </div>
+    <div class="foot-nav">
+      <a href="/">Inicio</a>
+      <a href="/servicios">Servicios</a>
+      <a href="/blog">Blog</a>
+      <a href="/agentes-ia-zaragoza">Agentes IA Zaragoza</a>
+      <a href="/pablo-alcocer-hurtado">Pablo</a>
+    </div>
+  </div>
+<a href="/politica-de-cookies">Política de cookies</a> · <a href="#" data-cc="show-preferencesModal">Configurar cookies</a>
+</footer>
+<script src="/assets/js/archon-chatbot.js?v=20260419e" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.3.0/dist/cookieconsent.umd.js" integrity="sha384-IcEhyS/6Gw/4ltNrdjg54dtIIW42QAapmyUllUalmQ2Exmd8docXcuKnUVMIC7I6" crossorigin="anonymous" defer></script>
+<script src="/assets/js/archon-consent.js?v=20261203" defer></script>
+<script src="/assets/js/tracking.js?v=20261203" defer></script>
+<script src="/assets/js/archon-polish.js?v=20261022" defer></script>
+<a class="archon-whatsapp-btn" href="https://wa.me/34693500740?text=Hola%2C%20vengo%20de%20vuestra%20web%20y%20me%20gustar%C3%ADa%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Archon Consultancies">
+<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 4C9.373 4 4 9.373 4 16c0 2.323.654 4.494 1.79 6.35L4 28l5.84-1.74A11.93 11.93 0 0 0 16 28c6.627 0 12-5.373 12-12S22.627 4 16 4Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11.4 10.9c.24-.01.5-.01.73 0 .23.01.53-.08.84.63.32.78.98 2.34 1.07 2.51.09.17.15.37.03.6-.12.23-.18.37-.36.57-.18.2-.37.43-.53.58-.17.16-.35.34-.15.68.2.36.93 1.53 2 2.47 1.38 1.22 2.54 1.6 2.9 1.78.37.18.59.15.8-.09.25-.29.9-1.03 1.14-1.39.24-.35.47-.3.79-.18.33.12 2.07.97 2.43 1.15.36.18.6.27.68.42.09.15.09.85-.21 1.67-.3.82-1.75 1.62-2.41 1.72-.6.09-1.35.13-2.18-.14-.5-.16-1.13-.37-1.96-.72-3.44-1.49-5.68-4.97-5.86-5.21-.18-.24-1.43-1.9-1.43-3.61 0-1.71.9-2.55 1.21-2.9Z" fill="currentColor"/></svg>
+</a>
+</body>
+</html>
+<span data-dispatchseo="295a20db-6df3-44d7-b585-72f0582be02a" hidden></span>

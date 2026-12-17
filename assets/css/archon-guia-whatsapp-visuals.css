@@ -1,0 +1,25 @@
+/* Visuales de la guía "automatizar WhatsApp con n8n" (blog/automatizar-whatsapp-n8n).
+   Tres componentes, todos con texto real en el DOM y solo tokens de archon-editorial.css:
+   .wa-compare — API oficial de Meta frente a API no oficial: qué cambia en riesgo, coste y soporte.
+   .wa-guard   — resultado real de ejecutar el guardián del webhook sobre cinco eventos de prueba.
+   .wa-window  — ventana de 24 horas: respuesta libre dentro, solo plantilla aprobada fuera. */
+.wa-compare,.wa-guard,.wa-window{margin:28px 0;border:1px solid var(--line);background:var(--panel);padding:22px}
+.wa-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wa-compare div{border:1px solid var(--line);padding:16px;background:var(--panel-soft)}
+.wa-compare div.official{border-color:var(--line-strong);background:#fff}
+.wa-compare h3{font-size:16px;margin-bottom:8px}
+.wa-compare ul{padding-left:18px;font-size:14px;line-height:1.55}
+.wa-compare figcaption,.wa-guard figcaption,.wa-window figcaption{margin-top:14px;color:var(--soft);font-size:13px}
+.wa-compare figcaption{grid-column:1/-1;margin-top:0}
+.wa-guard table{width:100%;border-collapse:collapse;font-size:14px}
+.wa-guard th,.wa-guard td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.wa-guard th{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--soft)}
+.wa-guard .ok{color:var(--gold);font-weight:700}
+.wa-guard .no{font-weight:700}
+.wa-window .track{display:grid;grid-template-columns:24fr 16fr;gap:0;margin-top:6px}
+.wa-window .track div{padding:14px;font-size:14px;line-height:1.45;border:1px solid var(--line)}
+.wa-window .track .in{background:var(--panel-soft)}
+.wa-window .track .out{background:#fff;border-color:var(--line-strong)}
+.wa-window .track strong{display:block;font-family:var(--font-brand-mono,monospace);font-size:12px;letter-spacing:2px;color:var(--gold);margin-bottom:6px}
+.article-cover{width:100%;height:auto;display:block;margin:0 0 28px;border:1px solid var(--line)}
+@media (max-width:900px){.wa-compare{grid-template-columns:1fr}.wa-guard{overflow-x:auto}.wa-window .track{grid-template-columns:1fr}}
