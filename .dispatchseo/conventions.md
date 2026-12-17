@@ -145,7 +145,7 @@ Silos existentes: `ia-automatizacion`, `marketing-contenido`, `seo-geo`, `zarago
 4. Añadir `/herramientas/SLUG` a `sitemap.xml`.
 5. Verificar con `python3 -m http.server` (200 sin cookies). `cleanUrls` ya sirve sin `.html`; no hace falta tocar `vercel.json`.
 
-**Referencia (calculadora)**: `herramientas/calculadora-roi-automatizacion.html` + `assets/js/herramientas/calculadora-roi-automatizacion.js`. Para wizard/analizador aún no hay referencia; el primero que se construya la establece.
+**Referencia (calculadora)**: `herramientas/calculadora-roi-automatizacion.html` + `assets/js/herramientas/calculadora-roi-automatizacion.js`. **Referencia (wizard)**: `herramientas/test-madurez-ia-empresa.html` + `assets/js/herramientas/test-madurez-ia-empresa.js` (una pregunta por pantalla, auto-avance, "No lo sé", barra de progreso, pantalla de resultados con copiar resumen; lógica pura exportada para pruebas). Para analizador aún no hay referencia; el primero que se construya la establece.
 
 **Estilos**: las páginas de herramienta usan `archon-editorial.css` (variables `--bg --panel --panel-soft --line --line-strong --green --white --muted --soft`, oro `--color-brand-gold`), igual que los artículos. Estilos propios de la herramienta en un `<style>` de la página, con prefijo (`.roi-*`).
 
