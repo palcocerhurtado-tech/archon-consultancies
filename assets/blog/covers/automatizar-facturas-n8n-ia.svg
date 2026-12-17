@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+  <defs>
+    <radialGradient id="dsc-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.34"/>
+      <stop offset="45%" stop-color="#047857" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#047857" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dsc-vignette" cx="0.5" cy="0.5" r="0.72">
+      <stop offset="60%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.5"/>
+    </radialGradient>
+    <pattern id="dsc-dots" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.5" fill="#ffffff" fill-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#0a0a0a"/>
+  <rect width="1600" height="900" fill="url(#dsc-dots)"/>
+  <ellipse cx="499" cy="240" rx="820" ry="560" fill="url(#dsc-glow)"/>
+  <rect width="1600" height="900" fill="url(#dsc-vignette)"/>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="#34d399" stroke-width="4">
+    <rect x="170" y="330" width="240" height="240" rx="18"/>
+    <path d="M170 360 L290 460 L410 360"/>
+    <rect x="560" y="330" width="240" height="240" rx="18"/>
+    <path d="M610 400 H750 M610 450 H750 M610 500 H710"/>
+    <rect x="950" y="330" width="240" height="240" rx="18" stroke="#fbbf24"/>
+    <path d="M1010 450 L1060 500 L1140 395" stroke="#fbbf24" stroke-width="6"/>
+    <rect x="1340" y="330" width="130" height="240" rx="18" stroke="#ffffff" stroke-opacity="0.7"/>
+    <path d="M1365 390 H1445 M1365 440 H1445 M1365 490 H1445" stroke="#ffffff" stroke-opacity="0.7"/>
+  </g>
+  <g stroke="#ffffff" stroke-opacity="0.55" stroke-width="3" stroke-dasharray="2 12">
+    <path d="M415 450 H555"/><path d="M805 450 H945"/><path d="M1195 450 H1335"/>
+  </g>
+  <path d="M1070 330 V230 H1405 V325" stroke="#fbbf24" stroke-width="3" stroke-opacity="0.8"/>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="24" letter-spacing="4" fill="#ffffff" fill-opacity="0.8" text-anchor="middle">
+    <text x="290" y="625">EMAIL</text><text x="680" y="625">IA</text><text x="1070" y="625">VALIDAR</text><text x="1405" y="625">ERP</text>
+    <text x="1237" y="205" fill="#fbbf24">REVISIÓN HUMANA</text>
+  </g>
+</svg>
+  
+</svg>

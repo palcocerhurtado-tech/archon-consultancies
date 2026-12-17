@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied',
+  wait_for_update: 500
+});
+</script>
+<script type="text/plain" data-category="analytics" data-service="Google Analytics" async src="https://www.googletagmanager.com/gtag/js?id=G-1DEHH0QHZ5"></script>
+<script type="text/plain" data-category="analytics" data-service="Google Analytics">
+gtag('js', new Date());
+gtag('config', 'G-1DEHH0QHZ5', { anonymize_ip: true });
+</script>
+<script type="text/plain" data-category="analytics" data-service="Microsoft Clarity">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "znem090iaj");
+</script>
+<script type="text/plain" data-category="marketing" data-service="Meta Pixel">
+!function(f,b,e,v,n,t,s){
+  if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+  t=b.createElement(e);t.async=!0;t.src=v;
+  s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)
+}(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '3716841085145067');
+fbq('track', 'PageView');
+</script>
+<meta name="description" content="Flujo n8n para facturas de proveedor: lectura por IA, validación de NIF e IVA, revisión humana y registro auditable. Con código probado y límites reales.">
+<meta name="author" content="Pablo Alcocer Hurtado, Archon Consultancies">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://archonconsultancies.com/blog/automatizar-facturas-n8n-ia">
+<link rel="alternate" hreflang="es" href="https://archonconsultancies.com/blog/automatizar-facturas-n8n-ia">
+<link rel="alternate" hreflang="x-default" href="https://archonconsultancies.com/blog/automatizar-facturas-n8n-ia">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Archon Consultancies">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://archonconsultancies.com/blog/automatizar-facturas-n8n-ia">
+<meta property="og:title" content="Cómo automatizar facturas con n8n e IA: guía para pymes">
+<meta property="og:description" content="Flujo n8n para facturas de proveedor: lectura por IA, validación de NIF e IVA, revisión humana y registro auditable. Con código probado y límites reales.">
+<meta property="og:image" content="https://archonconsultancies.com/assets/brand/v2/og/og-image-claro.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Automatizar facturas con n8n e IA">
+<meta name="twitter:description" content="Flujo n8n para facturas de proveedor: lectura por IA, validación de NIF e IVA, revisión humana y registro auditable. Con código probado y límites reales.">
+<meta name="twitter:image" content="https://archonconsultancies.com/assets/brand/v2/og/og-image-claro.jpg">
+<meta name="theme-color" content="#060606" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#060606" media="(prefers-color-scheme: dark)">
+<title>Automatizar facturas con n8n e IA | Archon</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="/assets/brand/v2/favicon/favicon-16.png" sizes="16x16">
+<link rel="icon" type="image/png" href="/assets/brand/v2/favicon/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/brand/v2/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/assets/brand/v2/favicon/site.webmanifest">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://archonconsultancies.com/blog/automatizar-facturas-n8n-ia#article",
+      "headline": "Cómo automatizar facturas con n8n e IA: guía para pymes",
+      "description": "Flujo n8n para facturas de proveedor: lectura por IA, validación de NIF e IVA, revisión humana y registro auditable. Con código probado y límites reales.",
+      "url": "https://archonconsultancies.com/blog/automatizar-facturas-n8n-ia",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "es",
+      "image": "https://archonconsultancies.com/assets/blog/covers/automatizar-facturas-n8n-ia.svg",
+      "author": {
+        "@type": "Person",
+        "name": "Pablo Alcocer Hurtado",
+        "url": "https://archonconsultancies.com/pablo-alcocer-hurtado"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Archon Consultancies",
+        "url": "https://archonconsultancies.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://archonconsultancies.com/assets/brand/v2/web/archon-logo-vertical-oscuro.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://archonconsultancies.com/blog/automatizar-facturas-n8n-ia"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://archonconsultancies.com/blog/automatizar-facturas-n8n-ia#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Se puede automatizar la entrada de facturas sin conocimientos de programación?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Se puede montar la parte de buzón, extracción y registro con nodos visuales. La validación de NIF e IVA y el manejo de errores piden un nodo Code con unas veinte líneas de JavaScript. Si nadie en el equipo lo mantiene, conviene contratar el diseño inicial y dejar documentado cómo se revisa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Es seguro enviar facturas a un modelo de IA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Una factura contiene datos fiscales de terceros, así que el tratamiento entra en el RGPD. Revisa el contrato de tratamiento del proveedor del modelo, comprueba dónde se procesan los datos y limita lo que se envía al texto necesario. Esta guía no es asesoramiento jurídico: valida el caso con tu gestoría o delegado de protección de datos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué precisión tiene la extracción con IA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depende de la calidad del PDF, del idioma y del formato del proveedor. Por eso el flujo no confía en la extracción: valida el NIF, recalcula el total y manda a una persona todo lo que no cuadra. Mide la tasa de revisión durante las primeras semanas con tus facturas reales, no con una demo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Sustituye a la gestoría o al ERP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. El flujo prepara y registra datos ya comprobados en el sistema que uses (Holded, Odoo, una hoja de cálculo). La contabilidad, las declaraciones y los requisitos de facturación electrónica los sigue llevando quien corresponda."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta montarlo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hay coste de construcción, de n8n si no lo alojas tú, del modelo de IA por factura y de mantenimiento. Lo razonable es medir primero cuántas facturas entran al mes y cuánto tiempo cuesta cada una. Una Radiografía Pro sirve para cuantificarlo antes de construir."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://archonconsultancies.com/blog/automatizar-facturas-n8n-ia#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://archonconsultancies.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://archonconsultancies.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Automatizar facturas con n8n e IA",
+          "item": "https://archonconsultancies.com/blog/automatizar-facturas-n8n-ia"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/css/archon-editorial.css?v=20261204">
+<link rel="stylesheet" href="/assets/css/archon-typography.css">
+<link rel="stylesheet" href="/assets/css/archon-guia-facturas-visuals.css">
+<style>
+.skip-link{position:absolute;top:-44px;left:18px;z-index:9999;background:#0B0B0B;color:#F4F1EC;padding:10px 14px;text-decoration:none;font-weight:700}
+.skip-link:focus{top:18px}
+pre.code{background:#0B0B0B;color:#F4F1EC;padding:18px;overflow-x:auto;font-size:13px;line-height:1.5;margin:18px 0;font-family:var(--font-brand-mono,monospace)}
+</style>
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.3.0/dist/cookieconsent.css" as="style" integrity="sha384-J2G7WCDaSVMf7TcKzuKtLDOeYx0euWJAKBZwt+oKF3cTeiZUFc1B3OrsXktUVRXy" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.3.0/dist/cookieconsent.css" integrity="sha384-J2G7WCDaSVMf7TcKzuKtLDOeYx0euWJAKBZwt+oKF3cTeiZUFc1B3OrsXktUVRXy" crossorigin="anonymous"></noscript>
+<link rel="preload" href="/assets/css/archon-cookieconsent.css?v=20261204" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/assets/css/archon-cookieconsent.css?v=20261204"></noscript>
+<link rel="preload" href="/assets/css/archon-polish.css?v=20261204" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/assets/css/archon-polish.css?v=20261204"></noscript>
+<link rel="preload" href="/assets/css/archon-whatsapp.css?v=20261210" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/assets/css/archon-whatsapp.css?v=20261210"></noscript>
+<link rel="stylesheet" href="/assets/css/archon-compliance.css">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<nav>
+  <div class="navin">
+    <a class="brand" href="/"><strong>Archon</strong><span>Consultancies</span></a>
+    <div class="navlinks">
+      <a href="/">Inicio</a>
+      <a href="/blog">Blog</a>
+      <a href="/sobre-archon">Archon</a>
+      <a href="/pablo-alcocer-hurtado">Pablo</a>
+    </div>
+    <a class="navcta" href="/contacto">Auditoría 33 min</a>
+  </div>
+</nav>
+
+<main id="main-content">
+  <div class="shell">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Automatización / Facturas / n8n</p>
+          <h1>Cómo automatizar facturas con n8n e IA: guía para pymes</h1>
+          <p class="updated" style="color:#6E6659;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;">Última actualización: diciembre 2026</p>
+          <p class="lead">Una factura de proveedor deja de teclearse a mano con un flujo de cuatro piezas: un buzón que la recibe, un modelo de IA que extrae los datos, una validación determinista que los comprueba y una persona que revisa solo lo dudoso antes de que llegue al ERP o a la hoja de cálculo. La IA lee. El código comprueba. Una persona decide cuando algo no cuadra.</p>
+          <div class="meta"><span>n8n</span><span>Facturas</span><span>IA</span><span>Auditoría</span></div>
+        </div>
+        <aside class="signature">
+          <span>Respuesta rápida</span>
+          <strong>No confíes en la extracción: valídala.</strong>
+          <p>El valor del flujo no está en leer el PDF, sino en las reglas que deciden qué entra solo y qué espera a una persona.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <img class="article-cover" src="/assets/blog/covers/automatizar-facturas-n8n-ia.svg" alt="Esquema del flujo: email, extracción con IA, validación, revisión humana y ERP" width="1600" height="900">
+      <blockquote class="quote"><strong>TL;DR.</strong> Recibe la factura por email, extrae campos con un modelo de IA, recalcula el total y valida el NIF con código, manda a revisión humana todo lo que falle y deja un registro de cada decisión. Se monta con nodos estándar de n8n y unas veinte líneas de JavaScript.</blockquote>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Punto de partida</p>
+      <h2>¿Qué cuesta realmente teclear facturas a mano?</h2>
+      <p>El coste visible es el tiempo de teclear número, fecha, base, IVA y total. El invisible son los errores: un NIF mal copiado, un total que no cuadra con la base más el IVA, una factura duplicada que se paga dos veces. Ninguna cifra universal describe esto. Depende de cuántas facturas entran al mes, de cuántos formatos distintos mandan los proveedores y de quién las revisa después.</p>
+      <p>Para estimarlo sin inventar nada, cuenta durante dos semanas cuántas facturas entran y cronometra cinco de ellas de principio a fin: abrir el correo, descargar, teclear, archivar. Multiplica el tiempo medio por el volumen mensual. Ese número es la línea base contra la que medir cualquier automatización. En Archon la <a href="/radiografia-operativa-ia">Radiografía Pro</a> empieza justo ahí: cuantificar antes de construir. Para la parte económica, el método está en la guía de <a href="/roi-automatizacion-pymes-espana">ROI de automatizar procesos</a>.</p>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Arquitectura</p>
+      <h2>¿Qué arquitectura aguanta una auditoría?</h2>
+      <p>Una arquitectura auditable separa tres responsabilidades que los tutoriales suelen mezclar. La IA propone datos. El código determinista los comprueba. Una persona resuelve las excepciones. Si la IA escribe directamente en la contabilidad, no hay forma de explicar después por qué un importe es el que es.</p>
+      <figure class="fx-flow">
+        <ol>
+          <li><strong>Buzón</strong>Gmail Trigger o Email Trigger (IMAP) recibe el adjunto PDF.</li>
+          <li><strong>Extracción</strong>El modelo de IA devuelve JSON: proveedor, NIF, número, fecha, base, IVA, total.</li>
+          <li><strong>Validación</strong>Un nodo Code comprueba NIF, recalcula el total y detecta duplicados.</li>
+          <li class="human"><strong>Revisión humana</strong>Lo que falla espera aprobación en un mensaje con el motivo.</li>
+          <li><strong>Registro</strong>Hoja de cálculo, Holded u Odoo, más un log con la decisión.</li>
+        </ol>
+        <figcaption>Recorrido de una factura. Solo el paso 4 depende de una persona, y solo se activa cuando el paso 3 detecta un problema.</figcaption>
+      </figure>
+      <p>Cada factura deja una fila de auditoría: el archivo original, el JSON extraído, el resultado de cada regla y quién aprobó la excepción. Es lo que permite reconstruir una decisión meses después, y lo que distingue un flujo de una caja negra. Es el mismo principio que aplicamos a los <a href="/como-crear-agente-ia-atencion-cliente">agentes de IA con supervisión humana</a>.</p>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Construcción</p>
+      <h2>¿Cómo se monta el flujo en n8n nodo a nodo?</h2>
+      <p>Los nombres de nodos y opciones cambian entre versiones de n8n, así que comprueba la documentación oficial de la tuya antes de copiar ajustes. La estructura, en cambio, se mantiene.</p>
+      <div class="points">
+        <div><strong>1. Disparador.</strong> Gmail Trigger o Email Trigger (IMAP) con filtro sobre adjuntos PDF. Crea una carpeta o etiqueta "facturas" y filtra por ella para no procesar todo el correo.</div>
+        <div><strong>2. Texto del PDF.</strong> Extract from File saca el texto de PDFs digitales. Si el PDF es una imagen escaneada, necesitas OCR o un modelo con visión, y la tasa de error sube. Conviene saber qué porcentaje de tus proveedores manda escaneos antes de elegir.</div>
+        <div><strong>3. Extracción con IA.</strong> Un nodo de modelo con salida estructurada: pide un JSON con campos fijos, incluida una autoevaluación de confianza de 0 a 1. Trata esa confianza como una pista, no como una garantía.</div>
+        <div><strong>4. Validación.</strong> Un nodo Code con las reglas de la sección siguiente. Marca cada factura como automática o para revisión.</div>
+        <div><strong>5. Enrutado.</strong> Un nodo IF separa los dos caminos. Las válidas van al registro. Las dudosas generan un mensaje con el motivo y esperan respuesta, por ejemplo con un nodo de envío y espera de aprobación.</div>
+        <div><strong>6. Registro y errores.</strong> Escritura en la hoja o el ERP, y un flujo aparte con Error Trigger que avise cuando algo falle en silencio.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Validación</p>
+      <h2>¿Qué validaciones debe pasar una factura antes de entrar al ERP?</h2>
+      <p>Aquí está lo que no suele aparecer en los tutoriales: cuatro reglas que no necesitan IA y atrapan la mayoría de los errores de extracción. Validan el NIF, NIE o CIF por su dígito de control, recalculan el total desde la base y el tipo de IVA, exigen número de factura y descartan extracciones con confianza baja.</p>
+      <p>Este es el código del nodo Code. Lo ejecutamos en Node.js para esta guía con cinco facturas de prueba que preparamos nosotros, no con facturas reales. El tipo de IVA y los importes los pusimos a mano para forzar cada fallo:</p>
+      <pre class="code"><code>const LETRAS = 'TRWAGMYFPDXBNJZSQVHLCKE';
+function idValido(id) {
+  id = String(id || '').toUpperCase().replace(/[\s-]/g, '');
+  if (/^[0-9]{8}[A-Z]$/.test(id)) return LETRAS[parseInt(id.slice(0, 8), 10) % 23] === id[8];
+  if (/^[XYZ][0-9]{7}[A-Z]$/.test(id)) {
+    const n = 'XYZ'.indexOf(id[0]) + id.slice(1, 8);
+    return LETRAS[parseInt(n, 10) % 23] === id[8];
+  }
+  if (/^[ABCDEFGHJNPQRSUVW][0-9]{7}[0-9A-J]$/.test(id)) {
+    const d = id.slice(1, 8).split('').map(Number);
+    let suma = 0;
+    d.forEach((x, i) =&gt; { suma += i % 2 === 0 ? [...String(x * 2)].reduce((a, b) =&gt; a + +b, 0) : x; });
+    const c = (10 - (suma % 10)) % 10;
+    const ok = 'JABCDEFGHI'[c];
+    return /[PQRSNW]/.test(id[0]) ? id[8] === ok : (/[ABEH]/.test(id[0]) ? id[8] === String(c) : (id[8] === String(c) || id[8] === ok));
+  }
+  return false;
+}
+function validar(f) {
+  const motivos = [];
+  if (!idValido(f.nif_proveedor)) motivos.push('NIF/CIF del proveedor no válido');
+  const calc = Math.round((f.base * (1 + f.tipo_iva / 100)) * 100) / 100;
+  if (Math.abs(calc - f.total) &gt; 0.01) motivos.push(`Total no cuadra: esperado ${calc.toFixed(2)}, extraído ${f.total.toFixed(2)}`);
+  if (!f.numero_factura) motivos.push('Falta número de factura');
+  if (f.confianza &lt; 0.85) motivos.push(`Confianza baja (${f.confianza})`);
+  return { ...f, estado: motivos.length ? 'REVISION_HUMANA' : 'AUTO_OK', motivos };
+}</code></pre>
+      <p>Resultado real de ejecutar el validador sobre las cinco facturas de prueba:</p>
+      <figure class="fx-run">
+        <table>
+          <thead><tr><th>Factura</th><th>NIF/CIF</th><th>Estado</th><th>Motivo</th></tr></thead>
+          <tbody>
+            <tr><td>F-2026-0412</td><td>A58818501</td><td class="ok">AUTO_OK</td><td>Sin incidencias</td></tr>
+            <tr><td>F-2026-0413</td><td>12345678Z</td><td class="ok">AUTO_OK</td><td>Sin incidencias</td></tr>
+            <tr><td>F-2026-0414</td><td>12345678A</td><td class="rev">REVISION_HUMANA</td><td>NIF/CIF del proveedor no válido</td></tr>
+            <tr><td>F-2026-0415</td><td>B12345674</td><td class="rev">REVISION_HUMANA</td><td>Total no cuadra: esperado 440.00, extraído 484.00</td></tr>
+            <tr><td>(sin número)</td><td>X1234567L</td><td class="rev">REVISION_HUMANA</td><td>Falta número de factura; confianza baja (0.7)<span class="bar"><i style="width:70%"></i></span></td></tr>
+          </tbody>
+        </table>
+        <figcaption>Ejecución real del código anterior con datos de prueba: 2 facturas pasan solas y 3 van a una persona. En la cuarta simulamos una extracción con total al 21 % sobre una base con IVA del 10 %.</figcaption>
+      </figure>
+      <p>La cuarta fila es el caso que más importa. Simulamos un total coherente con un IVA del 21 % en una factura al 10 %. Un modelo puede leer bien cada número y aun así entregar una combinación incorrecta. Una regla de tres líneas lo detecta. Un prompt mejor, no necesariamente.</p>
+      <p>Limitación honesta: el validador comprueba la coherencia interna, no la verdad. Una factura falsa con NIF válido y totales correctos pasa todas las reglas. Para duplicados añade una regla extra: clave por NIF más número de factura contra el registro, y revisión si ya existe.</p>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Control</p>
+      <h2>¿Cuándo debe intervenir una persona?</h2>
+      <p>La regla de enrutado es simple y debe escribirse antes de construir: ninguna factura con un solo motivo de duda entra sola. El umbral de confianza inicial conviene fijarlo alto y bajarlo solo cuando los datos de las primeras semanas muestren que la revisión era innecesaria.</p>
+      <figure class="fx-route">
+        <div><h3>Entra sola</h3><ul><li>NIF, NIE o CIF con dígito de control correcto</li><li>Total igual a base más IVA (±0,01 €)</li><li>Número de factura presente y no duplicado</li><li>Confianza de extracción de 0,85 o más</li></ul></div>
+        <div class="hold"><h3>Pasa por una persona</h3><ul><li>Cualquier regla anterior que falle</li><li>Proveedor nuevo que no está en el registro</li><li>Importe por encima del umbral que fije la empresa</li><li>PDF escaneado sin texto extraíble</li></ul></div>
+        <figcaption>Enrutado usado en el validador de arriba. El umbral de 0,85 es el del código de esta guía; ajústalo con tus datos.</figcaption>
+      </figure>
+      <p>La revisión debe ser barata: un mensaje con el PDF, los campos extraídos y el motivo concreto, con botones de aprobar o corregir. Si revisar cuesta más que teclear, la gente dejará de usar el flujo.</p>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Fallos habituales</p>
+      <h2>¿Qué errores rompen estos flujos en producción?</h2>
+      <div class="points">
+        <div><strong>Fallos silenciosos.</strong> El flujo deja de ejecutarse y nadie lo nota hasta fin de mes. Un flujo de Error Trigger que avise por email o chat es obligatorio.</div>
+        <div><strong>Escritura directa de la IA.</strong> Si el modelo escribe en el ERP sin validación intermedia, los errores llegan a la contabilidad.</div>
+        <div><strong>Sin registro de decisiones.</strong> Sin log no se puede explicar un importe ni mejorar las reglas.</div>
+        <div><strong>Credenciales en claro.</strong> Usa el almacén de credenciales de n8n y accesos con los permisos mínimos sobre el buzón y el ERP.</div>
+        <div><strong>Probar solo con facturas limpias.</strong> Prueba con las peores: escaneos torcidos, facturas rectificativas, varios tipos de IVA en una misma factura.</div>
+        <div><strong>Ignorar el RGPD.</strong> Las facturas contienen datos de terceros. Revisa dónde se procesan antes de enviarlas a un modelo externo.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Límites</p>
+      <h2>¿Cuándo no conviene automatizar facturas?</h2>
+      <p>Con pocas facturas al mes, el tiempo de montar y mantener el flujo supera al ahorro. Tampoco compensa si tu ERP o tu gestoría ya ofrecen lectura automática de facturas que cubre el caso. Y no es sustituto de cumplir los requisitos de facturación electrónica o de la normativa fiscal que te apliquen: eso se consulta con tu asesor.</p>
+      <p>Si tienes volumen, varios formatos de proveedor y datos repartidos entre correo, Excel y ERP, el flujo tiene sentido. En Archon diseñamos estos flujos dentro de <a href="/intelligence">Archon Intelligence</a>, con revisión humana y trazabilidad, y trabajamos con <a href="/automatizacion-n8n-empresas">n8n para empresas</a>. Si dudas entre herramientas, la comparativa de <a href="/n8n-vs-zapier-automatizacion-pymes">n8n frente a Zapier</a> ayuda a decidir.</p>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2>Preguntas frecuentes sobre automatizar facturas</h2>
+      <div class="points">
+        <div><strong>¿Se puede automatizar la entrada de facturas sin conocimientos de programación?</strong><br>Se puede montar la parte de buzón, extracción y registro con nodos visuales. La validación de NIF e IVA y el manejo de errores piden un nodo Code con unas veinte líneas de JavaScript. Si nadie en el equipo lo mantiene, conviene contratar el diseño inicial y dejar documentado cómo se revisa.</div>
+        <div><strong>¿Es seguro enviar facturas a un modelo de IA?</strong><br>Una factura contiene datos fiscales de terceros, así que el tratamiento entra en el RGPD. Revisa el contrato de tratamiento del proveedor del modelo, comprueba dónde se procesan los datos y limita lo que se envía al texto necesario. Esta guía no es asesoramiento jurídico: valida el caso con tu gestoría o delegado de protección de datos.</div>
+        <div><strong>¿Qué precisión tiene la extracción con IA?</strong><br>Depende de la calidad del PDF, del idioma y del formato del proveedor. Por eso el flujo no confía en la extracción: valida el NIF, recalcula el total y manda a una persona todo lo que no cuadra. Mide la tasa de revisión durante las primeras semanas con tus facturas reales, no con una demo.</div>
+        <div><strong>¿Sustituye a la gestoría o al ERP?</strong><br>No. El flujo prepara y registra datos ya comprobados en el sistema que uses (Holded, Odoo, una hoja de cálculo). La contabilidad, las declaraciones y los requisitos de facturación electrónica los sigue llevando quien corresponda.</div>
+        <div><strong>¿Cuánto cuesta montarlo?</strong><br>Hay coste de construcción, de n8n si no lo alojas tú, del modelo de IA por factura y de mantenimiento. Lo razonable es medir primero cuántas facturas entran al mes y cuánto tiempo cuesta cada una. Una Radiografía Pro sirve para cuantificarlo antes de construir.</div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <p class="eyebrow">Siguiente paso</p>
+      <h2>Antes de construir, mide <span>cuántas facturas y cuánto cuestan hoy.</span></h2>
+      <p>En una auditoría de 33 minutos revisamos tu flujo actual de facturas y te decimos si automatizarlo compensa. Si compensa, la Radiografía Pro deja el diseño y el coste por escrito.</p>
+      <div class="cta-actions">
+        <a class="btn primary" href="/contacto">Auditoría de 33 minutos</a>
+        <a class="btn secondary" href="/radiografia-operativa-ia">Ver Radiografía Pro</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="shell foot">
+    <div>
+      <img src="/assets/brand/v2/web/archon-logo-horizontal-claro.webp" class="brand-footer-logo" alt="Archon Consultancies" loading="lazy" width="1600" height="434">
+      <strong>Automatizar facturas con n8n e IA</strong>
+      <span>Archon Consultancies · Zaragoza</span>
+    </div>
+    <div class="foot-nav">
+      <a href="/">Inicio</a>
+      <a href="/servicios">Servicios</a>
+      <a href="/blog">Blog</a>
+      <a href="/agentes-ia-zaragoza">Agentes IA Zaragoza</a>
+      <a href="/pablo-alcocer-hurtado">Pablo</a>
+    </div>
+  </div>
+<a href="/politica-de-cookies">Política de cookies</a> · <a href="#" data-cc="show-preferencesModal">Configurar cookies</a>
+</footer>
+<script src="/assets/js/archon-chatbot.js?v=20260419e" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.3.0/dist/cookieconsent.umd.js" integrity="sha384-IcEhyS/6Gw/4ltNrdjg54dtIIW42QAapmyUllUalmQ2Exmd8docXcuKnUVMIC7I6" crossorigin="anonymous" defer></script>
+<script src="/assets/js/archon-consent.js?v=20261203" defer></script>
+<script src="/assets/js/tracking.js?v=20261203" defer></script>
+<script src="/assets/js/archon-polish.js?v=20261022" defer></script>
+<a class="archon-whatsapp-btn" href="https://wa.me/34693500740?text=Hola%2C%20vengo%20de%20vuestra%20web%20y%20me%20gustar%C3%ADa%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Archon Consultancies">
+<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 4C9.373 4 4 9.373 4 16c0 2.323.654 4.494 1.79 6.35L4 28l5.84-1.74A11.93 11.93 0 0 0 16 28c6.627 0 12-5.373 12-12S22.627 4 16 4Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11.4 10.9c.24-.01.5-.01.73 0 .23.01.53-.08.84.63.32.78.98 2.34 1.07 2.51.09.17.15.37.03.6-.12.23-.18.37-.36.57-.18.2-.37.43-.53.58-.17.16-.35.34-.15.68.2.36.93 1.53 2 2.47 1.38 1.22 2.54 1.6 2.9 1.78.37.18.59.15.8-.09.25-.29.9-1.03 1.14-1.39.24-.35.47-.3.79-.18.33.12 2.07.97 2.43 1.15.36.18.6.27.68.42.09.15.09.85-.21 1.67-.3.82-1.75 1.62-2.41 1.72-.6.09-1.35.13-2.18-.14-.5-.16-1.13-.37-1.96-.72-3.44-1.49-5.68-4.97-5.86-5.21-.18-.24-1.43-1.9-1.43-3.61 0-1.71.9-2.55 1.21-2.9Z" fill="currentColor"/></svg>
+</a>
+</body>
+</html>
+<span data-dispatchseo="877600de-1289-4c95-be2e-6ed112854d91" hidden></span>

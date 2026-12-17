@@ -1,0 +1,27 @@
+/* Visuales de la guía "automatizar facturas con n8n e IA" (blog/automatizar-facturas-n8n-ia).
+   Tres componentes, todos con texto real en el DOM y solo tokens de archon-editorial.css:
+   .fx-flow    — recorrido de una factura: buzón, extracción IA, validación, puerta humana, ERP.
+   .fx-run     — resultado real de ejecutar el validador sobre 5 facturas de prueba.
+   .fx-route   — regla de enrutado: qué pasa solo y qué pasa por una persona. */
+.fx-flow,.fx-run,.fx-route{margin:28px 0;border:1px solid var(--line);background:var(--panel);padding:22px}
+.fx-flow ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:fx}
+.fx-flow li{border:1px solid var(--line);background:var(--panel-soft);padding:14px 12px;font-size:14px;line-height:1.4;counter-increment:fx;position:relative}
+.fx-flow li::before{content:counter(fx);display:block;font-family:var(--font-brand-mono,monospace);color:var(--gold);font-size:12px;letter-spacing:2px;margin-bottom:8px}
+.fx-flow li strong{display:block;font-size:15px;margin-bottom:4px}
+.fx-flow li.human{border-color:var(--line-strong);background:#fff}
+.fx-flow figcaption,.fx-run figcaption,.fx-route figcaption{margin-top:14px;color:var(--soft);font-size:13px}
+.fx-run table{width:100%;border-collapse:collapse;font-size:14px}
+.fx-run th,.fx-run td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.fx-run th{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--soft)}
+.fx-run .ok{color:var(--gold);font-weight:700}
+.fx-run .rev{font-weight:700}
+.fx-run .bar{display:block;height:4px;margin-top:6px;background:var(--line)}
+.fx-run .bar i{display:block;height:100%;background:var(--color-brand-gold)}
+.fx-route{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fx-route div{border:1px solid var(--line);padding:16px;background:var(--panel-soft)}
+.fx-route div.hold{border-color:var(--line-strong);background:#fff}
+.fx-route h3{font-size:16px;margin-bottom:8px}
+.fx-route ul{padding-left:18px;font-size:14px;line-height:1.55}
+.fx-route figcaption{grid-column:1/-1;margin-top:0}
+.article-cover{width:100%;height:auto;display:block;margin:0 0 28px;border:1px solid var(--line)}
+@media (max-width:900px){.fx-flow ol{grid-template-columns:1fr}.fx-route{grid-template-columns:1fr}.fx-run{overflow-x:auto}}
