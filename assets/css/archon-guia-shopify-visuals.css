@@ -1,0 +1,22 @@
+/* Visuales de la guía "automatizar pedidos de Shopify con n8n" (blog/automatizar-pedidos-shopify-n8n).
+   Tres componentes, texto real en el DOM y solo tokens de archon-editorial.css:
+   .sp-flow  — recorrido del pedido: de Shopify a stock, email y logística, con la guardia en medio.
+   .sp-guard — resultado real de ejecutar la guardia del webhook sobre cinco eventos de prueba.
+   .sp-retry — política de reintentos de Shopify (8 reintentos en 4 horas) y qué debe hacer tu flujo en cada tramo. */
+.sp-flow,.sp-guard,.sp-retry{margin:28px 0;border:1px solid var(--line);background:var(--panel);padding:22px}
+.sp-flow ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:0;margin:0}
+.sp-flow li{border:1px solid var(--line);background:var(--panel-soft);padding:12px;font-size:13px;line-height:1.45}
+.sp-flow li.gate{background:#fff;border-color:var(--line-strong)}
+.sp-flow li strong{display:block;font-family:var(--font-brand-mono,monospace);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.sp-guard table{width:100%;border-collapse:collapse;font-size:14px}
+.sp-guard th,.sp-guard td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.sp-guard th{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--soft)}
+.sp-guard .ok{color:var(--gold);font-weight:700}
+.sp-guard .no{font-weight:700}
+.sp-retry .big{display:flex;gap:28px;flex-wrap:wrap;align-items:baseline;margin-bottom:12px}
+.sp-retry .big span{font-family:var(--font-brand-mono,monospace);font-size:30px;color:var(--gold)}
+.sp-retry .big small{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--soft)}
+.sp-retry ul{padding-left:18px;font-size:14px;line-height:1.6}
+.sp-flow figcaption,.sp-guard figcaption,.sp-retry figcaption{margin-top:14px;color:var(--soft);font-size:13px}
+.article-cover{width:100%;height:auto;display:block;margin:0 0 28px;border:1px solid var(--line)}
+@media (max-width:900px){.sp-flow ol{grid-template-columns:1fr}.sp-guard{overflow-x:auto}}
