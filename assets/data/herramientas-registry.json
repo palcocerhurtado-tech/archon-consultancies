@@ -13,6 +13,18 @@
       "widget": "assets/js/herramientas/calculadora-roi-automatizacion.js",
       "page": "herramientas/calculadora-roi-automatizacion.html",
       "datePublished": "2026-12-16"
+    },
+    {
+      "slug": "test-madurez-ia-empresa",
+      "title": "Test de madurez en IA y automatización para empresas",
+      "h1": "Test de madurez en IA para empresas",
+      "value": "Responde 15 preguntas en 3 minutos. Te damos una puntuación por área, tu nivel global y las 3 mejoras que van primero en tu caso.",
+      "metaDescription": "Test de madurez en IA para empresas: 15 preguntas, puntuación por área (procesos, datos, herramientas, equipo, marketing), nivel global y 3 prioridades. Gratis y sin registro.",
+      "archetype": "wizard",
+      "primaryKeyword": "test madurez ia empresa",
+      "widget": "assets/js/herramientas/test-madurez-ia-empresa.js",
+      "page": "herramientas/test-madurez-ia-empresa.html",
+      "datePublished": "2026-12-17"
     }
   ]
 }
