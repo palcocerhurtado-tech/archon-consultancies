@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied',
+  wait_for_update: 500
+});
+</script>
+<script type="text/plain" data-category="analytics" data-service="Google Analytics" async src="https://www.googletagmanager.com/gtag/js?id=G-1DEHH0QHZ5"></script>
+<script type="text/plain" data-category="analytics" data-service="Google Analytics">
+gtag('js', new Date());
+gtag('config', 'G-1DEHH0QHZ5', { anonymize_ip: true });
+</script>
+<script type="text/plain" data-category="analytics" data-service="Microsoft Clarity">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "znem090iaj");
+</script>
+<script type="text/plain" data-category="marketing" data-service="Meta Pixel">
+!function(f,b,e,v,n,t,s){
+  if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+  t=b.createElement(e);t.async=!0;t.src=v;
+  s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)
+}(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '3716841085145067');
+fbq('track', 'PageView');
+</script>
+<meta name="description" content="Cómo automatizar pedidos de Shopify con n8n: webhook firmado, deduplicación, stock, emails de seguimiento y reintentos. Con guardia de webhook probada.">
+<meta name="author" content="Pablo Alcocer Hurtado, Archon Consultancies">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://archonconsultancies.com/blog/automatizar-pedidos-shopify-n8n">
+<link rel="alternate" hreflang="es" href="https://archonconsultancies.com/blog/automatizar-pedidos-shopify-n8n">
+<link rel="alternate" hreflang="x-default" href="https://archonconsultancies.com/blog/automatizar-pedidos-shopify-n8n">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Archon Consultancies">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://archonconsultancies.com/blog/automatizar-pedidos-shopify-n8n">
+<meta property="og:title" content="Automatizar pedidos de Shopify con n8n: flujo para e-commerce">
+<meta property="og:description" content="Cómo automatizar pedidos de Shopify con n8n: webhook firmado, deduplicación, stock, emails de seguimiento y reintentos. Con guardia de webhook probada.">
+<meta property="og:image" content="https://archonconsultancies.com/assets/blog/covers/automatizar-pedidos-shopify-n8n.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Automatizar pedidos de Shopify con n8n">
+<meta name="twitter:description" content="Cómo automatizar pedidos de Shopify con n8n: webhook firmado, deduplicación, stock, emails de seguimiento y reintentos. Con guardia de webhook probada.">
+<meta name="twitter:image" content="https://archonconsultancies.com/assets/blog/covers/automatizar-pedidos-shopify-n8n.svg">
+<meta name="theme-color" content="#060606" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#060606" media="(prefers-color-scheme: dark)">
+<title>Automatizar pedidos de Shopify con n8n | Archon</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="/assets/brand/v2/favicon/favicon-16.png" sizes="16x16">
+<link rel="icon" type="image/png" href="/assets/brand/v2/favicon/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/brand/v2/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/assets/brand/v2/favicon/site.webmanifest">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://archonconsultancies.com/blog/automatizar-pedidos-shopify-n8n#article",
+      "headline": "Automatizar pedidos de Shopify con n8n: flujo para e-commerce",
+      "description": "Cómo automatizar pedidos de Shopify con n8n: webhook firmado, deduplicación, stock, emails de seguimiento y reintentos. Con guardia de webhook probada.",
+      "url": "https://archonconsultancies.com/blog/automatizar-pedidos-shopify-n8n",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "inLanguage": "es",
+      "image": "https://archonconsultancies.com/assets/blog/covers/automatizar-pedidos-shopify-n8n.svg",
+      "author": {
+        "@type": "Person",
+        "name": "Pablo Alcocer Hurtado",
+        "url": "https://archonconsultancies.com/pablo-alcocer-hurtado"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Archon Consultancies",
+        "url": "https://archonconsultancies.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://archonconsultancies.com/assets/brand/v2/web/archon-logo-vertical-oscuro.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://archonconsultancies.com/blog/automatizar-pedidos-shopify-n8n"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://archonconsultancies.com/blog/automatizar-pedidos-shopify-n8n#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Puedo automatizar pedidos de Shopify con n8n sin programar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí para el flujo básico: un disparador de pedido, un nodo de condición y un envío de email se montan sin código. La parte que conviene programar, con un nodo Code de unas pocas líneas, es la guardia del webhook: validar la firma y descartar duplicados. Sin ella, el flujo funciona en pruebas y falla en una campaña."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué pasa si n8n está caído cuando entra un pedido?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Shopify reintenta 8 veces durante las 4 horas siguientes. Si todos los intentos fallan, una suscripción creada por la API de administración se elimina automáticamente. Por eso conviene vigilar que n8n responda y tener un proceso que concilie los pedidos de las últimas horas contra la tienda."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo evito que un pedido se procese dos veces?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Guarda la cabecera X-Shopify-Webhook-Id de cada evento procesado y descarta los que ya has visto. Shopify mantiene el mismo identificador en los reintentos de una entrega, así que es la clave natural de deduplicación. En producción guárdala en base de datos o Redis, no en memoria."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Debo usar el nodo Shopify Trigger o el nodo Webhook?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El Shopify Trigger es más rápido de montar. El nodo Webhook te da control sobre el cuerpo sin procesar, las cabeceras y la respuesta, que es lo que necesitas para validar la firma y deduplicar. Para un flujo que mueve stock o crea envíos, recomendamos el segundo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Compensa automatizar si recibo pocos pedidos al día?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Con pocos pedidos, tramitarlos a mano suele costar menos que mantener el flujo. Empieza a compensar cuando el trabajo repetido (copiar datos, avisar al cliente, actualizar stock) ocupa horas a la semana o cuando los errores de copia ya cuestan envíos mal hechos."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://archonconsultancies.com/blog/automatizar-pedidos-shopify-n8n#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://archonconsultancies.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://archonconsultancies.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Automatizar pedidos de Shopify con n8n",
+          "item": "https://archonconsultancies.com/blog/automatizar-pedidos-shopify-n8n"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/css/archon-editorial.css?v=20261204">
+<link rel="stylesheet" href="/assets/css/archon-typography.css">
+<link rel="stylesheet" href="/assets/css/archon-guia-shopify-visuals.css">
+<style>
+.skip-link{position:absolute;top:-44px;left:18px;z-index:9999;background:#0B0B0B;color:#F4F1EC;padding:10px 14px;text-decoration:none;font-weight:700}
+.skip-link:focus{top:18px}
+pre.code{background:#0B0B0B;color:#F4F1EC;padding:18px;overflow-x:auto;font-size:13px;line-height:1.5;margin:18px 0;font-family:var(--font-brand-mono,monospace)}
+</style>
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.3.0/dist/cookieconsent.css" as="style" integrity="sha384-J2G7WCDaSVMf7TcKzuKtLDOeYx0euWJAKBZwt+oKF3cTeiZUFc1B3OrsXktUVRXy" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.3.0/dist/cookieconsent.css" integrity="sha384-J2G7WCDaSVMf7TcKzuKtLDOeYx0euWJAKBZwt+oKF3cTeiZUFc1B3OrsXktUVRXy" crossorigin="anonymous"></noscript>
+<link rel="preload" href="/assets/css/archon-cookieconsent.css?v=20261204" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/assets/css/archon-cookieconsent.css?v=20261204"></noscript>
+<link rel="preload" href="/assets/css/archon-polish.css?v=20261204" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/assets/css/archon-polish.css?v=20261204"></noscript>
+<link rel="preload" href="/assets/css/archon-whatsapp.css?v=20261210" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/assets/css/archon-whatsapp.css?v=20261210"></noscript>
+<link rel="stylesheet" href="/assets/css/archon-compliance.css">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<nav>
+  <div class="navin">
+    <a class="brand" href="/"><strong>Archon</strong><span>Consultancies</span></a>
+    <div class="navlinks">
+      <a href="/">Inicio</a>
+      <a href="/blog">Blog</a>
+      <a href="/sobre-archon">Archon</a>
+      <a href="/pablo-alcocer-hurtado">Pablo</a>
+    </div>
+    <a class="navcta" href="/contacto">Auditoría 33 min</a>
+  </div>
+</nav>
+
+
+<main id="main-content">
+  <div class="shell">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Automatización / E-commerce / n8n</p>
+          <h1>Automatizar pedidos de Shopify con n8n: flujo para e-commerce</h1>
+          <p class="updated" style="color:#6E6659;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;">Última actualización: diciembre 2026</p>
+          <p class="lead">Para automatizar pedidos de Shopify con n8n, recibe el evento de pedido en un webhook, valida su firma HMAC, descarta los duplicados por <code>X-Shopify-Webhook-Id</code> y solo entonces actualiza stock, avisa al cliente y crea el envío. El flujo de cinco minutos funciona en pruebas. El que aguanta una campaña es el que decide qué hacer con el segundo aviso del mismo pedido.</p>
+          <div class="meta"><span>n8n</span><span>Shopify</span><span>Webhooks</span><span>Logística</span></div>
+        </div>
+        <aside class="signature">
+          <span>Respuesta rápida</span>
+          <strong>El pedido es fácil. El duplicado no.</strong>
+          <p>Shopify reintenta hasta 8 veces en 4 horas. Sin una guardia en el webhook, cada reintento puede descontar stock o enviar un email otra vez.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <img class="article-cover" src="/assets/blog/covers/automatizar-pedidos-shopify-n8n.svg" alt="Esquema: tienda Shopify, webhook de n8n con firma e identificador, y tres salidas: stock, email al cliente y envío" width="1600" height="900">
+      <blockquote class="quote"><strong>TL;DR.</strong> Usa el nodo Webhook de n8n con cuerpo sin procesar, valida <code>X-Shopify-Hmac-Sha256</code>, guarda el <code>X-Shopify-Webhook-Id</code> para no procesar dos veces, responde 200 en menos de 5 segundos y haz el trabajo pesado después. Shopify manda el stock; los demás sistemas lo leen.</blockquote>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Recorrido</p>
+      <h2>¿Qué recibe n8n cuando entra un pedido en Shopify?</h2>
+      <p>Shopify envía un POST con el pedido en JSON a la URL que hayas suscrito para un tema como <code>orders/create</code> u <code>orders/paid</code>. La diferencia importa: <code>orders/create</code> salta al crearse el pedido, aunque el pago esté pendiente, y <code>orders/paid</code> cuando se confirma el pago. Para crear un envío o descontar stock real, el evento útil casi siempre es el de pago, o el de creación más una comprobación de <code>financial_status</code>.</p>
+      <p>Tienes dos formas de recibirlo. El nodo Shopify Trigger registra el webhook por ti y sirve para prototipos. El nodo Webhook genérico exige crear la suscripción en Shopify, pero te da el cuerpo sin procesar, las cabeceras y el control de la respuesta. Para un flujo que mueve stock o crea envíos usamos el segundo, porque la validación de firma necesita los bytes originales del cuerpo.</p>
+      <figure class="sp-flow">
+        <ol>
+          <li><strong>1 · Shopify</strong>Evento <code>orders/paid</code> con pedido en JSON.</li>
+          <li class="gate"><strong>2 · Guardia</strong>Firma HMAC, identificador de webhook y estado de pago.</li>
+          <li><strong>3 · Stock</strong>Shopify es la fuente; ERP y almacén leen de ella.</li>
+          <li><strong>4 · Cliente</strong>Confirmación y seguimiento solo cuando hay envío.</li>
+          <li><strong>5 · Logística</strong>Alta del envío; si falta un dato, a revisión humana.</li>
+        </ol>
+        <figcaption>El orden es la parte importante: ningún paso con efectos (stock, email, envío) corre antes de que la guardia haya dicho que el evento es auténtico, nuevo y completo.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Webhook</p>
+      <h2>¿Qué debe comprobar el webhook antes de tocar el stock?</h2>
+      <p>Según la documentación de Shopify, cada webhook clásico lleva la cabecera <code>X-Shopify-Hmac-Sha256</code>: un HMAC-SHA256 del cuerpo sin procesar, codificado en base64 y calculado con el secreto de la app. Se compara en tiempo constante. Si el secreto no está configurado, la guardia debe fallar con un 500, nunca validar contra un secreto vacío. La misma documentación indica que Shopify reintenta con el mismo <code>X-Shopify-Webhook-Id</code> y que pueden llegar duplicados incluso cuando todo va bien.</p>
+      <p>Este es el código de un nodo Code con esas comprobaciones, más dos reglas de negocio: no actuar sobre pedidos sin pagar y mandar a una persona los pedidos sin dirección. Lo ejecutamos en Node.js 22 con cinco eventos que construimos nosotros, no con tráfico real de Shopify. La firma y los identificadores son inventados para forzar cada caso:</p>
+      <pre class="code"><code>const crypto = require('crypto');
+const vistos = new Set(); // producción: Redis o base de datos con caducidad
+
+function guardia(rawBody, hmacHeader, webhookId, secret) {
+  if (!secret) return { accion: 'ERROR_500', motivo: 'secreto sin configurar' };
+  const esperada = crypto.createHmac('sha256', secret).update(rawBody).digest('base64');
+  const a = Buffer.from(hmacHeader || ''), b = Buffer.from(esperada);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b))
+    return { accion: 'RECHAZAR_401', motivo: 'firma no válida' };
+  if (vistos.has(webhookId)) return { accion: 'IGNORAR_200', motivo: 'duplicado' };
+  vistos.add(webhookId);
+  const p = JSON.parse(rawBody);
+  if (p.financial_status !== 'paid') return { accion: 'ESPERAR', motivo: 'no pagado' };
+  if (!p.shipping_address) return { accion: 'REVISION_HUMANA', motivo: 'sin dirección' };
+  return { accion: 'CREAR_ENVIO', motivo: 'pagado y con dirección' };
+}</code></pre>
+      <p>Resultado real de ejecutar el código sobre los cinco eventos:</p>
+      <figure class="sp-guard">
+        <table>
+          <thead><tr><th>Evento de prueba</th><th>Acción</th><th>Motivo</th></tr></thead>
+          <tbody>
+            <tr><td>Pedido pagado con dirección</td><td class="ok">CREAR_ENVIO</td><td>Pagado y con dirección</td></tr>
+            <tr><td>Mismo evento reenviado</td><td class="no">IGNORAR_200</td><td>Duplicado (mismo <code>X-Shopify-Webhook-Id</code>)</td></tr>
+            <tr><td>Pedido pendiente de pago</td><td class="no">ESPERAR</td><td>Estado financiero: pending</td></tr>
+            <tr><td>Pedido pagado sin dirección</td><td class="no">REVISION_HUMANA</td><td>No se puede crear el envío</td></tr>
+            <tr><td>Cuerpo alterado tras firmar</td><td class="no">RECHAZAR_401</td><td>Firma no válida</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Ejecución real con datos de prueba: solo 1 de 5 eventos llega a logística. Con el Trigger conectado directamente al alta de envío, los otros cuatro habrían generado un envío, un duplicado, un envío de un pedido sin cobrar o un envío sin dirección. Además, sin secreto la guardia devuelve ERROR_500.</figcaption>
+      </figure>
+      <p>Dos límites del ejemplo. El conjunto <code>vistos</code> vive en memoria y se pierde al reiniciar n8n: en producción guarda los identificadores en base de datos con caducidad de varios días. Y recuerda que Shopify exige respuesta en menos de 5 segundos (1 segundo para abrir la conexión), así que la guardia responde 200 enseguida y el trabajo pesado va después, en otro flujo o tras un nodo de respuesta.</p>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Stock</p>
+      <h2>¿Cómo se evita vender dos veces la última unidad?</h2>
+      <p>La regla que mejor funciona: una sola fuente de verdad. Si el inventario vive en Shopify, el ERP o el almacén leen de Shopify y no escriben stock de vuelta por su cuenta. Dos sistemas que se corrigen mutuamente producen bucles y, en el peor caso, un producto agotado que sigue a la venta. Si tu fuente es el ERP, invierte el sentido, pero que sea uno solo.</p>
+      <div class="points">
+        <div><strong>Evento, no sondeo.</strong> Usa los pedidos y los ajustes de inventario como disparadores en lugar de recorrer todos los productos cada pocos minutos. Es más barato y no tiene huecos entre una pasada y la siguiente.</div>
+        <div><strong>Escribe en modo idempotente.</strong> Establece el stock a un valor calculado, no sumes ni restes "uno" por evento. Un evento repetido que fija el mismo valor no hace daño; uno que resta otra unidad, sí.</div>
+        <div><strong>Concilia cada noche.</strong> Un flujo programado compara el stock de Shopify con el del almacén y avisa de diferencias. No sustituye a la guardia: detecta lo que se escapó.</div>
+        <div><strong>Umbral de aviso.</strong> Por debajo de un mínimo por referencia, el flujo avisa a compras con el pedido pendiente de reponer. Es una regla determinista, sin IA.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Cliente</p>
+      <h2>¿Qué ve el cliente después de pagar?</h2>
+      <p>Shopify ya envía su confirmación de pedido. n8n aporta lo que Shopify no cubre por defecto: avisos propios cuando hay un incidente (producto retrasado, dirección dudosa) y el seguimiento enlazado a tu transportista. El criterio es el mismo que en el resto de flujos: el email sale cuando el dato existe, no antes.</p>
+      <p>El aviso de envío con código de seguimiento solo debe salir cuando el transportista devuelve ese código. Si el flujo lo manda al crear el pedido, el cliente recibe un enlace vacío y abre una consulta. Si además atiendes dudas por mensajería, el patrón de estado de pedido por chat está en la guía de <a href="/blog/automatizar-whatsapp-n8n">automatizar WhatsApp con n8n</a>.</p>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Errores</p>
+      <h2>¿Qué pasa cuando falla un paso a mitad del flujo?</h2>
+      <p>Hay dos tipos de fallo y se tratan distinto. El primero es que n8n no responda al webhook: lo gestiona Shopify con su política de reintentos. El segundo es que n8n responda 200 y falle después, por ejemplo cuando el transportista no contesta: ahí Shopify ya no reintenta y la recuperación es cosa tuya.</p>
+      <figure class="sp-retry">
+        <div class="big">
+          <div><span>8</span><small>reintentos</small></div>
+          <div><span>4 h</span><small>ventana de reintentos</small></div>
+          <div><span>5 s</span><small>tiempo máximo de respuesta</small></div>
+        </div>
+        <ul>
+          <li><strong>Si n8n no responde 200:</strong> Shopify reintenta con el mismo identificador de webhook. La deduplicación hace que sea seguro.</li>
+          <li><strong>Tras 8 fallos seguidos:</strong> una suscripción creada por la API de administración se elimina automáticamente. Vigila que siga existiendo.</li>
+          <li><strong>Si n8n respondió 200 y falló después:</strong> Shopify no vuelve a avisar. Necesitas flujo de error y reintento propios.</li>
+        </ul>
+        <figcaption>Datos de la documentación de webhooks de Shopify. Qué tramo cubre Shopify y cuál es responsabilidad de tu flujo es la parte que más se pasa por alto.</figcaption>
+      </figure>
+      <p>Para el segundo caso, activa en los nodos que llaman a servicios externos la opción de reintentar si falla, con espera entre intentos, y asigna a cada flujo un flujo de error con el Error Trigger que avise a una persona con el número de pedido. Guarda el pedido en una cola o tabla de pendientes antes de llamar al transportista: si algo falla, el pedido sigue ahí y se puede relanzar sin volver a procesar el resto.</p>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Límites</p>
+      <h2>¿Cuándo no compensa automatizar pedidos?</h2>
+      <p>Con pocos pedidos al día, tramitarlos a mano cuesta menos que mantener el flujo. Tampoco compensa si cada pedido es a medida y necesita una decisión humana, si no tienes un sistema donde registrar el estado de cada envío o si nadie va a revisar los casos que el flujo escala. Y un flujo sin guardia es peor que ninguno: da la sensación de control mientras duplica envíos.</p>
+      <p>Si el trabajo repetido ya ocupa horas, tiene sentido. En Archon montamos estos flujos dentro de <a href="/intelligence">Archon Intelligence</a>, con trazabilidad y revisión humana, y trabajamos con <a href="/automatizacion-n8n-empresas">n8n para empresas</a>. Para tener una cifra antes de decidir, mira cuánto <a href="/cuanto-cuesta-automatizar-ecommerce">cuesta automatizar un e-commerce</a> y usa la <a href="/herramientas/calculadora-roi-automatizacion">calculadora de ROI de automatización</a>. El mismo principio, validar antes de actuar, rige el flujo de <a href="/blog/automatizar-facturas-n8n-ia">automatizar facturas con n8n e IA</a>.</p>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2>Preguntas frecuentes sobre automatizar pedidos de Shopify con n8n</h2>
+      <div class="points">
+        <div><strong>¿Puedo automatizar pedidos de Shopify con n8n sin programar?</strong><br>Sí para el flujo básico: un disparador de pedido, un nodo de condición y un envío de email se montan sin código. La parte que conviene programar, con un nodo Code de unas pocas líneas, es la guardia del webhook: validar la firma y descartar duplicados. Sin ella, el flujo funciona en pruebas y falla en una campaña.</div>
+        <div><strong>¿Qué pasa si n8n está caído cuando entra un pedido?</strong><br>Shopify reintenta 8 veces durante las 4 horas siguientes. Si todos los intentos fallan, una suscripción creada por la API de administración se elimina automáticamente. Por eso conviene vigilar que n8n responda y tener un proceso que concilie los pedidos de las últimas horas contra la tienda.</div>
+        <div><strong>¿Cómo evito que un pedido se procese dos veces?</strong><br>Guarda la cabecera X-Shopify-Webhook-Id de cada evento procesado y descarta los que ya has visto. Shopify mantiene el mismo identificador en los reintentos de una entrega, así que es la clave natural de deduplicación. En producción guárdala en base de datos o Redis, no en memoria.</div>
+        <div><strong>¿Debo usar el nodo Shopify Trigger o el nodo Webhook?</strong><br>El Shopify Trigger es más rápido de montar. El nodo Webhook te da control sobre el cuerpo sin procesar, las cabeceras y la respuesta, que es lo que necesitas para validar la firma y deduplicar. Para un flujo que mueve stock o crea envíos, recomendamos el segundo.</div>
+        <div><strong>¿Compensa automatizar si recibo pocos pedidos al día?</strong><br>Con pocos pedidos, tramitarlos a mano suele costar menos que mantener el flujo. Empieza a compensar cuando el trabajo repetido (copiar datos, avisar al cliente, actualizar stock) ocupa horas a la semana o cuando los errores de copia ya cuestan envíos mal hechos.</div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <p class="eyebrow">Siguiente paso</p>
+      <h2>Antes de conectar la tienda, mira <span>qué parte del pedido sigues tocando a mano.</span></h2>
+      <p>En una auditoría de 33 minutos revisamos tu recorrido de pedido, decidimos qué se automatiza y dónde debe intervenir una persona. Si ya sabes que necesitas logística conectada, el Setup Logística Express (950€) lo cubre.</p>
+      <div class="cta-actions">
+        <a class="btn primary" href="/contacto">Auditoría de 33 minutos</a>
+        <a class="btn secondary" href="/intelligence">Ver Archon Intelligence</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+</main>
+
+<footer>
+  <div class="shell foot">
+    <div>
+      <img src="/assets/brand/v2/web/archon-logo-horizontal-claro.webp" class="brand-footer-logo" alt="Archon Consultancies" loading="lazy" width="1600" height="434">
+      <strong>Automatizar pedidos de Shopify con n8n</strong>
+      <span>Archon Consultancies · Zaragoza</span>
+    </div>
+    <div class="foot-nav">
+      <a href="/">Inicio</a>
+      <a href="/servicios">Servicios</a>
+      <a href="/blog">Blog</a>
+      <a href="/agentes-ia-zaragoza">Agentes IA Zaragoza</a>
+      <a href="/pablo-alcocer-hurtado">Pablo</a>
+    </div>
+  </div>
+<a href="/politica-de-cookies">Política de cookies</a> · <a href="#" data-cc="show-preferencesModal">Configurar cookies</a>
+</footer>
+<script src="/assets/js/archon-chatbot.js?v=20260419e" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.3.0/dist/cookieconsent.umd.js" integrity="sha384-IcEhyS/6Gw/4ltNrdjg54dtIIW42QAapmyUllUalmQ2Exmd8docXcuKnUVMIC7I6" crossorigin="anonymous" defer></script>
+<script src="/assets/js/archon-consent.js?v=20261203" defer></script>
+<script src="/assets/js/tracking.js?v=20261203" defer></script>
+<script src="/assets/js/archon-polish.js?v=20261022" defer></script>
+<a class="archon-whatsapp-btn" href="https://wa.me/34693500740?text=Hola%2C%20vengo%20de%20vuestra%20web%20y%20me%20gustar%C3%ADa%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Archon Consultancies">
+<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 4C9.373 4 4 9.373 4 16c0 2.323.654 4.494 1.79 6.35L4 28l5.84-1.74A11.93 11.93 0 0 0 16 28c6.627 0 12-5.373 12-12S22.627 4 16 4Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11.4 10.9c.24-.01.5-.01.73 0 .23.01.53-.08.84.63.32.78.98 2.34 1.07 2.51.09.17.15.37.03.6-.12.23-.18.37-.36.57-.18.2-.37.43-.53.58-.17.16-.35.34-.15.68.2.36.93 1.53 2 2.47 1.38 1.22 2.54 1.6 2.9 1.78.37.18.59.15.8-.09.25-.29.9-1.03 1.14-1.39.24-.35.47-.3.79-.18.33.12 2.07.97 2.43 1.15.36.18.6.27.68.42.09.15.09.85-.21 1.67-.3.82-1.75 1.62-2.41 1.72-.6.09-1.35.13-2.18-.14-.5-.16-1.13-.37-1.96-.72-3.44-1.49-5.68-4.97-5.86-5.21-.18-.24-1.43-1.9-1.43-3.61 0-1.71.9-2.55 1.21-2.9Z" fill="currentColor"/></svg>
+</a>
+</body>
+</html>
+<span data-dispatchseo="9a5cb1ad-647d-457b-8b3b-34317b0c14a1" hidden></span>
