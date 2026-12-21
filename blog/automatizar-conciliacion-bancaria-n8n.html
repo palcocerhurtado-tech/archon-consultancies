@@ -144,13 +144,13 @@ pre.code{background:#0B0B0B;color:#F4F1EC;padding:18px;overflow-x:auto;font-size
           <p class="eyebrow">Automatización / Finanzas / n8n</p>
           <h1>Automatizar la conciliación bancaria con n8n e IA: guía para pymes</h1>
           <p class="updated" style="color:#6E6659;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;">Última actualización: diciembre 2026</p>
-          <p class="lead">Para automatizar la conciliación bancaria con n8n, importa el extracto, cruza cada movimiento con las facturas abiertas mediante reglas en orden estricto (importe y referencia, importe y nombre, pago agrupado) y manda a una persona todo lo que no case con una sola factura. La IA propone candidatas en las excepciones. Nunca concilia por su cuenta.</p>
+          <p class="lead">Para automatizar la conciliación bancaria con n8n, importa el extracto, cruza cada movimiento con las facturas abiertas mediante reglas en orden estricto (importe y referencia, importe y nombre, pago agrupado) y manda a una persona todo lo que no tenga una asignación inequívoca. La IA propone candidatas en las excepciones. Nunca concilia por su cuenta.</p>
           <div class="meta"><span>n8n</span><span>Conciliación</span><span>Finanzas</span><span>Revisión humana</span></div>
         </div>
         <aside class="signature">
           <span>Respuesta rápida</span>
           <strong>Conciliar es fácil. Dudar bien es lo difícil.</strong>
-          <p>En nuestra prueba con seis movimientos, las reglas resolvieron tres y dejaron tres a revisión. Dos de ellos los habría contabilizado mal una regla más laxa.</p>
+          <p>En nuestra prueba con seis movimientos, las reglas resolvieron tres y dejaron tres a revisión. Una regla más laxa habría forzado dos asignaciones sin revisión.</p>
         </aside>
       </div>
     </section>
@@ -163,52 +163,96 @@ pre.code{background:#0B0B0B;color:#F4F1EC;padding:18px;overflow-x:auto;font-size
     <section class="section">
       <p class="eyebrow">Entradas</p>
       <h2>¿Qué entra a n8n: extracto, facturas abiertas y en qué formato?</h2>
-      <p>Hacen falta dos listas. La primera es el extracto del banco: la mayoría de bancos españoles permiten descargarlo en CSV o en Norma 43 (el cuaderno 43 de la banca española), un fichero de texto con posiciones fijas. La segunda es la lista de facturas pendientes de cobro (o de pago, si concilias proveedores) que sale de tu programa de facturación, con número, cliente, importe y vencimiento.</p>
+      <p>Hacen falta dos listas. La primera es el extracto del banco: la mayoría de bancos españoles permiten descargarlo en CSV o en Norma 43 (el cuaderno 43 de la banca española), un fichero de texto con posiciones fijas. La segunda es la lista de facturas pendientes de cobro (o de pago, si concilias proveedores) que sale de tu programa de facturación, con número, identificador estable y nombre completo del cliente, importe y vencimiento.</p>
       <p>En n8n, un Schedule Trigger lanza el flujo cada noche o cada semana, el nodo Extract From File convierte el CSV en filas y un nodo Code aplica las reglas. Si el banco te ofrece una conexión por API, puedes sustituir la descarga manual del fichero, pero las reglas son las mismas. Lo importante es una decisión previa: <strong>los importes se convierten a céntimos enteros</strong> antes de compararlos. Sumar facturas en coma flotante deja restos como 0,1 + 0,2 = 0,30000000000000004, y un resto así basta para que un pago agrupado no cuadre.</p>
       <figure class="cb-cascade">
         <ol>
           <li><strong>R1 · Referencia</strong>Importe exacto y número de factura dentro del concepto del banco.</li>
-          <li><strong>R2 · Nombre</strong>Importe exacto, nombre del cliente en el concepto y fecha cerca del vencimiento.</li>
+          <li><strong>R2 · Nombre</strong>Importe exacto, nombre completo asociado a un único cliente y fecha a ±10 días del vencimiento.</li>
           <li><strong>R3 · Agrupado</strong>Un pago que suma exactamente varias facturas abiertas del mismo cliente.</li>
           <li class="human"><strong>Revisión humana</strong>Dos candidatos, diferencia de importe o ninguna factura. Con motivo escrito.</li>
         </ol>
-        <figcaption>Cada movimiento baja por las reglas hasta que una lo resuelve con un único candidato. Si ninguna lo logra, no se fuerza: se escala con el motivo.</figcaption>
+        <figcaption>Cada movimiento baja de regla solo si la anterior no encontró coincidencias. Una ambigüedad detiene el flujo y pasa a revisión con el motivo.</figcaption>
       </figure>
     </section>
 
     <section class="section">
       <p class="eyebrow">Reglas</p>
       <h2>¿En qué orden se aplican las reglas de coincidencia?</h2>
-      <p>De la más estricta a la más laxa, y cada una con una condición que se suele olvidar: <strong>solo vale si hay exactamente un candidato</strong>. Si dos facturas del mismo cliente tienen el mismo importe, una regla que coge "la primera" acierta la mitad de las veces y el error queda enterrado hasta el cierre del trimestre.</p>
-      <p>Este es el núcleo del nodo Code. Lo ejecutamos en Node.js 22 sobre siete facturas y seis movimientos que inventamos para forzar cada caso (importes, clientes y conceptos ficticios, no datos reales de ningún banco). Aquí va la parte de reglas, sin los datos:</p>
-      <pre class="code"><code>const norm = s =&gt; s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\b(sl|sa|slu|s\.l\.)\b/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
-const days = (a,b) =&gt; Math.abs((new Date(a)-new Date(b))/864e5);
+      <p>De la más estricta a la más laxa, y cada una con una condición que se suele olvidar: <strong>solo vale si hay exactamente un candidato</strong>. Si dos facturas del mismo cliente tienen el mismo importe y encajan en la misma regla, elegir «la primera» puede asignar el cobro a la factura equivocada.</p>
+      <p>Este es el núcleo del nodo Code. La prueba usa siete facturas y seis movimientos ficticios. El ejemplo trabaja con cobros positivos, importes en céntimos enteros y fechas en formato AAAA-MM-DD. Reconoce los prefijos de factura F- y FAC- de la demo: adapta esos prefijos al formato de tu ERP. Aquí van las reglas:</p>
+      <pre class="code"><code>const positivo = n =&gt; Number.isSafeInteger(n) &amp;&amp; n &gt; 0;
+const palabras = s =&gt; String(s ?? '').normalize('NFD')
+  .replace(/\p{M}/gu, '').toUpperCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+const referencia = s =&gt; String(s ?? '').normalize('NFKC').toUpperCase();
+const tokens = s =&gt; referencia(s).match(/[\p{L}\p{N}]+(?:[-_/.][\p{L}\p{N}]+)*/gu) ?? [];
+const excepcion = motivo =&gt; ({ regla: 'EXCEPCIÓN', motivo });
+const resuelto = (regla, fs) =&gt; ({ regla, facturas: fs.map(f =&gt; f.id) });
 
-function subconjunto(fs, objetivo){ // combinaciones de 2..4 facturas del mismo cliente que suman el objetivo
-  const res=[]; const n=fs.length;
-  for(let m=1;m&lt;(1&lt;&lt;n);m++){ const sel=fs.filter((_,i)=&gt;m&amp;(1&lt;&lt;i)); if(sel.length&lt;2||sel.length&gt;4)continue;
-    if(sel.reduce((s,f)=&gt;s+f.imp,0)===objetivo) res.push(sel);} return res;
+function combinaciones(fs, objetivo) {
+  const res = [];
+  function buscar(desde, elegidas, falta) {
+    if (falta === 0) {
+      if (elegidas.length &gt;= 2) res.push(elegidas);
+      return;
+    }
+    if (elegidas.length === 4) return;
+    for (let i = desde; i &lt; fs.length &amp;&amp; res.length &lt; 2; i++) {
+      if (fs[i].imp &lt;= falta) buscar(i + 1, [...elegidas, fs[i]], falta - fs[i].imp);
+    }
+  }
+  buscar(0, [], objetivo);
+  return res;
 }
-function conciliar(mov, pendientes){
-  const nconc = norm(mov.concepto);
-  // R1: importe exacto + número de factura en el concepto
-  let c = pendientes.filter(f=&gt;f.imp===mov.imp &amp;&amp; mov.concepto.includes(f.id));
-  if(c.length===1) return {regla:'R1 importe+referencia', facturas:[c[0].id]};
-  // R2: importe exacto + nombre del cliente + fecha en ±10 días del vencimiento
-  c = pendientes.filter(f=&gt;f.imp===mov.imp &amp;&amp; nconc.includes(norm(f.cli).split(' ')[0]) &amp;&amp; days(f.vence,mov.fecha)&lt;=10);
-  if(c.length===1) return {regla:'R2 importe+nombre+fecha', facturas:[c[0].id]};
-  if(c.length&gt;1) return {regla:'EXCEPCIÓN', motivo:`ambiguo: ${c.length} facturas candidatas (${c.map(x=&gt;x.id).join(', ')})`};
-  // R3: un pago que cubre varias facturas del mismo cliente
-  const delCliente = pendientes.filter(f=&gt;nconc.includes(norm(f.cli).split(' ')[0]));
-  const s = subconjunto(delCliente, mov.imp);
-  if(s.length===1) return {regla:'R3 pago agrupado', facturas:s[0].map(f=&gt;f.id)};
-  if(s.length&gt;1) return {regla:'EXCEPCIÓN', motivo:'varias combinaciones posibles'};
-  // diferencia pequeña con un cliente identificado: nunca se aplica sola
-  const cercana = delCliente.find(f=&gt;Math.abs(f.imp-mov.imp)&lt;=1000);
-  if(cercana) return {regla:'EXCEPCIÓN', motivo:`diferencia de ${((cercana.imp-mov.imp)/100).toFixed(2)} € con ${cercana.id}`};
-  return {regla:'EXCEPCIÓN', motivo:'sin factura candidata'};
+
+function conciliar(mov, pendientes) {
+  if (!positivo(mov.imp) || pendientes.some(f =&gt; !positivo(f.imp) || !f.id))
+    return excepcion('datos de importe o factura no válidos');
+  const ids = pendientes.map(f =&gt; referencia(f.id));
+  if (new Set(ids).size !== ids.length) return excepcion('referencias duplicadas');
+
+  // R1: referencia completa e importe exacto. F-/FAC- son los prefijos de la demo.
+  const palabrasRef = new Set(tokens(mov.concepto));
+  const refs = pendientes.filter(f =&gt; palabrasRef.has(referencia(f.id)));
+  const idsPendientes = new Set(ids);
+  if (refs.length &gt; 1) return excepcion('varias referencias en el concepto');
+  if ([...palabrasRef].some(t =&gt; /^(?:F|FAC)[-_/.][A-Z0-9]/u.test(t) &amp;&amp; !idsPendientes.has(t)))
+    return excepcion('referencia no reconocida entre las facturas abiertas');
+  if (refs.length === 1) {
+    if (refs[0].imp === mov.imp) return resuelto('R1 importe+referencia', refs);
+    return excepcion('la referencia existe, pero el importe no coincide');
+  }
+
+  // R2: nombre completo, una sola identidad de cliente e importe y fecha compatibles.
+  const concepto = ' ' + palabras(mov.concepto).join(' ') + ' ';
+  const porNombre = pendientes.filter(f =&gt; {
+    const nombre = palabras(f.cli).join(' ');
+    return nombre &amp;&amp; concepto.includes(' ' + nombre + ' ');
+  });
+  const clientes = new Set(porNombre.map(f =&gt; f.clienteId));
+  if (porNombre.length === 0) return excepcion('sin factura candidata');
+  if (clientes.size !== 1 || porNombre.some(f =&gt; !f.clienteId))
+    return excepcion('cliente sin identificar de forma única');
+  const clienteId = porNombre[0].clienteId;
+  const delCliente = pendientes.filter(f =&gt; f.clienteId === clienteId);
+  const c = delCliente.filter(f =&gt; f.imp === mov.imp &amp;&amp;
+    Math.abs((Date.parse(f.vence) - Date.parse(mov.fecha)) / 864e5) &lt;= 10);
+  if (c.length &gt; 1) return excepcion('varias facturas candidatas por importe y fecha');
+  if (c.length === 1) return resuelto('R2 importe+nombre+fecha', c);
+
+  // R3: una sola combinación de 2 a 4 facturas del mismo cliente.
+  if (delCliente.length &gt; 40) return excepcion('más de 40 facturas abiertas del cliente');
+  const grupos = combinaciones(delCliente, mov.imp);
+  if (grupos.length &gt; 1) return excepcion('varias combinaciones posibles');
+  if (grupos.length === 1) return resuelto('R3 pago agrupado', grupos[0]);
+
+  const cercanas = delCliente.filter(f =&gt; Math.abs(f.imp - mov.imp) &lt;= 1000);
+  if (cercanas.length === 1)
+    return excepcion('diferencia de ' + ((cercanas[0].imp - mov.imp) / 100).toFixed(2) + ' € con ' + cercanas[0].id);
+  if (cercanas.length &gt; 1) return excepcion('varias facturas de importe cercano');
+  return excepcion('sin factura candidata');
 }</code></pre>
-      <p>Dos detalles de diseño. Las facturas ya conciliadas salen de la lista de pendientes en cada paso, de modo que un pago no puede consumir una factura que otro movimiento ya liquidó. Y la diferencia pequeña, aunque el cliente esté identificado, no se aplica nunca: puede ser una comisión, un descuento o un error de transferencia, y decidirlo es contabilidad, no coincidencia.</p>
+      <p>El código decide sobre un movimiento, pero no escribe en el ERP. En el flujo que lo llama, retira las facturas ya conciliadas de la lista de pendientes antes de procesar el siguiente movimiento. En R3, el ejemplo manda a revisión los clientes con más de 40 facturas abiertas para no multiplicar las combinaciones. Una diferencia pequeña nunca se aplica sola: puede ser una comisión, un descuento o un error de transferencia.</p>
     </section>
 
     <section class="section">
