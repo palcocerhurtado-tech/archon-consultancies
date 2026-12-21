@@ -1,0 +1,31 @@
+name: Validar sitemap
+
+on:
+  pull_request:
+    paths:
+      - sitemap.xml
+      - scripts/check_sitemap.py
+      - scripts/test_check_sitemap.py
+      - .github/workflows/validate-sitemap.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sitemap-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sitemap:
+    name: Comprobar sitemap.xml
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Ejecutar pruebas de regresión
+        run: python3 -m unittest discover -s scripts -p 'test_check_sitemap.py' -v
+      - name: Validar sitemap del PR
+        run: python3 scripts/check_sitemap.py sitemap.xml
