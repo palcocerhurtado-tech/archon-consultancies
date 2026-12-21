@@ -1,0 +1,31 @@
+# Ficheros internos que no deben publicarse en la web (Vercel sirve todo lo que no se excluya).
+# No borra nada del repo: solo evita que se suban en el despliegue.
+
+# Documentación y notas internas
+README.md
+WEB_TODO.md
+VERCEL_AI_SETUP.md
+geo-monitoring.md
+sem-playbook.md
+backlinks-local-seo-playbook.md
+
+# Scripts de build y publicación
+build.py
+build_final.py
+publish-to-vercel.sh
+script_DEFINITIVO_archon_v3.js
+
+# Datos de trabajo (la lista de contactos en frío contiene emails de terceros)
+DEFINITIVO_cold_email_archon.xlsx
+ChatGPT Image 14 mar 2026, 11_35_30 a.m..ai
+
+# Carpetas de desarrollo
+tests
+scripts
+design
+.claude
+.vercel
+
+# Secretos y ficheros de sistema
+.env*
+**/.DS_Store
