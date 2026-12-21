@@ -1,0 +1,22 @@
+/* Visuales de la guía "automatizar la conciliación bancaria con n8n" (blog/automatizar-conciliacion-bancaria-n8n).
+   Tres componentes, texto real en el DOM y solo tokens de archon-editorial.css:
+   .cb-cascade — orden de las reglas de coincidencia: cada movimiento baja hasta la primera que lo resuelve sin ambigüedad.
+   .cb-result  — resultado real de ejecutar las reglas sobre seis movimientos de prueba.
+   .cb-audit   — qué campos guarda el registro de cada decisión y quién puede cambiarlo. */
+.cb-cascade,.cb-result,.cb-audit{margin:28px 0;border:1px solid var(--line);background:var(--panel);padding:22px}
+.cb-cascade ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0;margin:0}
+.cb-cascade li{border:1px solid var(--line);background:var(--panel-soft);padding:12px;font-size:13px;line-height:1.45}
+.cb-cascade li.human{background:#fff;border-color:var(--line-strong)}
+.cb-cascade li strong{display:block;font-family:var(--font-brand-mono,monospace);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.cb-result table{width:100%;border-collapse:collapse;font-size:14px}
+.cb-result th,.cb-result td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.cb-result th{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--soft)}
+.cb-result td.num{font-family:var(--font-brand-mono,monospace);text-align:right;white-space:nowrap}
+.cb-result .ok{color:var(--gold);font-weight:700}
+.cb-result .no{font-weight:700}
+.cb-audit dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 20px;margin:0;font-size:14px;line-height:1.5}
+.cb-audit dt{font-family:var(--font-brand-mono,monospace);font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--gold)}
+.cb-audit dd{margin:0}
+.cb-cascade figcaption,.cb-result figcaption,.cb-audit figcaption{margin-top:14px;color:var(--soft);font-size:13px}
+.article-cover{width:100%;height:auto;display:block;margin:0 0 28px;border:1px solid var(--line)}
+@media (max-width:900px){.cb-cascade ol{grid-template-columns:1fr}.cb-result{overflow-x:auto}.cb-audit dl{grid-template-columns:1fr}}
