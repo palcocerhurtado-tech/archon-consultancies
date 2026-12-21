@@ -1,0 +1,27 @@
+/* Visuales de la guía "n8n vs Make" (blog/n8n-vs-make-cual-elegir).
+   Tres componentes, todo con texto real en el DOM y solo tokens de archon-editorial.css:
+   .nm-decide — árbol de decisión: qué señal de tu caso apunta a n8n y cuál a Make.
+   .nm-cost   — cuentas hechas con tres flujos: créditos de Make frente a ejecuciones de n8n (barras bajo los valores).
+   .nm-where  — dónde corre cada pieza según la opción: nube de Make, nube de n8n o servidor propio. */
+.nm-decide,.nm-cost,.nm-where{margin:28px 0;border:1px solid var(--line);background:var(--panel);padding:22px}
+.nm-decide{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.nm-decide div{border:1px solid var(--line);padding:16px;background:var(--panel-soft)}
+.nm-decide div.n8n{background:#fff;border-color:var(--line-strong)}
+.nm-decide h3{font-family:var(--font-brand-mono,monospace);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.nm-decide ul{padding-left:18px;font-size:14px;line-height:1.55}
+.nm-decide figcaption,.nm-cost figcaption,.nm-where figcaption{margin-top:14px;color:var(--soft);font-size:13px}
+.nm-decide figcaption{grid-column:1/-1;margin-top:0}
+.nm-cost .row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.nm-cost .row:last-of-type{border-bottom:0}
+.nm-cost .name{font-size:14px;line-height:1.4}
+.nm-cost .name small{display:block;color:var(--soft);font-size:12px;margin-top:2px}
+.nm-cost .bar{font-size:13px;margin:3px 0}
+.nm-cost .bar span{display:block;height:8px;background:var(--gold);margin-top:4px}
+.nm-cost .bar.b span{background:var(--line-strong)}
+.nm-cost .bar strong{font-family:var(--font-brand-mono,monospace);font-size:13px}
+.nm-where table{width:100%;border-collapse:collapse;font-size:14px}
+.nm-where th,.nm-where td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.nm-where th{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--soft)}
+.nm-where td:first-child{font-weight:700}
+.article-cover{width:100%;height:auto;display:block;margin:0 0 28px;border:1px solid var(--line)}
+@media (max-width:900px){.nm-decide{grid-template-columns:1fr}.nm-cost .row{grid-template-columns:1fr}.nm-where{overflow-x:auto}}

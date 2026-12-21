@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+  <defs>
+    <radialGradient id="dsc-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.34"/>
+      <stop offset="45%" stop-color="#b45309" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#b45309" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dsc-vignette" cx="0.5" cy="0.5" r="0.72">
+      <stop offset="60%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.5"/>
+    </radialGradient>
+    <pattern id="dsc-dots" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.5" fill="#ffffff" fill-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#0a0a0a"/>
+  <rect width="1600" height="900" fill="url(#dsc-dots)"/>
+  <ellipse cx="514" cy="305" rx="820" ry="560" fill="url(#dsc-glow)"/>
+  <rect width="1600" height="900" fill="url(#dsc-vignette)"/>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="#fbbf24" stroke-width="4">
+    <rect x="130" y="270" width="330" height="360" rx="22"/>
+    <path d="M200 350h190M200 420h120M200 490h160"/>
+    <circle cx="200" cy="560" r="14"/><path d="M250 560h140"/>
+  </g>
+  <text x="130" y="238" font-family="ui-monospace, Menlo, monospace" font-size="24" letter-spacing="5" fill="#fbbf24">N8N · EJECUCIÓN</text>
+  <g stroke="#ffffff" stroke-opacity="0.55" stroke-width="4">
+    <path d="M520 450h140"/><path d="M640 428l24 22-24 22"/>
+    <path d="M940 450h140"/><path d="M1060 428l24 22-24 22"/>
+  </g>
+  <g stroke="#ffffff" stroke-opacity="0.7" stroke-width="4">
+    <path d="M800 270v360"/><path d="M720 450h160"/>
+    <rect x="720" y="370" width="160" height="160" rx="24"/>
+  </g>
+  <text x="716" y="338" font-family="ui-monospace, Menlo, monospace" font-size="24" letter-spacing="5" fill="#ffffff" fill-opacity="0.8">¿CUÁL?</text>
+  <g stroke="#fbbf24" stroke-opacity="0.9" stroke-width="4">
+    <circle cx="1180" cy="330" r="42"/><circle cx="1290" cy="450" r="42"/><circle cx="1180" cy="570" r="42"/><circle cx="1400" cy="570" r="42"/>
+    <path d="M1212 358l50 62M1262 480l-50 62M1332 478l46 62"/>
+  </g>
+  <text x="1130" y="238" font-family="ui-monospace, Menlo, monospace" font-size="24" letter-spacing="5" fill="#fbbf24">MAKE · MÓDULOS</text>
+</svg>
+  
+</svg>
