@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+  <defs>
+    <radialGradient id="dsc-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#d946ef" stop-opacity="0.34"/>
+      <stop offset="45%" stop-color="#a21caf" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#a21caf" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dsc-vignette" cx="0.5" cy="0.5" r="0.72">
+      <stop offset="60%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.5"/>
+    </radialGradient>
+    <pattern id="dsc-dots" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.5" fill="#ffffff" fill-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#0a0a0a"/>
+  <rect width="1600" height="900" fill="url(#dsc-dots)"/>
+  <ellipse cx="476" cy="427" rx="820" ry="560" fill="url(#dsc-glow)"/>
+  <rect width="1600" height="900" fill="url(#dsc-vignette)"/>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="#e879f9" stroke-width="4">
+    <rect x="150" y="330" width="260" height="240" rx="14"/>
+    <path d="M190 390h180M190 440h180M190 490h110"/>
+    <path d="M410 450h110"/><path d="M500 435l20 15-20 15"/>
+    <path d="M520 330h260l-70 120v120l-60 30V450z" stroke="#d946ef"/>
+    <path d="M780 450h110"/><path d="M870 435l20 15-20 15"/>
+  </g>
+  <g stroke="#fff" stroke-opacity="0.75" stroke-width="4">
+    <circle cx="1060" cy="450" r="110"/>
+    <path d="M1060 450V380M1060 450l50 30"/>
+    <path d="M1190 450h90"/><path d="M1260 435l20 15-20 15"/>
+    <rect x="1290" y="340" width="190" height="220" rx="14"/>
+    <path d="M1325 400h120M1325 450h120M1325 500h70"/>
+  </g>
+  <g stroke="#e879f9" stroke-width="4" stroke-dasharray="2 14" stroke-opacity="0.8">
+    <path d="M1060 330v-100h-640"/>
+  </g>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="24" letter-spacing="4" fill="#fff" fill-opacity="0.8" stroke="none">
+    <text x="150" y="640">FORM</text>
+    <text x="575" y="640">SCORE</text>
+    <text x="1000" y="640">1 H</text>
+    <text x="1320" y="640">CRM</text>
+    <text x="620" y="205">STOP SI RESPONDE</text>
+  </g>
+</svg>
+  
+</svg>

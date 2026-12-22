@@ -1,0 +1,22 @@
+/* Visuales de la guía "automatizar el seguimiento de leads con n8n" (blog/automatizar-seguimiento-leads-n8n).
+   Tres componentes, texto real en el DOM y solo tokens de archon-editorial.css:
+   .ld-flow   — recorrido del lead: del formulario al CRM, con la guardia y la parada de la secuencia.
+   .ld-result — resultado real de ejecutar guardia y puntuación sobre seis envíos de prueba.
+   .ld-stops  — las cinco condiciones que detienen la secuencia y qué registra el flujo en cada una. */
+.ld-flow,.ld-result,.ld-stops{margin:28px 0;border:1px solid var(--line);background:var(--panel);padding:22px}
+.ld-flow ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:0;margin:0}
+.ld-flow li{border:1px solid var(--line);background:var(--panel-soft);padding:12px;font-size:13px;line-height:1.45}
+.ld-flow li.gate{background:#fff;border-color:var(--line-strong)}
+.ld-flow li strong{display:block;font-family:var(--font-brand-mono,monospace);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.ld-result table{width:100%;border-collapse:collapse;font-size:14px}
+.ld-result th,.ld-result td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.ld-result th{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--soft)}
+.ld-result .ok{color:var(--gold);font-weight:700}
+.ld-result .no{font-weight:700}
+.ld-result .num{font-family:var(--font-brand-mono,monospace);text-align:right}
+.ld-stops ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;padding:0;margin:0}
+.ld-stops li{border:1px solid var(--line);background:var(--panel-soft);padding:12px;font-size:13px;line-height:1.45}
+.ld-stops li strong{display:block;font-family:var(--font-brand-mono,monospace);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.ld-flow figcaption,.ld-result figcaption,.ld-stops figcaption{margin-top:14px;color:var(--soft);font-size:13px}
+.article-cover{width:100%;height:auto;display:block;margin:0 0 28px;border:1px solid var(--line)}
+@media (max-width:900px){.ld-flow ol{grid-template-columns:1fr}.ld-result{overflow-x:auto}}
