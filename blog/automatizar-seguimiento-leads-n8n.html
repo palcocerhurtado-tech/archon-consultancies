@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied',
+  wait_for_update: 500
+});
+</script>
+<script type="text/plain" data-category="analytics" data-service="Google Analytics" async src="https://www.googletagmanager.com/gtag/js?id=G-1DEHH0QHZ5"></script>
+<script type="text/plain" data-category="analytics" data-service="Google Analytics">
+gtag('js', new Date());
+gtag('config', 'G-1DEHH0QHZ5', { anonymize_ip: true });
+</script>
+<script type="text/plain" data-category="analytics" data-service="Microsoft Clarity">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "znem090iaj");
+</script>
+<script type="text/plain" data-category="marketing" data-service="Meta Pixel">
+!function(f,b,e,v,n,t,s){
+  if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+  t=b.createElement(e);t.async=!0;t.src=v;
+  s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)
+}(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '3716841085145067');
+fbq('track', 'PageView');
+</script>
+<meta name="description" content="Cómo automatizar el seguimiento de leads con n8n: guardia del formulario, puntuación visible, secuencia con parada y CRM sin duplicados. Con código probado.">
+<meta name="author" content="Pablo Alcocer Hurtado, Archon Consultancies">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://archonconsultancies.com/blog/automatizar-seguimiento-leads-n8n">
+<link rel="alternate" hreflang="es" href="https://archonconsultancies.com/blog/automatizar-seguimiento-leads-n8n">
+<link rel="alternate" hreflang="x-default" href="https://archonconsultancies.com/blog/automatizar-seguimiento-leads-n8n">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Archon Consultancies">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://archonconsultancies.com/blog/automatizar-seguimiento-leads-n8n">
+<meta property="og:title" content="Automatizar el seguimiento de leads con n8n y tu CRM">
+<meta property="og:description" content="Cómo automatizar el seguimiento de leads con n8n: guardia del formulario, puntuación visible, secuencia con parada y CRM sin duplicados. Con código probado.">
+<meta property="og:image" content="https://archonconsultancies.com/assets/blog/covers/automatizar-seguimiento-leads-n8n.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Automatizar el seguimiento de leads con n8n y tu CRM">
+<meta name="twitter:description" content="Cómo automatizar el seguimiento de leads con n8n: guardia del formulario, puntuación visible, secuencia con parada y CRM sin duplicados. Con código probado.">
+<meta name="twitter:image" content="https://archonconsultancies.com/assets/blog/covers/automatizar-seguimiento-leads-n8n.svg">
+<meta name="theme-color" content="#060606" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#060606" media="(prefers-color-scheme: dark)">
+<title>Automatizar el seguimiento de leads con n8n | Archon</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="/assets/brand/v2/favicon/favicon-16.png" sizes="16x16">
+<link rel="icon" type="image/png" href="/assets/brand/v2/favicon/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/brand/v2/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/assets/brand/v2/favicon/site.webmanifest">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://archonconsultancies.com/blog/automatizar-seguimiento-leads-n8n#article",
+      "headline": "Automatizar el seguimiento de leads con n8n y tu CRM",
+      "description": "Cómo automatizar el seguimiento de leads con n8n: guardia del formulario, puntuación visible, secuencia con parada y CRM sin duplicados. Con código probado.",
+      "url": "https://archonconsultancies.com/blog/automatizar-seguimiento-leads-n8n",
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "inLanguage": "es",
+      "image": "https://archonconsultancies.com/assets/blog/covers/automatizar-seguimiento-leads-n8n.svg",
+      "author": {
+        "@type": "Person",
+        "name": "Pablo Alcocer Hurtado",
+        "url": "https://archonconsultancies.com/pablo-alcocer-hurtado"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Archon Consultancies",
+        "url": "https://archonconsultancies.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://archonconsultancies.com/assets/brand/v2/web/archon-logo-vertical-oscuro.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://archonconsultancies.com/blog/automatizar-seguimiento-leads-n8n"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://archonconsultancies.com/blog/automatizar-seguimiento-leads-n8n#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Se puede automatizar el seguimiento de leads con n8n sin cambiar de CRM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. n8n recibe el formulario, comprueba el contacto en tu CRM actual y escribe en él el nivel, el paso enviado y el motivo de parada. Basta con que tu CRM tenga integración en n8n o una API que se pueda llamar con el nodo HTTP Request."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto debe tardar el primer contacto con un lead?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lo razonable es minutos para los leads calientes, con un aviso inmediato al comercial y un email personal en la primera hora. La cifra exacta depende de tu mercado, así que mide tu tiempo actual durante dos semanas antes de fijar un objetivo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuándo debe detenerse la secuencia de seguimiento?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Al primer motivo de parada: el lead responde, se da de baja, el CRM marca la oportunidad como ganada o perdida, falta el consentimiento para emails o se acaban los pasos. Cada parada se registra en el contacto con su motivo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo evito crear contactos duplicados en el CRM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Buscando por el email normalizado antes de crear. Si existe, se fusiona la nueva consulta con el contacto; si no, se crea. La operación debe poder repetirse sin efectos para que un reintento del formulario no genere un segundo contacto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuándo no compensa automatizar el seguimiento de leads?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Con muy pocas consultas al mes, si el CRM no se usa o si nadie va a atender el aviso de un lead caliente. En esos casos conviene ordenar primero el proceso y dejar la automatización para después."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://archonconsultancies.com/blog/automatizar-seguimiento-leads-n8n#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://archonconsultancies.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://archonconsultancies.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Automatizar el seguimiento de leads con n8n y tu CRM",
+          "item": "https://archonconsultancies.com/blog/automatizar-seguimiento-leads-n8n"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/css/archon-editorial.css?v=20261204">
+<link rel="stylesheet" href="/assets/css/archon-typography.css">
+<link rel="stylesheet" href="/assets/css/archon-guia-leads-visuals.css">
+<style>
+.skip-link{position:absolute;top:-44px;left:18px;z-index:9999;background:#0B0B0B;color:#F4F1EC;padding:10px 14px;text-decoration:none;font-weight:700}
+.skip-link:focus{top:18px}
+pre.code{background:#0B0B0B;color:#F4F1EC;padding:18px;overflow-x:auto;font-size:13px;line-height:1.5;margin:18px 0;font-family:var(--font-brand-mono,monospace)}
+</style>
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.3.0/dist/cookieconsent.css" as="style" integrity="sha384-J2G7WCDaSVMf7TcKzuKtLDOeYx0euWJAKBZwt+oKF3cTeiZUFc1B3OrsXktUVRXy" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.3.0/dist/cookieconsent.css" integrity="sha384-J2G7WCDaSVMf7TcKzuKtLDOeYx0euWJAKBZwt+oKF3cTeiZUFc1B3OrsXktUVRXy" crossorigin="anonymous"></noscript>
+<link rel="preload" href="/assets/css/archon-cookieconsent.css?v=20261204" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/assets/css/archon-cookieconsent.css?v=20261204"></noscript>
+<link rel="preload" href="/assets/css/archon-polish.css?v=20261204" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/assets/css/archon-polish.css?v=20261204"></noscript>
+<link rel="preload" href="/assets/css/archon-whatsapp.css?v=20261210" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/assets/css/archon-whatsapp.css?v=20261210"></noscript>
+<link rel="stylesheet" href="/assets/css/archon-compliance.css">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<nav>
+  <div class="navin">
+    <a class="brand" href="/"><strong>Archon</strong><span>Consultancies</span></a>
+    <div class="navlinks">
+      <a href="/">Inicio</a>
+      <a href="/blog">Blog</a>
+      <a href="/sobre-archon">Archon</a>
+      <a href="/pablo-alcocer-hurtado">Pablo</a>
+    </div>
+    <a class="navcta" href="/contacto">Auditoría 33 min</a>
+  </div>
+</nav>
+
+
+<main id="main-content">
+  <div class="shell">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Automatización / Ventas / n8n</p>
+          <h1>Automatizar el seguimiento de leads con n8n y tu CRM</h1>
+          <p class="updated" style="color:#6E6659;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;">Última actualización: diciembre 2026</p>
+          <p class="lead">Un lead se enfría porque nadie le contesta a tiempo, no porque falte un email bonito. Para automatizar el seguimiento con n8n hacen falta tres piezas: una guardia que decide si el formulario crea un lead, una puntuación con reglas visibles que fija el ritmo y una secuencia que se detiene sola cuando el lead responde, compra o se da de baja. Todo se sincroniza con el CRM sin duplicar contactos.</p>
+          <div class="meta"><span>n8n</span><span>CRM</span><span>Leads</span><span>Secuencias</span></div>
+        </div>
+        <aside class="signature">
+          <span>Respuesta rápida</span>
+          <strong>Lo difícil no es enviar. Es saber cuándo parar.</strong>
+          <p>En nuestra prueba con seis envíos, la guardia descartó dos, fusionó uno y creó tres leads. Después, la secuencia se detuvo por cuatro motivos distintos sin intervención.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <img class="article-cover" src="/assets/blog/covers/automatizar-seguimiento-leads-n8n.svg" alt="Esquema: formulario, puntuación, reloj de una hora y CRM, con una línea de parada si el lead responde" width="1600" height="900">
+      <blockquote class="quote"><strong>TL;DR.</strong> Contesta en la primera hora, puntúa con reglas que se puedan leer, deja que el CRM sea la única fuente de verdad y escribe antes de nada las condiciones de parada. Una secuencia sin parada acaba escribiendo a quien ya compró, y eso cuesta más que cualquier lead que se enfríe.</blockquote>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Captura</p>
+      <h2>¿Qué debe comprobar el flujo antes de crear un lead?</h2>
+      <p>El formulario de contacto es la entrada más sucia de tu negocio. Llegan emails mal escritos, bots, el mismo cliente enviando dos veces y contactos que ya existen en el CRM. Si cada envío crea un lead, el comercial pierde la primera semana limpiando.</p>
+      <p>En n8n, un nodo Webhook recibe el envío y un nodo Code aplica la guardia antes de tocar el CRM. La guardia hace tres cosas: valida el email, descarta los envíos con el campo trampa relleno (un campo oculto que una persona no ve y un bot sí rellena) y busca el email normalizado en los contactos existentes. Si ya existe, <strong>fusiona</strong> en lugar de crear: añade la nueva consulta al contacto y avisa al responsable.</p>
+      <figure class="ld-flow">
+        <ol>
+          <li><strong>1 · Webhook</strong>Recibe el envío del formulario con nombre, email, empresa, plazo y mensaje.</li>
+          <li class="gate"><strong>2 · Guardia</strong>Valida el email, descarta bots y fusiona si el contacto ya existe.</li>
+          <li><strong>3 · Puntuación</strong>Reglas con motivo escrito. Fija el nivel: caliente, tibio o frío.</li>
+          <li><strong>4 · Secuencia</strong>Un Schedule Trigger revisa cada 15 minutos qué lead tiene un paso pendiente.</li>
+          <li><strong>5 · CRM</strong>Cada paso y cada parada se escriben en el contacto. Es la única fuente de verdad.</li>
+        </ol>
+        <figcaption>Dos decisiones evitan la mayoría de problemas: la guardia va antes del CRM, y la secuencia no vive en la memoria de n8n sino en los datos del contacto.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Cualificación</p>
+      <h2>¿Cómo se puntúa un lead sin que la puntuación sea una caja negra?</h2>
+      <p>Con puntos sumados por reglas que cualquiera del equipo pueda leer. Un email corporativo suma, un plazo de compra cercano suma más, un mensaje detallado suma un poco. Cada punto lleva su motivo escrito, y ese motivo se guarda en el contacto. Cuando el comercial pregunte «¿por qué este lead era frío?», la respuesta está en el CRM.</p>
+      <p>Aquí no hace falta IA. Un modelo puede leer el mensaje libre y extraer el plazo o el tamaño de empresa cuando el formulario no los pide, pero la decisión de nivel debe salir de reglas deterministas: así es repetible y se puede ajustar. Es el mismo reparto que usamos en la guía de <a href="/blog/automatizar-facturas-n8n-ia">automatizar facturas con n8n e IA</a>: la IA lee, las reglas deciden.</p>
+      <p>Este es el código completo de la prueba, en tres funciones. Los umbrales (cinco puntos para caliente, tres para tibio) y los pasos de la secuencia son los de la demo: ajústalos con tus propios datos. La demo guarda las horas de espera de cada paso en una constante aparte (<code>PASOS</code>), para cambiarlas sin tocar el resto de la lógica.</p>
+      <pre class="code"><code>const HORA = 3600e3;
+const normaliza = s =&gt; String(s ?? '').normalize('NFKC').trim().toLowerCase();
+const emailValido = e =&gt; /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+const GRATUITOS = new Set(['gmail.com','hotmail.com','outlook.com','yahoo.es','yahoo.com']);
+
+// 1. Guardia: decide si el envío se convierte en lead.
+export function guardia(envio, vistos) {
+  const email = normaliza(envio.email);
+  if (!emailValido(email)) return { accion: 'descartar', motivo: 'email no válido' };
+  if (normaliza(envio.web_oculta)) return { accion: 'descartar', motivo: 'campo trampa relleno' };
+  if (vistos.has(email)) return { accion: 'fusionar', motivo: 'contacto ya existe', email };
+  return { accion: 'crear', email };
+}
+
+// 2. Puntuación con reglas visibles: cada punto tiene motivo escrito.
+export function puntuar(l) {
+  const motivos = []; let p = 0;
+  const dominio = normaliza(l.email).split('@')[1];
+  if (!GRATUITOS.has(dominio)) { p += 2; motivos.push('email corporativo +2'); }
+  if (l.empleados &gt;= 10) { p += 2; motivos.push('10 o más empleados +2'); }
+  if (l.plazo === 'este_mes') { p += 3; motivos.push('plazo este mes +3'); }
+  else if (l.plazo === 'trimestre') { p += 1; motivos.push('plazo trimestre +1'); }
+  if (normaliza(l.mensaje).length &gt;= 80) { p += 1; motivos.push('mensaje detallado +1'); }
+  const nivel = p &gt;= 5 ? 'caliente' : p &gt;= 3 ? 'tibio' : 'frio';
+  return { puntos: p, nivel, motivos };
+}
+
+// 3. Secuencia: qué toca enviar ahora. Se detiene al primer motivo de parada.
+const PASOS = {
+  caliente: [{ h: 0, canal: 'aviso a comercial' }, { h: 1, canal: 'email personal' }, { h: 48, canal: 'email recordatorio' }],
+  tibio:    [{ h: 0, canal: 'email de confirmación' }, { h: 24, canal: 'email con recurso' }, { h: 96, canal: 'email recordatorio' }],
+  frio:     [{ h: 0, canal: 'email de confirmación' }, { h: 168, canal: 'email con recurso' }],
+};
+export function siguientePaso(l, ahora) {
+  if (l.respondio) return { accion: 'parar', motivo: 'el lead respondió' };
+  if (l.baja) return { accion: 'parar', motivo: 'se dio de baja' };
+  if (l.etapa === 'ganado' || l.etapa === 'perdido') return { accion: 'parar', motivo: 'etapa ' + l.etapa };
+  const pasos = PASOS[l.nivel];
+  const hechos = l.pasosHechos ?? 0;
+  if (hechos &gt;= pasos.length) return { accion: 'parar', motivo: 'secuencia completa' };
+  const toca = l.creado + pasos[hechos].h * HORA;
+  if (ahora &lt; toca) return { accion: 'esperar', hasta: new Date(toca).toISOString() };
+  if (pasos[hechos].canal.startsWith('email') &amp;&amp; !l.consentimiento)
+    return { accion: 'parar', motivo: 'sin consentimiento para emails de seguimiento' };
+  return { accion: 'enviar', canal: pasos[hechos].canal, paso: hechos + 1 };
+}</code></pre>
+      <p>Un detalle que importa: <code>siguientePaso</code> no recuerda nada. Recibe el lead, la hora actual y cuántos pasos se han hecho, y devuelve qué toca. Por eso se puede ejecutar cada 15 minutos desde un Schedule Trigger sin que un reinicio de n8n pierda el hilo.</p>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Prueba</p>
+      <h2>¿Qué resultado dio la guardia sobre seis envíos de prueba?</h2>
+      <p>Resultado real de la ejecución con Node 22, sobre seis envíos ficticios. L2 coincide con un contacto que ya existía en el CRM de la prueba:</p>
+      <figure class="ld-result">
+        <table>
+          <thead><tr><th>Envío</th><th>Caso</th><th>Resultado</th><th class="num">Puntos</th><th>Detalle</th></tr></thead>
+          <tbody>
+            <tr><td>L1</td><td>Clínica, 14 empleados, plazo este mes</td><td class="ok">Crear · caliente</td><td class="num">8</td><td>Email corporativo +2; 10 o más empleados +2; plazo este mes +3; mensaje detallado +1</td></tr>
+            <tr><td>L2</td><td>Contacto que ya existe</td><td class="no">Fusionar</td><td class="num">—</td><td>No se crea un segundo contacto: se añade la consulta al existente</td></tr>
+            <tr><td>L3</td><td>Email sin arroba</td><td class="no">Descartar</td><td class="num">—</td><td>Email no válido</td></tr>
+            <tr><td>L4</td><td>Gmail, sin plazo, mensaje de una palabra</td><td class="ok">Crear · frío</td><td class="num">0</td><td>Entra, pero con el ritmo más lento</td></tr>
+            <tr><td>L5</td><td>Campo trampa relleno</td><td class="no">Descartar</td><td class="num">—</td><td>Bot</td></tr>
+            <tr><td>L6</td><td>Tienda online, plazo trimestre</td><td class="ok">Crear · tibio</td><td class="num">4</td><td>Email corporativo +2; plazo trimestre +1; mensaje detallado +1</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Dos descartados, uno fusionado y tres leads creados, cada uno con su motivo. L4 no se tira: un lead frío sigue siendo un lead, con menos mensajes.</figcaption>
+      </figure>
+      <p>Una limitación honesta: son seis filas hechas a medida, no un benchmark. Demuestran que las reglas se comportan como se explica. No dicen qué porcentaje de tus formularios son bots ni cuántos puntos separan a un lead que compra de uno que no. Eso se averigua pasando el flujo por tus últimos tres meses de consultas y comparando con lo que cerró el equipo.</p>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Secuencia</p>
+      <h2>¿Qué mensajes envía la secuencia y cuándo se detiene?</h2>
+      <p>El ritmo depende del nivel. Un lead caliente avisa al comercial en el momento y recibe un email personal a la hora; si no hay respuesta, un recordatorio a las 48 horas. Uno tibio recibe confirmación, un recurso útil al día siguiente y un recordatorio a los cuatro días. Uno frío recibe confirmación y un recurso a la semana. Nada más.</p>
+      <p>La regla que sostiene todo lo demás es la de <strong>parada</strong>. Antes de enviar cualquier paso, el flujo comprueba cinco condiciones, y la primera que se cumpla lo detiene todo:</p>
+      <figure class="ld-stops">
+        <ul>
+          <li><strong>Respondió</strong>Cualquier respuesta del lead, por email o por otro canal, para la secuencia y avisa al comercial.</li>
+          <li><strong>Baja</strong>Si se da de baja, no recibe nada más. Se registra la fecha.</li>
+          <li><strong>Etapa cerrada</strong>Si el CRM marca «ganado» o «perdido», no tiene sentido seguir.</li>
+          <li><strong>Sin consentimiento</strong>Sin permiso para emails de seguimiento, el paso por email no sale.</li>
+          <li><strong>Secuencia completa</strong>Se acabaron los pasos. El lead pasa a revisión manual, no a otro bucle.</li>
+        </ul>
+        <figcaption>Cada parada se escribe en el contacto con su motivo. Así se sabe después por qué un lead dejó de recibir mensajes.</figcaption>
+      </figure>
+      <p>Resultado real de la ejecución, con un lead caliente creado a las 09:00:</p>
+      <pre class="code"><code>+0 h                         {"accion":"enviar","canal":"aviso a comercial","paso":1}
++30 min, paso 1 hecho        {"accion":"esperar","hasta":"2026-12-21T10:00:00.000Z"}
++1 h, paso 1 hecho           {"accion":"enviar","canal":"email personal","paso":2}
++49 h, respondió             {"accion":"parar","motivo":"el lead respondió"}
++49 h, etapa ganado          {"accion":"parar","motivo":"etapa ganado"}
++49 h, sin consentimiento    {"accion":"parar","motivo":"sin consentimiento para emails de seguimiento"}
++49 h, normal                {"accion":"enviar","canal":"email recordatorio","paso":3}
++50 h, secuencia completa    {"accion":"parar","motivo":"secuencia completa"}</code></pre>
+      <p>¿Por qué un Schedule Trigger y no un nodo Wait por lead? El nodo Wait de n8n puede pausar una ejecución durante horas o días, y para una secuencia corta funciona. El problema aparece al mantener cientos de ejecuciones pausadas: cuesta saber cuáles siguen vivas y cualquier cambio en el flujo no afecta a las que ya esperan. Con el estado en el CRM, un cambio en las reglas se aplica al siguiente ciclo y un lead se puede pausar a mano desde el propio contacto.</p>
+      <p>Una nota sobre el consentimiento. Responder a la consulta que el lead hizo es una cosa; incluirlo en una campaña de emails comerciales es otra, y la LSSI (art. 21) pide su consentimiento para esa segunda. Por eso el formulario debe recoger la casilla y el flujo debe comprobarla. Si dudas de dónde cae cada mensaje, confírmalo con tu asesor de protección de datos.</p>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">CRM</p>
+      <h2>¿Cómo se sincroniza con el CRM sin duplicar contactos?</h2>
+      <p>Con una clave estable: el email normalizado (en minúsculas y sin espacios). Antes de crear, el flujo busca por esa clave. Si existe, actualiza; si no, crea. En la práctica son dos nodos del CRM que uses (n8n incluye integraciones para varios de los habituales, y para el resto sirve el nodo HTTP Request con su API) y una condición IF entre ellos. La operación debe poder repetirse sin efectos: si el Webhook se reenvía por un reintento, el segundo envío no puede crear otro contacto.</p>
+      <p>Qué se escribe en el contacto en cada paso: nivel y puntos con sus motivos, número del último paso enviado, fecha del último paso, motivo de parada si lo hay y una marca de «respondió». Con esos datos, el estado del seguimiento se puede reconstruir sin abrir n8n. Para ver cómo encaja esto con el resto de sistemas de la empresa, lee la guía de <a href="/integrar-ia-crm-erp">integración de IA con CRM y ERP</a>.</p>
+      <p>Dos añadidos baratos. Un Error Trigger que avise cuando el flujo falle, porque un seguimiento que se rompe en silencio es peor que no tenerlo. Y un tope por lead: aunque las reglas se equivoquen, ningún contacto debería recibir más de un mensaje al día.</p>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Métricas</p>
+      <h2>¿Qué métricas dicen si el seguimiento funciona?</h2>
+      <p>Cuatro, y todas salen de los campos que ya guardas en el contacto:</p>
+      <ul>
+        <li><strong>Tiempo hasta el primer contacto.</strong> De la creación del lead al primer mensaje humano o automático. Es la métrica que más se mueve al automatizar, y debería caer a minutos.</li>
+        <li><strong>Tasa de respuesta por nivel.</strong> Qué porcentaje de calientes, tibios y fríos responde. Si los fríos responden más que los tibios, las reglas de puntuación están mal.</li>
+        <li><strong>Del lead a oportunidad.</strong> Cuántos pasan a una conversación comercial real, por origen del formulario.</li>
+        <li><strong>Motivo de parada.</strong> Cuántas secuencias terminan por respuesta, por baja o por agotarse. Muchas bajas en el paso 2 indican que el mensaje sobra.</li>
+      </ul>
+      <p>Mide antes de automatizar, aunque sea a mano durante dos semanas. Sin esa cifra de partida, el flujo parecerá mejor o peor de lo que es. No te damos aquí porcentajes de mejora: dependen de tu mercado y de lo lento que fuera el proceso anterior, y cualquier cifra genérica sería inventada. Para estimar el ahorro de horas antes de construir nada, usa la <a href="/herramientas/calculadora-roi-automatizacion">calculadora de ROI de automatización</a>.</p>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Límites</p>
+      <h2>¿Cuándo no compensa automatizar el seguimiento de leads?</h2>
+      <p>Con cinco o diez consultas al mes, una persona atenta lo hace mejor y más barato que cualquier flujo. Tampoco compensa si el CRM no se usa (el flujo escribiría en un lugar que nadie mira), si las ventas son de un solo cliente grande con proceso largo y a medida, o si el equipo no va a atender el aviso cuando llegue un lead caliente: una alerta que nadie lee equivale a no tenerla.</p>
+      <p>Si ya recibes decenas de leads y se enfrían por falta de tiempo, tiene sentido. En Archon montamos estos flujos dentro de <a href="/intelligence">Archon Intelligence</a> y trabajamos con <a href="/automatizacion-n8n-empresas">n8n para empresas</a>. Si el canal principal es el chat, mira cómo <a href="/blog/automatizar-whatsapp-n8n">automatizar WhatsApp con n8n</a> con la API oficial. Si dudas entre herramientas, la comparación de <a href="/blog/n8n-vs-make-cual-elegir">n8n frente a Make</a> te ayuda a decidir. Y para ver cómo se conecta la parte comercial completa, el servicio de <a href="/automatizacion-ventas-ia">automatización de ventas con IA</a> lo explica.</p>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2>Preguntas frecuentes sobre automatizar el seguimiento de leads con n8n</h2>
+      <div class="points">
+        <div><strong>¿Se puede automatizar el seguimiento de leads con n8n sin cambiar de CRM?</strong><br>Sí. n8n recibe el formulario, comprueba el contacto en tu CRM actual y escribe en él el nivel, el paso enviado y el motivo de parada. Basta con que tu CRM tenga integración en n8n o una API que se pueda llamar con el nodo HTTP Request.</div>
+        <div><strong>¿Cuánto debe tardar el primer contacto con un lead?</strong><br>Lo razonable es minutos para los leads calientes, con un aviso inmediato al comercial y un email personal en la primera hora. La cifra exacta depende de tu mercado, así que mide tu tiempo actual durante dos semanas antes de fijar un objetivo.</div>
+        <div><strong>¿Cuándo debe detenerse la secuencia de seguimiento?</strong><br>Al primer motivo de parada: el lead responde, se da de baja, el CRM marca la oportunidad como ganada o perdida, falta el consentimiento para emails o se acaban los pasos. Cada parada se registra en el contacto con su motivo.</div>
+        <div><strong>¿Cómo evito crear contactos duplicados en el CRM?</strong><br>Buscando por el email normalizado antes de crear. Si existe, se fusiona la nueva consulta con el contacto; si no, se crea. La operación debe poder repetirse sin efectos para que un reintento del formulario no genere un segundo contacto.</div>
+        <div><strong>¿Cuándo no compensa automatizar el seguimiento de leads?</strong><br>Con muy pocas consultas al mes, si el CRM no se usa o si nadie va a atender el aviso de un lead caliente. En esos casos conviene ordenar primero el proceso y dejar la automatización para después.</div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <p class="eyebrow">Siguiente paso</p>
+      <h2>Antes de montar el flujo, mira <span>cuánto tardas hoy en contestar a un lead.</span></h2>
+      <p>En una auditoría de 33 minutos revisamos tu formulario, tu CRM y tu tiempo de respuesta, y decidimos qué parte del seguimiento se automatiza y cuál debe seguir en manos de una persona.</p>
+      <div class="cta-actions">
+        <a class="btn primary" href="/contacto">Auditoría de 33 minutos</a>
+        <a class="btn secondary" href="/intelligence">Ver Archon Intelligence</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="shell foot">
+    <div>
+      <img src="/assets/brand/v2/web/archon-logo-horizontal-claro.webp" class="brand-footer-logo" alt="Archon Consultancies" loading="lazy" width="1600" height="434">
+      <strong>Automatizar el seguimiento de leads con n8n</strong>
+      <span>Archon Consultancies · Zaragoza</span>
+    </div>
+    <div class="foot-nav">
+      <a href="/">Inicio</a>
+      <a href="/servicios">Servicios</a>
+      <a href="/blog">Blog</a>
+      <a href="/agentes-ia-zaragoza">Agentes IA Zaragoza</a>
+      <a href="/pablo-alcocer-hurtado">Pablo</a>
+    </div>
+  </div>
+<a href="/politica-de-cookies">Política de cookies</a> · <a href="#" data-cc="show-preferencesModal">Configurar cookies</a>
+</footer>
+<script src="/assets/js/archon-chatbot.js?v=20260419e" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.3.0/dist/cookieconsent.umd.js" integrity="sha384-IcEhyS/6Gw/4ltNrdjg54dtIIW42QAapmyUllUalmQ2Exmd8docXcuKnUVMIC7I6" crossorigin="anonymous" defer></script>
+<script src="/assets/js/archon-consent.js?v=20261203" defer></script>
+<script src="/assets/js/tracking.js?v=20261203" defer></script>
+<script src="/assets/js/archon-polish.js?v=20261022" defer></script>
+<a class="archon-whatsapp-btn" href="https://wa.me/34693500740?text=Hola%2C%20vengo%20de%20vuestra%20web%20y%20me%20gustar%C3%ADa%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Archon Consultancies">
+<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 4C9.373 4 4 9.373 4 16c0 2.323.654 4.494 1.79 6.35L4 28l5.84-1.74A11.93 11.93 0 0 0 16 28c6.627 0 12-5.373 12-12S22.627 4 16 4Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11.4 10.9c.24-.01.5-.01.73 0 .23.01.53-.08.84.63.32.78.98 2.34 1.07 2.51.09.17.15.37.03.6-.12.23-.18.37-.36.57-.18.2-.37.43-.53.58-.17.16-.35.34-.15.68.2.36.93 1.53 2 2.47 1.38 1.22 2.54 1.6 2.9 1.78.37.18.59.15.8-.09.25-.29.9-1.03 1.14-1.39.24-.35.47-.3.79-.18.33.12 2.07.97 2.43 1.15.36.18.6.27.68.42.09.15.09.85-.21 1.67-.3.82-1.75 1.62-2.41 1.72-.6.09-1.35.13-2.18-.14-.5-.16-1.13-.37-1.96-.72-3.44-1.49-5.68-4.97-5.86-5.21-.18-.24-1.43-1.9-1.43-3.61 0-1.71.9-2.55 1.21-2.9Z" fill="currentColor"/></svg>
+</a>
+</body>
+</html>
+<span data-dispatchseo="96af3c8f-2958-4c38-be02-7e9f4542314b" hidden></span>
