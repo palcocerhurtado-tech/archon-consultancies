@@ -1,0 +1,21 @@
+/* Visuales de la guía "cómo aparecer en ChatGPT con tu empresa" (blog/como-aparecer-en-chatgpt-mi-empresa).
+   Tres componentes, texto real en el DOM y solo tokens de archon-editorial.css:
+   .ch-bots  — qué hace cada rastreador de OpenAI y qué pasa si se bloquea (según su documentación).
+   .ch-steps — secuencias de pasos: reclamar el perfil de empresa y protocolo mensual de medición.
+   .ch-audit — resultado real del script de autoauditoría ejecutado contra esta web. */
+.ch-bots,.ch-steps,.ch-audit{margin:28px 0;border:1px solid var(--line);background:var(--panel);padding:22px}
+.ch-bots table{width:100%;border-collapse:collapse;font-size:14px}
+.ch-bots th,.ch-bots td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.ch-bots th{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--soft)}
+.ch-bots td.bot{font-family:var(--font-brand-mono,monospace);font-size:13px;color:var(--gold);white-space:nowrap}
+.ch-steps ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0;margin:0}
+.ch-steps li{border:1px solid var(--line);background:var(--panel-soft);padding:12px;font-size:13px;line-height:1.45}
+.ch-steps li strong{display:block;font-family:var(--font-brand-mono,monospace);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.ch-audit dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 20px;margin:0;font-size:14px;line-height:1.5}
+.ch-audit dt{font-family:var(--font-brand-mono,monospace);font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--gold)}
+.ch-audit dd{margin:0}
+.ch-audit dd.ok{color:var(--white)}
+.ch-audit dd.no{font-weight:700}
+.ch-bots figcaption,.ch-steps figcaption,.ch-audit figcaption{margin-top:14px;color:var(--soft);font-size:13px}
+.article-cover{width:100%;height:auto;display:block;margin:0 0 28px;border:1px solid var(--line)}
+@media (max-width:900px){.ch-steps ol{grid-template-columns:1fr}.ch-bots{overflow-x:auto}.ch-audit dl{grid-template-columns:1fr}}
